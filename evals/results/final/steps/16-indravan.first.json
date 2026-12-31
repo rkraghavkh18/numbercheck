@@ -1,0 +1,1457 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "status": "calculate",
+   "reason": "Net sales in Q3 FY26 without cancelled orders.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n2": {
+   "id": "n2",
+   "status": "calculate",
+   "reason": "Percentage change in net sales from Q2 to Q3 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "behind",
+   "other_readings": []
+  },
+  "n3": {
+   "id": "n3",
+   "status": "calculate",
+   "reason": "Net sales in Q2 FY26 without cancelled orders.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n4": {
+   "id": "n4",
+   "status": "calculate",
+   "reason": "Number of different dealers with non-cancelled orders in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "separate dealers",
+     "table": "orders",
+     "function": "count_distinct",
+     "column": "dealer_code",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n5": {
+   "id": "n5",
+   "status": "calculate",
+   "reason": "Average units per confirmed order in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "average confirmed order in units",
+     "table": "orders",
+     "function": "avg",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Confirmed"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n6": {
+   "id": "n6",
+   "status": "calculate",
+   "reason": "Percentage change in Karnataka net sales from Q2 to Q3 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "lost",
+   "other_readings": []
+  },
+  "n7": {
+   "id": "n7",
+   "status": "calculate",
+   "reason": "Karnataka net sales in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n8": {
+   "id": "n8",
+   "status": "calculate",
+   "reason": "Percentage change in total net sales from Q3 FY25 to Q3 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2025-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "declined",
+   "other_readings": []
+  },
+  "n9": {
+   "id": "n9",
+   "status": "calculate",
+   "reason": "Movement of the gross margin rate from Q2 to Q3 FY26.",
+   "formula": "ratio_change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales after product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "c",
+     "term": "net sales after product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "d",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "widened",
+   "other_readings": [
+    {
+     "why": "The sentence names no comparison period and follows a year-on-year statement, so it may compare with Q3 FY25.",
+     "formula": "ratio_change",
+     "parts": [
+      {
+       "name": "a",
+       "term": "net sales after product costs",
+       "table": "orders",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "minus",
+       "other_column": "cost_amount",
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2026-Q3"
+         ],
+         "role": "slice"
+        }
+       ]
+      },
+      {
+       "name": "b",
+       "term": "net sales",
+       "table": "orders",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2026-Q3"
+         ],
+         "role": "slice"
+        }
+       ]
+      },
+      {
+       "name": "c",
+       "term": "net sales after product costs",
+       "table": "orders",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "minus",
+       "other_column": "cost_amount",
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2025-Q3"
+         ],
+         "role": "slice"
+        }
+       ]
+      },
+      {
+       "name": "d",
+       "term": "net sales",
+       "table": "orders",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2025-Q3"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "n10": {
+   "id": "n10",
+   "status": "calculate",
+   "reason": "Gross margin in Q3 FY26: net sales less product costs as a share of net sales.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales after product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n11": {
+   "id": "n11",
+   "status": "calculate",
+   "reason": "Net sales of Pumps in Q3 FY26, read as what the category contributed.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "category",
+       "op": "=",
+       "values": [
+        "Pumps"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": [
+    {
+     "why": "\"Added a further\" can also mean that Pumps net sales grew by this amount against Q2.",
+     "formula": "difference",
+     "parts": [
+      {
+       "name": "a",
+       "term": "net sales",
+       "table": "orders",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "category",
+         "op": "=",
+         "values": [
+          "Pumps"
+         ],
+         "role": "slice"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2026-Q3"
+         ],
+         "role": "slice"
+        }
+       ]
+      },
+      {
+       "name": "b",
+       "term": "net sales",
+       "table": "orders",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "category",
+         "op": "=",
+         "values": [
+          "Pumps"
+         ],
+         "role": "slice"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2026-Q2"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "n12": {
+   "id": "n12",
+   "status": "calculate",
+   "reason": "Gujarat net sales in Q2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n13": {
+   "id": "n13",
+   "status": "calculate",
+   "reason": "Gujarat net sales in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n14": {
+   "id": "n14",
+   "status": "calculate",
+   "reason": "Karnataka net sales in Q2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n15": {
+   "id": "n15",
+   "status": "calculate",
+   "reason": "Karnataka net sales in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n16": {
+   "id": "n16",
+   "status": "calculate",
+   "reason": "Maharashtra net sales in Q2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n17": {
+   "id": "n17",
+   "status": "calculate",
+   "reason": "Maharashtra net sales in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n18": {
+   "id": "n18",
+   "status": "calculate",
+   "reason": "Telangana net sales in Q2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n19": {
+   "id": "n19",
+   "status": "calculate",
+   "reason": "Telangana net sales in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n20": {
+   "id": "n20",
+   "status": "calculate",
+   "reason": "Total net sales of all states in Q2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n21": {
+   "id": "n21",
+   "status": "calculate",
+   "reason": "Total net sales of all states in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n22": {
+   "id": "n22",
+   "status": "not_in_data",
+   "reason": "No table holds complaints or how long they took to settle.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n23": {
+   "id": "n23",
+   "status": "not_in_data",
+   "reason": "This is a plan for the next quarter, and no table holds plans or budgets.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n24": {
+   "id": "n24",
+   "status": "calculate",
+   "reason": "Total units in non-cancelled orders in Q3 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "volume in units",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n25": {
+   "id": "n25",
+   "status": "calculate",
+   "reason": "Total units in non-cancelled orders in Q2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "volume in units",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n26": {
+   "id": "n26",
+   "status": "calculate",
+   "reason": "Percentage change in units from Q2 to Q3 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "volume in units",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q3"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "volume in units",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "less",
+   "other_readings": []
+  },
+  "n27": {
+   "id": "n27",
+   "status": "not_in_data",
+   "reason": "No table holds staff or training.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 48.472,
+ "input_tokens": 4224,
+ "output_tokens": 7665
+}

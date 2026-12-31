@@ -1,0 +1,197 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of room_revenue for completed bookings checking in during June 2026 is 335,555.",
+   "right_value": "£335.6 thousand",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "(352,848 - 335,555) / 352,848 = 4.90% decrease.",
+   "right_value": "4.9%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of completed room revenue in May 2026 is 352,848.",
+   "right_value": "£352,848",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "260 nights over 25 completed bookings in June = 10.4.",
+   "right_value": "10.4",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Old Station completed June revenue is 93,533; 102,228 results only if cancelled and no-show bookings are included.",
+   "right_value": "£93.5 thousand",
+   "verdict": "wrong"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "93,533 / 335,555 = 27.87%.",
+   "right_value": "27.9%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Sum of nights for completed May 2026 bookings is 231, not 213.",
+   "right_value": "231",
+   "verdict": "wrong"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Sum of nights for completed June 2026 bookings is 260.",
+   "right_value": "260",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "260 / 231 - 1 = 12.55%.",
+   "right_value": "12.6%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "June completed revenue less running cost, divided by revenue, is 29.71%.",
+   "right_value": "29.7%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "May margin 31.64% less June margin 29.71% = 1.93 points lower.",
+   "right_value": "1.9 percentage points",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Count of completed June bookings with room revenue above 15,000 is 10.",
+   "right_value": "10",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "This is the threshold used for the count of large bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "352,848 - 335,555 = 17,293 decrease.",
+   "right_value": "£17.3 thousand",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Harbour House June revenue 124,653 / target 117,500 = 106.09%.",
+   "right_value": "106.1%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Harbour House completed May revenue is 58,568.",
+   "right_value": "58.6",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Harbour House completed June revenue is 124,653.",
+   "right_value": "124.7",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Mill Lane completed May revenue is 4,415.",
+   "right_value": "4.4",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Mill Lane completed June revenue is 52,041.",
+   "right_value": "52.0",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Old Station completed May revenue is 137,806.",
+   "right_value": "137.8",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Old Station completed June revenue is 93,533.",
+   "right_value": "93.5",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Orchard Court completed May revenue is 152,059.",
+   "right_value": "152.1",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Orchard Court completed June revenue is 65,328.",
+   "right_value": "65.3",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Total completed May revenue is 352,848.",
+   "right_value": "352.8",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Total completed June revenue over the four hotels is 335,555.",
+   "right_value": "335.6",
+   "verdict": "wrong"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "The targets table has only May and June 2026, so there is no target for July.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "The data holds nothing about complaints or settlement times.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Harbour House 124,653 less Mill Lane 52,041 = 72,612, which rounds to 72.6; 72.7 comes from subtracting rounded figures.",
+   "right_value": "£72.6 thousand",
+   "verdict": "wrong"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "Mill Lane completed June revenue is 52,041.",
+   "right_value": "£52,041",
+   "verdict": "correct"
+  },
+  "n30": {
+   "id": "n30",
+   "calculation": "(52,041 - 4,415) / 4,415 = 1,078.7% increase.",
+   "right_value": "1,078.7%",
+   "verdict": "correct"
+  },
+  "n31": {
+   "id": "n31",
+   "calculation": "The data holds nothing about newsletter readers.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 23.006,
+ "input_tokens": 2484,
+ "output_tokens": 2908
+}

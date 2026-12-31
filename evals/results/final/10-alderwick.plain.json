@@ -1,0 +1,189 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Completed room revenue for July to December 2025 adds up to 678,048; the printed figure is the H1 2026 total.",
+   "right_value": "£678.0 thousand",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n2",
+   "calculation": "Completed revenue 873,231 in H1 2026 against 678,048 in H2 2025 is up 28.8%.",
+   "right_value": "28.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of room revenue for completed bookings with check-in January to June 2026.",
+   "right_value": "£873,231",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "(873,231 - 611,581) / 873,231 = 29.96%.",
+   "right_value": "30.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Margin went from 30.16% in H2 2025 to 29.96% in H1 2026, a fall of 0.2 percentage points, not 0.2 percent.",
+   "right_value": "0.2 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n6",
+   "calculation": "Mill Lane completed revenue fell from 260,917 to 135,908, down 47.9%.",
+   "right_value": "47.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Sum of Mill Lane completed revenue in H1 2026 is 135,908.",
+   "right_value": "£135.9 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Harbour House 248,055 minus Mill Lane 135,908 in H1 2026.",
+   "right_value": "£112,147",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "Sum of nights for completed bookings in H1 2026.",
+   "right_value": "655",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Sum of nights for completed bookings in H2 2025: 65+135+69+132+52+101.",
+   "right_value": "554",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Room nights went from 554 to 655, a rise of 18.2%, not a drop.",
+   "right_value": "an increase of 18.2%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n12",
+   "calculation": "Completed Agency bookings in H1 2026 add up to 80,695.",
+   "right_value": "£80.7 thousand",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n13",
+   "calculation": "Completed room revenue in January 2026 is 106,543.",
+   "right_value": "106.5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Completed room nights in January 2026.",
+   "right_value": "72",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Completed room revenue in February 2026 is 110,855.",
+   "right_value": "110.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Completed room nights in February 2026.",
+   "right_value": "107",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Completed room revenue in March 2026 is 157,193.",
+   "right_value": "157.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Completed room nights in March 2026.",
+   "right_value": "109",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Completed room revenue in April 2026 is 167,597.",
+   "right_value": "167.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Completed room nights in April 2026.",
+   "right_value": "87",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "Completed room revenue in May 2026 is 146,604.",
+   "right_value": "146.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Completed room nights in May 2026.",
+   "right_value": "121",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "Completed room revenue in June 2026 is 184,439.",
+   "right_value": "184.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "Completed room nights in June 2026.",
+   "right_value": "159",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "The six months of completed revenue add up to 873,231.",
+   "right_value": "873.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n26",
+   "calculation": "The six months of completed room nights add up to 655.",
+   "right_value": "655",
+   "verdict": "correct"
+  },
+  {
+   "id": "n27",
+   "calculation": "The data has no customer survey.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n28",
+   "calculation": "The targets table stops at June 2026, so the aim for the coming half-year isn't in the data.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n29",
+   "calculation": "The data has nothing on the wider market.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n30",
+   "calculation": "873,231 divided by 56 completed bookings in H1 2026 is 15,593.",
+   "right_value": "£15.6 thousand",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 34.88,
+ "dollars": "0.135716",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

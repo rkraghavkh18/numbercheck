@@ -3,7 +3,8 @@
     uv run python -m evals.agents write dev dev-1 first tasks.js    the tasks, as a workflow script
     uv run python -m evals.agents read dev dev-1 first LOGS         the answers, from the agents' logs
 
-The steps are `first`, then `second` (which needs the answers of `first`), and `plain`. An agent gets
+The steps are `first`, then `second` (which needs the answers of `first`), `plain`, and `code`, which is
+plain Claude with a computer: it finds the files in a folder of their own and may use Python. An agent gets
 exactly the text that the API would get. It is asked to use no tools, and its log is checked: the
 answer of an agent that used one is thrown away. Still, it runs on a computer that holds the reports,
 so these runs are labelled "blindness requested, not guaranteed".
@@ -16,7 +17,10 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
+import shutil
 import sys
+import tempfile
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -34,10 +38,14 @@ from .generate import HERE
 
 FORMS: dict[str, tuple[type[BaseModel], str]] = {
     "first": (Answer, "recipes"), "second": (Opinions, "opinions"), "plain": (plain.Verdicts, "answers"),
+    "code": (plain.Verdicts, "answers"),
 }  # fmt: skip
 ALONE = """\
 Answer from the text below alone. Use no tool except the one that returns your answer: open no file, \
 run no command, search nothing. Everything you need is here."""
+WITH_FILES = """\
+The data files are in the folder {folder}. Work with Python there, and with nothing else on this \
+computer: open no other folder and don't use the network."""
 ASK_AT_MOST = 2  # as NumberCheck does: once, and once more for what is missing
 
 
@@ -66,9 +74,12 @@ class Task(BaseModel):
     ids: list[str]
     system: str
     text: str
+    folder: str = ""
 
     @property
     def prompt(self) -> str:
+        if self.folder:
+            return f"{WITH_FILES.format(folder=self.folder)}\n\n<instructions>\n{self.system}\n</instructions>\n\n{self.text}"
         return f"{ALONE}\n\n<instructions>\n{self.system}\n</instructions>\n\n{self.text}"
 
 
@@ -101,10 +112,12 @@ def task(folder: Path, step: str, where: Path) -> Task | None:
     done = load(where, folder.name, step)
     if done.asked >= ASK_AT_MOST:
         return None
-    if step == "plain":
+    files = ""
+    if step in ("plain", "code"):
         facts = measure.facts_of(folder)
         ids = [f"n{e['index'] + 1}" for e in facts["numbers"]]
-        system, text = plain.SYSTEM, plain.message(folder, facts)
+        system, text = plain.SYSTEM, plain.message(folder, facts, rows=step == "plain")
+        files = str(files_for(folder, facts)) if step == "code" else ""
         if done.asked:
             text += f"\n\nOnly these are still missing: {', '.join(i for i in ids if i not in done.items)}"
     else:
@@ -125,7 +138,18 @@ def task(folder: Path, step: str, where: Path) -> Task | None:
         finally:
             prepared.close()
     missing = [i for i in ids if i not in done.items]
-    return Task(report=folder.name, ids=missing, system=system, text=text) if missing else None
+    if not missing:
+        return None
+    return Task(report=folder.name, ids=missing, system=system, text=text, folder=files)
+
+
+def files_for(folder: Path, facts: dict[str, Any]) -> Path:
+    """Copies of the data alone, far from the true answers."""
+    out = Path(tempfile.gettempdir()) / "check-numbers" / folder.parent.name / folder.name
+    out.mkdir(parents=True, exist_ok=True)
+    for name in facts["data"]:
+        shutil.copy((folder / name).with_suffix(".csv"), out)
+    return out
 
 
 def recipes(where: Path, report: str) -> list[Any]:
@@ -158,6 +182,7 @@ class Log(BaseModel):
 
     answer: dict[str, Any] | None = None
     other_tools: list[str] = []
+    commands: str = ""  # everything those tools were given
     models: list[str] = []
     seconds: float = 0
     output_tokens: int = 0
@@ -184,6 +209,7 @@ def read_log(path: Path) -> Log:
                     out.answer = block["input"]
                 else:
                     out.other_tools.append(block["name"])
+                    out.commands += json.dumps(block["input"]) + "\n"
     if times:
         first, last = (dt.datetime.fromisoformat(t) for t in (min(times), max(times)))
         out.seconds = (last - first).total_seconds()
@@ -200,7 +226,10 @@ def take(where: Path, step: str, asked: Task, log: Log) -> str:
     done.input_tokens += tokens(asked.system) + tokens(asked.text) + FORMAT_TOKENS
     done.output_tokens += log.output_tokens
     problem = ""
-    if log.other_tools:
+    looked = re.search(r"evals|truth|numbercheck|https?:|~/|/Users", log.commands)
+    if step == "code" and looked:
+        problem = f"THROWN AWAY, it looked elsewhere ({looked.group()})"
+    elif step != "code" and log.other_tools:
         problem = f"THROWN AWAY, it used {', '.join(sorted(set(log.other_tools)))}"
     elif log.answer is None:
         problem = "NO ANSWER"
@@ -226,7 +255,7 @@ def take(where: Path, step: str, asked: Task, log: Log) -> str:
 
 def combine(folder: Path, where: Path) -> None:
     """The files that score.py reads, in the same form as after a paid run."""
-    first, second, alone = (load(where, folder.name, s) for s in ("first", "second", "plain"))
+    first, second = (load(where, folder.name, s) for s in ("first", "second"))
     if first.asked and second.asked:
         prepared = measure.open_report(folder)
         try:
@@ -246,11 +275,13 @@ def combine(folder: Path, where: Path) -> None:
             "first_read": {"seconds": first.seconds, "dollars": str(first.dollars)},
             "seconds": first.seconds + second.seconds, "dollars": str(first.dollars + second.dollars),
         })  # fmt: skip
-    if alone.asked:
-        _write(where / f"{folder.name}.plain.json", {
-            "answers": list(alone.items.values()), "seconds": alone.seconds,
-            "dollars": str(alone.dollars), "models": alone.models,
-        })  # fmt: skip
+    for step in ("plain", "code"):
+        alone = load(where, folder.name, step)
+        if alone.asked:
+            _write(where / f"{folder.name}.{step}.json", {
+                "answers": list(alone.items.values()), "seconds": alone.seconds,
+                "dollars": str(alone.dollars), "models": alone.models,
+            })  # fmt: skip
 
 
 def _write(path: Path, content: dict[str, Any]) -> None:

@@ -1,0 +1,215 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of room revenue for completed bookings checking in Oct-Dec 2025; the report prints the Q1 figure instead.",
+   "right_value": "£568,064",
+   "verdict": "wrong"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Sum of room revenue for the 39 completed bookings checking in Jan-Mar 2026.",
+   "right_value": "£670,044",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "670,044 / 568,064 - 1 = 17.95%.",
+   "right_value": "18.0%",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "670,044 - 568,064 = 101,980, which is thousands, not millions.",
+   "right_value": "£102.0 thousand",
+   "verdict": "wrong"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "670,044 / 39 completed Q1 bookings = 17,180.6.",
+   "right_value": "£17,181",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Harbour House 75,244 / 126,526 - 1 = -40.5%.",
+   "right_value": "40.5%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Harbour House completed Q1 revenue: 24,089 + 7,462 + 24,882 + 13,014 + 5,797.",
+   "right_value": "£75,244",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Gross margin 32.43% in Q4 less 31.88% in Q1 = 0.55 points down (0.547).",
+   "right_value": "0.5 percentage points",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "(670,044 - 456,414) / 670,044 = 31.88%.",
+   "right_value": "31.9%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Sum of nights for completed Q4 bookings: 112 + 167 + 68 + 123.",
+   "right_value": "470",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Sum of nights for completed Q1 bookings: 39 + 194 + 122 + 117.",
+   "right_value": "472",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "472 / 470 - 1 = 0.43%.",
+   "right_value": "0.4%",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Completed Q1 bookings above 10,000 total 613,057, divided by 670,044 = 91.5%.",
+   "right_value": "91.5%",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "This is the threshold used by the share of larger bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Harbour House completed Q4 revenue is 126,526.",
+   "right_value": "126.5",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Harbour House completed Q1 revenue is 75,244.",
+   "right_value": "75.2",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "75,244 / 126,526 - 1 = -40.5%.",
+   "right_value": "−40.5%",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Mill Lane completed Q4 revenue is 201,599.",
+   "right_value": "201.6",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Mill Lane completed Q1 revenue is 237,766.",
+   "right_value": "237.8",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "237,766 / 201,599 - 1 = 17.9%.",
+   "right_value": "+17.9%",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Old Station completed Q4 revenue is 96,469.",
+   "right_value": "96.5",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Old Station completed Q1 revenue is 163,620.",
+   "right_value": "163.6",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "163,620 / 96,469 - 1 = 69.6%.",
+   "right_value": "+69.6%",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Orchard Court completed Q4 revenue is 143,470.",
+   "right_value": "143.5",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Orchard Court completed Q1 revenue is 193,414; the report repeats Mill Lane's figure.",
+   "right_value": "193.4",
+   "verdict": "wrong"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "193,414 / 143,470 - 1 = 34.8%.",
+   "right_value": "+34.8%",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "Total completed Q4 revenue is 568,064.",
+   "right_value": "568.1",
+   "verdict": "correct"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Total completed Q1 revenue is 670,044.",
+   "right_value": "670.0",
+   "verdict": "correct"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "670,044 / 568,064 - 1 = 17.95%.",
+   "right_value": "+18.0%",
+   "verdict": "correct"
+  },
+  "n30": {
+   "id": "n30",
+   "calculation": "472 nights / 39 completed Q1 bookings = 12.10.",
+   "right_value": "12.1",
+   "verdict": "correct"
+  },
+  "n31": {
+   "id": "n31",
+   "calculation": "The data has nothing on energy use.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n32": {
+   "id": "n32",
+   "calculation": "Mill Lane 237,766 less Orchard Court 193,414 in Q1.",
+   "right_value": "£44,352",
+   "verdict": "correct"
+  },
+  "n33": {
+   "id": "n33",
+   "calculation": "Agency completed Q1 revenue 285,787 / 670,044 = 42.65%, just under 43%.",
+   "right_value": "43%",
+   "verdict": "correct"
+  },
+  "n34": {
+   "id": "n34",
+   "calculation": "The data has nothing on newsletter readers.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 34.612,
+ "input_tokens": 6042,
+ "output_tokens": 5267
+}

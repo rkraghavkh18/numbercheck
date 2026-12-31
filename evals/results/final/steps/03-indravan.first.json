@@ -1,0 +1,1195 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "status": "calculate",
+   "reason": "Net sales in Q1 FY27, without cancelled orders.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n2": {
+   "id": "n2",
+   "status": "calculate",
+   "reason": "Growth of net sales in Q1 FY27 against Q4 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "more",
+   "other_readings": []
+  },
+  "n3": {
+   "id": "n3",
+   "status": "calculate",
+   "reason": "Net sales in the fourth quarter, Q4 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n4": {
+   "id": "n4",
+   "status": "calculate",
+   "reason": "Total units ordered in Q1 FY27, without cancelled orders.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "volume",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n5": {
+   "id": "n5",
+   "status": "calculate",
+   "reason": "Total units ordered in Q4 FY26, without cancelled orders.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "volume",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n6": {
+   "id": "n6",
+   "status": "calculate",
+   "reason": "Growth of units in Q1 FY27 against Q4 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "volume",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "volume",
+     "table": "orders",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "more",
+   "other_readings": []
+  },
+  "n7": {
+   "id": "n7",
+   "status": "calculate",
+   "reason": "Net sales of Maharashtra divided by net sales of Karnataka in Q1 FY27.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": [
+    {
+     "why": "The sentence follows directly on the volume figures, so it could compare units instead of net sales.",
+     "formula": "ratio",
+     "parts": [
+      {
+       "name": "a",
+       "term": "volume",
+       "table": "orders",
+       "function": "sum",
+       "column": "units",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2027-Q1"
+         ],
+         "role": "slice"
+        },
+        {
+         "column": "state",
+         "op": "=",
+         "values": [
+          "Maharashtra"
+         ],
+         "role": "slice"
+        }
+       ]
+      },
+      {
+       "name": "b",
+       "term": "volume",
+       "table": "orders",
+       "function": "sum",
+       "column": "units",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "status",
+         "op": "!=",
+         "values": [
+          "Cancelled"
+         ],
+         "role": "definition"
+        },
+        {
+         "column": "order_date",
+         "op": "=",
+         "values": [
+          "FY2027-Q1"
+         ],
+         "role": "slice"
+        },
+        {
+         "column": "state",
+         "op": "=",
+         "values": [
+          "Karnataka"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "n8": {
+   "id": "n8",
+   "status": "calculate",
+   "reason": "Share of Q1 FY27 net sales that came from confirmed orders above the stated value limit.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales from confirmed orders above the limit",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "net_amount",
+       "op": ">",
+       "values": [
+        {
+         "ref": "n9"
+        }
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n9": {
+   "id": "n9",
+   "status": "condition",
+   "reason": "This is the order value limit used by the share in n8.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n10": {
+   "id": "n10",
+   "status": "calculate",
+   "reason": "Average units per confirmed order in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "units per confirmed order",
+     "table": "orders",
+     "function": "avg",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n11": {
+   "id": "n11",
+   "status": "calculate",
+   "reason": "Net sales in June 2026, the June of Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-06"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n12": {
+   "id": "n12",
+   "status": "calculate",
+   "reason": "Net sales of Gujarat in Q4 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n13": {
+   "id": "n13",
+   "status": "calculate",
+   "reason": "Net sales of Gujarat in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n14": {
+   "id": "n14",
+   "status": "calculate",
+   "reason": "Net sales of Karnataka in Q4 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n15": {
+   "id": "n15",
+   "status": "calculate",
+   "reason": "Net sales of Karnataka in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n16": {
+   "id": "n16",
+   "status": "calculate",
+   "reason": "Net sales of Maharashtra in Q4 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n17": {
+   "id": "n17",
+   "status": "calculate",
+   "reason": "Net sales of Maharashtra in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n18": {
+   "id": "n18",
+   "status": "calculate",
+   "reason": "Net sales of Telangana in Q4 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n19": {
+   "id": "n19",
+   "status": "calculate",
+   "reason": "Net sales of Telangana in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n20": {
+   "id": "n20",
+   "status": "calculate",
+   "reason": "Net sales of all states in Q4 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-Q4"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n21": {
+   "id": "n21",
+   "status": "calculate",
+   "reason": "Net sales of all states in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n22": {
+   "id": "n22",
+   "status": "not_in_data",
+   "reason": "No table holds energy use.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n23": {
+   "id": "n23",
+   "status": "not_in_data",
+   "reason": "No table holds customer survey answers.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n24": {
+   "id": "n24",
+   "status": "calculate",
+   "reason": "Number of different dealers with an order that was not cancelled in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "dealers served",
+     "table": "orders",
+     "function": "count_distinct",
+     "column": "dealer_code",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n25": {
+   "id": "n25",
+   "status": "calculate",
+   "reason": "Net sales of Maharashtra minus net sales of Gujarat in Q1 FY27.",
+   "formula": "difference",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "ahead",
+   "other_readings": []
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 39.552,
+ "input_tokens": 4188,
+ "output_tokens": 6165
+}

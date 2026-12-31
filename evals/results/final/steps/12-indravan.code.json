@@ -1,0 +1,203 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of net_amount for non-cancelled October 2026 orders is 28,397,146, which is 2.84 crore, not lakh.",
+   "right_value": "₹2.84 crore",
+   "verdict": "wrong"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "28,397,146 / 22,603,848 - 1 = 25.63%.",
+   "right_value": "25.6%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of non-cancelled September 2026 net_amount is 22,603,848.",
+   "right_value": "₹2.26 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "28,397,146 - 22,603,848 = 5,793,298.",
+   "right_value": "₹57.93 lakh",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Maharashtra October 4,886,268 / 28,397,146 = 17.21%.",
+   "right_value": "17.2%",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Maharashtra October non-cancelled net sales are 4,886,268; about 11 lakh is Karnataka's figure.",
+   "right_value": "₹49 lakh",
+   "verdict": "wrong"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Gross margin went from 28.23% to 29.35%, a rise of 1.1 percentage points, not 1.1 percent (the relative rise is 4.0%).",
+   "right_value": "1.1 percentage points",
+   "verdict": "wrong"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "October net sales minus costs, divided by net sales, is 29.349%.",
+   "right_value": "29.3%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Pumps October 11,570,727 / 28,397,146 = 40.746%.",
+   "right_value": "40.7%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "October confirmed orders above 500,000 divided by October net sales = 90.48%.",
+   "right_value": "90.5%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "This is the order size limit used by the 90.5% share.",
+   "right_value": "₹5 lakh",
+   "verdict": "limit"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Gujarat September non-cancelled net sales are 7,820,950.",
+   "right_value": "78.21",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Gujarat October non-cancelled net sales are 11,948,507, or 119.48507 lakh, which rounds to 119.49.",
+   "right_value": "119.49",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Gujarat went from 7,820,950 to 11,948,507, a rise of 52.8%, not a fall.",
+   "right_value": "+52.8%",
+   "verdict": "wrong"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Karnataka September non-cancelled net sales are 2,278,367.",
+   "right_value": "22.78",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Karnataka October non-cancelled net sales are 1,109,993; 16.45 includes a cancelled order.",
+   "right_value": "11.10",
+   "verdict": "wrong"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "1,109,993 / 2,278,367 - 1 = -51.28%.",
+   "right_value": "−51.3%",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Maharashtra September non-cancelled net sales are 9,788,114.",
+   "right_value": "97.88",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Maharashtra October non-cancelled net sales are 4,886,268.",
+   "right_value": "48.86",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "4,886,268 / 9,788,114 - 1 = -50.08%.",
+   "right_value": "−50.1%",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Telangana September non-cancelled net sales are 2,716,417.",
+   "right_value": "27.16",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Telangana October non-cancelled net sales are 10,452,378.",
+   "right_value": "104.52",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "10,452,378 / 2,716,417 - 1 = +284.79%.",
+   "right_value": "+284.8%",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Total September non-cancelled net sales are 22,603,848.",
+   "right_value": "226.04",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Total October non-cancelled net sales are 28,397,146, not 326.57 lakh.",
+   "right_value": "283.97",
+   "verdict": "wrong"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "28,397,146 / 22,603,848 - 1 = +25.63%.",
+   "right_value": "+25.6%",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "The orders table has nothing on staff training.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Counted October 2026 orders with status Cancelled: 5.",
+   "right_value": "Five",
+   "verdict": "correct"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "Counted all October 2026 orders: 33.",
+   "right_value": "33",
+   "verdict": "correct"
+  },
+  "n30": {
+   "id": "n30",
+   "calculation": "The five cancelled October orders sum to 7,112,074; 34.16 lakh is September's cancelled value.",
+   "right_value": "₹71.12 lakh",
+   "verdict": "wrong"
+  },
+  "n31": {
+   "id": "n31",
+   "calculation": "Gujarat 11,948,507 minus Maharashtra 4,886,268 in October = 7,062,239.",
+   "right_value": "₹70.62 lakh",
+   "verdict": "correct"
+  },
+  "n32": {
+   "id": "n32",
+   "calculation": "The largest confirmed October order is O-22189 at 2,765,745.",
+   "right_value": "₹27.66 lakh",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 24.877,
+ "input_tokens": 2478,
+ "output_tokens": 3395
+}

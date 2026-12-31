@@ -1,0 +1,249 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Sum of room_revenue for completed bookings, Jul-Sep 2026, is 688,105.",
+   "right_value": "£688.1 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "688,105 against 729,423 is a change of -5.66%, so revenue fell, not rose.",
+   "right_value": "5.7% less",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of room_revenue for completed bookings, Apr-Jun 2026, is 729,423.",
+   "right_value": "£729,423",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Mill Lane room revenue in Q3 2026 sums to 126,000.",
+   "right_value": "£126.0 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "126,000 divided by 688,105 is 18.31%.",
+   "right_value": "18.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Sum of nights for completed bookings in Q3 2026 is 618.",
+   "right_value": "618",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Sum of nights in Q2 2026 without cancelled and no-show bookings is 527; 561 includes them.",
+   "right_value": "527",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n8",
+   "calculation": "618 against 527 room nights is +17.27%.",
+   "right_value": "17.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "Q3 room revenue minus running costs, divided by room revenue, is 32.14%.",
+   "right_value": "32.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Margin rose from 31.35% to 32.14%, which is 0.8 percentage points, not 0.8% (the relative rise is 2.5%).",
+   "right_value": "0.8 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n11",
+   "calculation": "Count of completed Q3 2026 bookings with room_revenue above 5,000 is 37.",
+   "right_value": "37",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "This is the threshold used for the count of bookings.",
+   "right_value": "£5,000",
+   "verdict": "limit"
+  },
+  {
+   "id": "n13",
+   "calculation": "688,105 against 517,441 in Q3 2025 is +32.98%.",
+   "right_value": "33.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "This is the threshold that defines large bookings.",
+   "right_value": "£15,000",
+   "verdict": "limit"
+  },
+  {
+   "id": "n15",
+   "calculation": "Q3 completed bookings above 15,000 make up 81.52% of room revenue.",
+   "right_value": "81.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Harbour House July 2026 room revenue is 46,989.",
+   "right_value": "47.0",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Harbour House August 2026 room revenue is 6,120.",
+   "right_value": "6.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Harbour House September 2026 room revenue is 45,640.",
+   "right_value": "45.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Harbour House Q3 2026 room revenue is 98,749.",
+   "right_value": "98.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Mill Lane July 2026 room revenue is 32,803.",
+   "right_value": "32.8",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "Mill Lane August 2026 room revenue is 56,930.",
+   "right_value": "56.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Mill Lane September 2026 room revenue is 36,267.",
+   "right_value": "36.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "Mill Lane Q3 2026 room revenue is 126,000.",
+   "right_value": "126.0",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "Old Station July 2026 room revenue is 131,955.",
+   "right_value": "132.0",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "Old Station August 2026 room revenue is 102,270.",
+   "right_value": "102.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n26",
+   "calculation": "Old Station September 2026 room revenue is 98,428, which rounds to 98.4.",
+   "right_value": "98.4",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n27",
+   "calculation": "Old Station Q3 2026 room revenue is 332,653.",
+   "right_value": "332.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n28",
+   "calculation": "Orchard Court July 2026 room revenue is 72,553.",
+   "right_value": "72.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n29",
+   "calculation": "Orchard Court August 2026 room revenue is 19,792.",
+   "right_value": "19.8",
+   "verdict": "correct"
+  },
+  {
+   "id": "n30",
+   "calculation": "Orchard Court September 2026 room revenue is 38,358.",
+   "right_value": "38.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n31",
+   "calculation": "Orchard Court Q3 2026 room revenue is 130,703.",
+   "right_value": "130.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n32",
+   "calculation": "July 2026 room revenue for all hotels is 284,300.",
+   "right_value": "284.3",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n33",
+   "calculation": "August 2026 room revenue for all hotels is 185,112.",
+   "right_value": "185.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n34",
+   "calculation": "September 2026 room revenue for all hotels is 218,693.",
+   "right_value": "218.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n35",
+   "calculation": "Q3 2026 room revenue for all hotels is 688,105.",
+   "right_value": "688.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n36",
+   "calculation": "The data has nothing on staff training.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n37",
+   "calculation": "Old Station 332,653 minus Harbour House 98,749 is 233,904.",
+   "right_value": "£233,904",
+   "verdict": "correct"
+  },
+  {
+   "id": "n38",
+   "calculation": "The data has nothing on complaints.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n39",
+   "calculation": "The targets table covers only April to September 2026, so it has no target for the coming quarter.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n40",
+   "calculation": "729,423 minus 688,105 is 41,318, and Q3 is the lower one.",
+   "right_value": "£41,318",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 28.159,
+ "dollars": "0.085248",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

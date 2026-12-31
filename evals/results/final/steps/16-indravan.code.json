@@ -1,0 +1,173 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of net_amount for confirmed orders Oct-Dec 2025 is 35,417,488.",
+   "right_value": "₹3.54 crore",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Confirmed net sales 35,417,488 against 52,869,238 in Q2 is a fall of 33.01%.",
+   "right_value": "33.0%",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of net_amount for confirmed orders Jul-Sep 2025 is 52,869,238.",
+   "right_value": "₹5.29 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Distinct dealer codes among confirmed Q3 orders number 27.",
+   "right_value": "27",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "462 units divided by 36 confirmed Q3 orders is 12.83.",
+   "right_value": "12.8",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Karnataka confirmed net sales fell from 21,625,780 to 11,914,790, which is 44.9%.",
+   "right_value": "44.9%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Karnataka confirmed Q3 net sales sum to 11,914,790.",
+   "right_value": "₹1.19 crore",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Confirmed net sales 35,417,488 against 43,883,160 in Oct-Dec 2024 is a fall of 19.29%.",
+   "right_value": "19.3%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Gross margin rose from 31.14% in Q2 to 32.31% in Q3, a rise of 1.16 percentage points, not percent (the relative rise is 3.7%).",
+   "right_value": "1.2 percentage points",
+   "verdict": "wrong"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Confirmed Q3 net sales less cost, divided by net sales, is 32.31%.",
+   "right_value": "32.3%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Pumps confirmed Q3 net sales sum to 4,008,368.",
+   "right_value": "₹40.08 lakh",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Gujarat confirmed Q2 net sales sum to 14,819,026.",
+   "right_value": "148.19",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Gujarat confirmed Q3 net sales sum to 2,790,213.",
+   "right_value": "27.90",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Karnataka confirmed Q2 net sales sum to 21,625,780.",
+   "right_value": "216.26",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Karnataka confirmed Q3 net sales sum to 11,914,790.",
+   "right_value": "119.15",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Maharashtra confirmed Q2 net sales sum to 16,046,748.",
+   "right_value": "160.47",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Maharashtra confirmed Q3 net sales sum to 13,037,816.",
+   "right_value": "130.38",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Telangana confirmed Q2 net sales sum to 377,684; the printed figure includes cancelled orders (3,504,377).",
+   "right_value": "3.78",
+   "verdict": "wrong"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Telangana confirmed Q3 net sales sum to 7,674,669.",
+   "right_value": "76.75",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "All states' confirmed Q2 net sales sum to 52,869,238.",
+   "right_value": "528.69",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "All states' confirmed Q3 net sales sum to 35,417,488.",
+   "right_value": "354.17",
+   "verdict": "wrong"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The orders table has no data on complaints or settlement times.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "This is a plan for the next quarter, and the orders table holds no plan figures.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Units on confirmed Q3 orders sum to 462.",
+   "right_value": "462",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Units on confirmed Q2 orders sum to 621.",
+   "right_value": "621",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "462 units against 621 is a fall of 25.60%.",
+   "right_value": "25.6%",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "The orders table has no data on staff training.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 21.349,
+ "input_tokens": 2396,
+ "output_tokens": 2853
+}

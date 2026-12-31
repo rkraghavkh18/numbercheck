@@ -1,0 +1,159 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Q1 47,431,359.50 against Q4 49,717,344.02, without returns, is a fall of 4.6%, not a rise.",
+   "right_value": "-4.6%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n2",
+   "calculation": "Sum of freight_charge for non-returned shipments, Jul-Sep 2026, is 47,431,359.50.",
+   "right_value": "$47.43 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of freight_charge for non-returned shipments, Apr-Jun 2026, is 49,717,344.02.",
+   "right_value": "$49.72 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Distinct customer_id among non-returned shipments in Q1 is 1,019.",
+   "right_value": "1,019",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Q1 freight income less handling costs, divided by freight income, is 30.26%.",
+   "right_value": "30.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Margin went from 30.82% in Q4 to 30.26% in Q1, a fall of 0.56 percentage points, not percent (the relative fall is 1.8%).",
+   "right_value": "0.6 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n7",
+   "calculation": "Express 14,945,812.28 divided by Q1 total 47,431,359.50 is 31.51%.",
+   "right_value": "31.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "This is the size limit used for the share that follows.",
+   "right_value": "$10 thousand",
+   "verdict": "limit"
+  },
+  {
+   "id": "n9",
+   "calculation": "Q1 non-returned shipments above 10,000 total 46,012,967.05, divided by 47,431,359.50, which is 97.01%.",
+   "right_value": "97.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Count of delivered Q1 shipments with freight_charge above 10,000 is 1,431.",
+   "right_value": "1,431",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "This is the size limit used for the count before it.",
+   "right_value": "$10,000",
+   "verdict": "limit"
+  },
+  {
+   "id": "n12",
+   "calculation": "Sum of non-returned freight_charge in September 2026 is 16,960,237.53.",
+   "right_value": "$16.96 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "Q4 non-returned Express freight income is 14,187,371.96.",
+   "right_value": "14,187.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Q1 non-returned Express freight income is 14,945,812.28.",
+   "right_value": "14,945.8",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Q4 non-returned Standard freight income is 20,768,549.80.",
+   "right_value": "20,768.5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Q1 non-returned Standard freight income is 19,550,245.12.",
+   "right_value": "19,550.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Q4 non-returned Bulk freight income is 14,761,422.26; the printed figure includes returned shipments (17,029,225.87).",
+   "right_value": "14,761.4",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n18",
+   "calculation": "Q1 non-returned Bulk freight income is 12,935,302.10.",
+   "right_value": "12,935.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Q4 non-returned total freight income is 49,717,344.02.",
+   "right_value": "49,717.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Q1 non-returned total freight income is 47,431,359.50, not 55,020.4 thousand.",
+   "right_value": "47,431.4",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n21",
+   "calculation": "Q1 47,431,359.50 against Jul-Sep 2025 53,206,839.60 is a fall of 10.85%.",
+   "right_value": "10.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Island 11,030,582.12 divided by Q1 total 47,431,359.50 is 23.256%, which rounds to 23.3%.",
+   "right_value": "23.3%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n23",
+   "calculation": "Q1 non-returned Island freight income is 11,030,582.12.",
+   "right_value": "$11.0 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "The data has no customer satisfaction field.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n25",
+   "calculation": "This is a forecast for next quarter, which the shipment data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ ],
+ "seconds": 22.501,
+ "dollars": "0.066708",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

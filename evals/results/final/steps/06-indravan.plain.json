@@ -1,0 +1,173 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Confirmed net sales Jul-Sep 2026 add up to 43,178,167, which is 4.32 crore, not lakh.",
+   "right_value": "₹4.32 crore",
+   "verdict": "wrong"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Q2 43,178,167 against Q1 42,611,538 is up 1.33%.",
+   "right_value": "1.3%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Confirmed net sales Apr-Jun 2026 add up to 42,611,538.",
+   "right_value": "₹4.26 crore",
+   "verdict": "wrong"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Q2 43,178,167 against Jul-Sep 2025 confirmed 39,430,785 is up 9.50%.",
+   "right_value": "9.5%",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Counted confirmed Q2 orders above 1,500,000: O-15782, O-15811, O-15836, O-15840 and O-15853.",
+   "right_value": "5",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "This is the threshold used for the count of large orders.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "43,178,167 divided by 44 confirmed orders is 981,322, or 9.81 lakh, just under 10 lakh.",
+   "right_value": "₹10 lakh",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Karnataka 9,705,379 divided by Telangana 6,051,960 is 1.60.",
+   "right_value": "1.6",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Q2 net sales 43,178,167 less costs 29,511,287, divided by net sales, is 31.65%.",
+   "right_value": "31.7%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Margin fell from 33.95% in Q1 to 31.65% in Q2, which is 2.3 percentage points, not 2.3 percent (relative fall 6.8%).",
+   "right_value": "2.3 percentage points",
+   "verdict": "wrong"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "504 units divided by 44 confirmed orders is 11.45.",
+   "right_value": "11.5",
+   "verdict": "wrong"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Confirmed net sales in July 2026 add up to 13,009,566.",
+   "right_value": "130.10",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Confirmed units in July 2026 add up to 160.",
+   "right_value": "160",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Confirmed net sales in August 2026 add up to 17,445,636.",
+   "right_value": "174.46",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Confirmed units in August 2026 add up to 207.",
+   "right_value": "207",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Confirmed net sales in September 2026 add up to 12,722,965.",
+   "right_value": "127.23",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Confirmed units in September 2026 add up to 137.",
+   "right_value": "137",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "The three months' confirmed net sales add up to 43,178,167.",
+   "right_value": "431.78",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "160 + 207 + 137 units is 504.",
+   "right_value": "504",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "43,178,167 less 42,611,538 is 566,629.",
+   "right_value": "₹5.67 lakh",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Confirmed units in Apr-Jun 2026 are 186 + 192 + 101 = 479.",
+   "right_value": "479",
+   "verdict": "wrong"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Confirmed units in Jul-Sep 2026 add up to 504.",
+   "right_value": "504",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "504 units against 479 in Q1 is up 5.22%.",
+   "right_value": "5.2%",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "August is the highest month of Q2, with confirmed net sales of 17,445,636.",
+   "right_value": "₹1.74 crore",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Maharashtra's confirmed Q2 net sales add up to 22,269,980; 0.52 crore is Gujarat's figure.",
+   "right_value": "₹2.23 crore",
+   "verdict": "wrong"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Maharashtra went from 12,815,945 in Q1 to 22,269,980 in Q2, which is 73.8% up, not down.",
+   "right_value": "73.8% higher",
+   "verdict": "wrong"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "The orders data holds no customer survey results.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 36.869,
+ "input_tokens": 6002,
+ "output_tokens": 5687
+}

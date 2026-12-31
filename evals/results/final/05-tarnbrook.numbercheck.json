@@ -1,0 +1,1715 @@
+{
+ "answers": {
+  "format": 1,
+  "version": "0.1.0",
+  "created": "2026-12-31T20:07:03+00:00",
+  "source": "a separate Claude Code agent without tools",
+  "blindness": "blindness requested, not guaranteed",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "fingerprint": "d3eebfde5bfb0ffc2a3cca75ee9c6dbda47aed846b9f748673cbe3e56f7f41dd",
+  "recipes": [
+   {
+    "id": "n1",
+    "status": "calculate",
+    "reason": "Freight income in Q4 FY2026, excluding returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n2",
+    "status": "calculate",
+    "reason": "Freight income in Q1 FY2027, excluding returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n3",
+    "status": "calculate",
+    "reason": "Percentage change in freight income from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "down",
+    "direction_word": "loss",
+    "other_readings": []
+   },
+   {
+    "id": "n4",
+    "status": "calculate",
+    "reason": "Average freight income per delivered shipment in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income per delivered shipment",
+      "table": "shipments",
+      "function": "avg",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n5",
+    "status": "condition",
+    "reason": "It is the freight charge limit that defines large shipments for n6.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n6",
+    "status": "calculate",
+    "reason": "Share of Q1 FY2027 freight income that came from shipments with a freight charge over the limit.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income from large shipments",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "freight_charge",
+        "op": ">",
+        "values": [
+         {
+          "ref": "n5"
+         }
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n7",
+    "status": "calculate",
+    "reason": "Gross margin in Q1 FY2027 less gross margin in Q4 FY2026.",
+    "formula": "ratio_change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income minus handling costs",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "minus",
+      "other_column": "handling_cost",
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "c",
+      "term": "freight income minus handling costs",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "minus",
+      "other_column": "handling_cost",
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "d",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "down",
+    "direction_word": "narrowed",
+    "other_readings": []
+   },
+   {
+    "id": "n8",
+    "status": "calculate",
+    "reason": "Gross margin in Q1 FY2027: freight income minus handling costs, divided by freight income.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income minus handling costs",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "minus",
+      "other_column": "handling_cost",
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n9",
+    "status": "calculate",
+    "reason": "Number of delivered shipments in Q1 FY2027 with a freight charge above the limit.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "delivered shipments",
+      "table": "shipments",
+      "function": "count_rows",
+      "column": null,
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "freight_charge",
+        "op": ">",
+        "values": [
+         {
+          "ref": "n10"
+         }
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n10",
+    "status": "condition",
+    "reason": "It is the freight charge limit used by the count in n9.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n11",
+    "status": "calculate",
+    "reason": "Coastal freight income in Q4 FY2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Coastal"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n12",
+    "status": "calculate",
+    "reason": "Coastal freight income in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Coastal"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n13",
+    "status": "calculate",
+    "reason": "Percentage change in Coastal freight income from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Coastal"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Coastal"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n14",
+    "status": "calculate",
+    "reason": "Inland freight income in Q4 FY2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n15",
+    "status": "calculate",
+    "reason": "Inland freight income in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n16",
+    "status": "calculate",
+    "reason": "Percentage change in Inland freight income from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n17",
+    "status": "calculate",
+    "reason": "Northern freight income in Q4 FY2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n18",
+    "status": "calculate",
+    "reason": "Northern freight income in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n19",
+    "status": "calculate",
+    "reason": "Percentage change in Northern freight income from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n20",
+    "status": "calculate",
+    "reason": "Island freight income in Q4 FY2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n21",
+    "status": "calculate",
+    "reason": "Island freight income in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n22",
+    "status": "calculate",
+    "reason": "Percentage change in Island freight income from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n23",
+    "status": "calculate",
+    "reason": "Total freight income across all lanes in Q4 FY2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n24",
+    "status": "calculate",
+    "reason": "Total freight income across all lanes in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n25",
+    "status": "calculate",
+    "reason": "Percentage change in total freight income from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n26",
+    "status": "calculate",
+    "reason": "Number of pallets in Q4 FY2026, excluding returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "number of pallets",
+      "table": "shipments",
+      "function": "sum",
+      "column": "pallets",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n27",
+    "status": "calculate",
+    "reason": "Number of pallets in Q1 FY2027, excluding returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "number of pallets",
+      "table": "shipments",
+      "function": "sum",
+      "column": "pallets",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n28",
+    "status": "calculate",
+    "reason": "Percentage change in the number of pallets from Q4 FY2026 to Q1 FY2027.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "number of pallets",
+      "table": "shipments",
+      "function": "sum",
+      "column": "pallets",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "number of pallets",
+      "table": "shipments",
+      "function": "sum",
+      "column": "pallets",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2026-Q4"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "down",
+    "direction_word": "down",
+    "other_readings": []
+   },
+   {
+    "id": "n29",
+    "status": "calculate",
+    "reason": "Average number of pallets per delivered shipment in Q1 FY2027.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "pallets per delivered shipment",
+      "table": "shipments",
+      "function": "avg",
+      "column": "pallets",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "FY2027-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n30",
+    "status": "not_in_data",
+    "reason": "No table holds newsletter readers.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   }
+  ],
+  "second": [
+   {
+    "id": "n1",
+    "key": "de5f58a4ee74ceba",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n2",
+    "key": "b93cd57546a284ee",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n3",
+    "key": "a17832cffbb7ea4c",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n4",
+    "key": "25353b27e1dddb58",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n6",
+    "key": "658695079bbe6772",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n7",
+    "key": "cec7fb98359f7584",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n8",
+    "key": "6689b020fe7025aa",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n9",
+    "key": "afc1ca23bec95c9a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n11",
+    "key": "02bee162d4fb5620",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n12",
+    "key": "1de28eed7143bbf3",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n13",
+    "key": "38682a899ef96c76",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n14",
+    "key": "74ccc6eecb041ee2",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n15",
+    "key": "629b0117b106b8e3",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n16",
+    "key": "7077d4d4fcbb861a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n17",
+    "key": "78f1ea434b094906",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n18",
+    "key": "77ca0374b568bc01",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n19",
+    "key": "cd533b19cbc6ce80",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n20",
+    "key": "375789fde3cadc2b",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n21",
+    "key": "f2006c7c62921b1c",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n22",
+    "key": "8ff53caba7493e56",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n23",
+    "key": "15896591666dafe3",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n24",
+    "key": "e47d732d6fbe8f21",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n25",
+    "key": "7a02cb4411140f73",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n26",
+    "key": "73bc72754458ffe4",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n27",
+    "key": "a1b7c97ba2251306",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n28",
+    "key": "e0bd5a890adc352a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n29",
+    "key": "66e59f18955397bd",
+    "answer": "same",
+    "reason": ""
+   }
+  ],
+  "changed": [],
+  "usage": null
+ },
+ "first_read": {
+  "seconds": 50.043,
+  "dollars": "0.17762"
+ },
+ "seconds": 56.294,
+ "dollars": "0.209896"
+}

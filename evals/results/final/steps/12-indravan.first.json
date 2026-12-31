@@ -1,0 +1,1746 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "status": "calculate",
+   "reason": "Net sales in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n2": {
+   "id": "n2",
+   "status": "calculate",
+   "reason": "Percentage growth of net sales in October 2026 against September 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "more",
+   "other_readings": []
+  },
+  "n3": {
+   "id": "n3",
+   "status": "calculate",
+   "reason": "Net sales in September 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n4": {
+   "id": "n4",
+   "status": "calculate",
+   "reason": "Net sales in October 2026 minus net sales in September 2026.",
+   "formula": "difference",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "increased",
+   "other_readings": []
+  },
+  "n5": {
+   "id": "n5",
+   "status": "calculate",
+   "reason": "Maharashtra's net sales as a share of all net sales in October 2026.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n6": {
+   "id": "n6",
+   "status": "calculate",
+   "reason": "Maharashtra's net sales in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n7": {
+   "id": "n7",
+   "status": "calculate",
+   "reason": "Gross margin in October 2026 minus gross margin in September 2026.",
+   "formula": "ratio_change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales minus product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "c",
+     "term": "net sales minus product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "d",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "widened",
+   "other_readings": []
+  },
+  "n8": {
+   "id": "n8",
+   "status": "calculate",
+   "reason": "Gross margin in October 2026: net sales minus product costs, divided by net sales.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales minus product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n9": {
+   "id": "n9",
+   "status": "calculate",
+   "reason": "Net sales of Pumps as a share of all net sales in October 2026.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "category",
+       "op": "=",
+       "values": [
+        "Pumps"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n10": {
+   "id": "n10",
+   "status": "calculate",
+   "reason": "Net sales from confirmed orders above the limit as a share of all net sales in October 2026.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "net_amount",
+       "op": ">",
+       "values": [
+        {
+         "ref": "n11"
+        }
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n11": {
+   "id": "n11",
+   "status": "condition",
+   "reason": "It is the order value limit used by the share in n10.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n12": {
+   "id": "n12",
+   "status": "calculate",
+   "reason": "Gujarat's net sales in September 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n13": {
+   "id": "n13",
+   "status": "calculate",
+   "reason": "Gujarat's net sales in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n14": {
+   "id": "n14",
+   "status": "calculate",
+   "reason": "Percentage change of Gujarat's net sales from September to October 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n15": {
+   "id": "n15",
+   "status": "calculate",
+   "reason": "Karnataka's net sales in September 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n16": {
+   "id": "n16",
+   "status": "calculate",
+   "reason": "Karnataka's net sales in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n17": {
+   "id": "n17",
+   "status": "calculate",
+   "reason": "Percentage change of Karnataka's net sales from September to October 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n18": {
+   "id": "n18",
+   "status": "calculate",
+   "reason": "Maharashtra's net sales in September 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n19": {
+   "id": "n19",
+   "status": "calculate",
+   "reason": "Maharashtra's net sales in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n20": {
+   "id": "n20",
+   "status": "calculate",
+   "reason": "Percentage change of Maharashtra's net sales from September to October 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n21": {
+   "id": "n21",
+   "status": "calculate",
+   "reason": "Telangana's net sales in September 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n22": {
+   "id": "n22",
+   "status": "calculate",
+   "reason": "Telangana's net sales in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n23": {
+   "id": "n23",
+   "status": "calculate",
+   "reason": "Percentage change of Telangana's net sales from September to October 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n24": {
+   "id": "n24",
+   "status": "calculate",
+   "reason": "Net sales of all states in September 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n25": {
+   "id": "n25",
+   "status": "calculate",
+   "reason": "Net sales of all states in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n26": {
+   "id": "n26",
+   "status": "calculate",
+   "reason": "Percentage change of total net sales from September to October 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-09"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n27": {
+   "id": "n27",
+   "status": "not_in_data",
+   "reason": "No table holds staff or training records.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n28": {
+   "id": "n28",
+   "status": "calculate",
+   "reason": "Number of cancelled orders in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "cancelled orders",
+     "table": "orders",
+     "function": "count_rows",
+     "column": null,
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n29": {
+   "id": "n29",
+   "status": "calculate",
+   "reason": "Number of all orders in October 2026, cancelled ones included.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "orders",
+     "table": "orders",
+     "function": "count_rows",
+     "column": null,
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n30": {
+   "id": "n30",
+   "status": "calculate",
+   "reason": "Total net amount of the cancelled orders in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "value of cancelled orders",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n31": {
+   "id": "n31",
+   "status": "calculate",
+   "reason": "Gujarat's net sales minus Maharashtra's net sales in October 2026.",
+   "formula": "difference",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "ahead",
+   "other_readings": []
+  },
+  "n32": {
+   "id": "n32",
+   "status": "calculate",
+   "reason": "Largest net amount of a single confirmed order in October 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "biggest single confirmed order",
+     "table": "orders",
+     "function": "max",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Confirmed"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "2026-10"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 54.107,
+ "input_tokens": 4291,
+ "output_tokens": 8676
+}

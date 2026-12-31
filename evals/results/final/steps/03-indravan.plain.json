@@ -1,0 +1,161 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Confirmed orders Apr-Jun 2026 add up to 37,398,861 rupees, which is 3.74 crore, not lakh.",
+   "right_value": "₹3.74 crore",
+   "verdict": "wrong"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "37,398,861 against 30,261,570 in Q4 is a rise of 23.6%.",
+   "right_value": "23.6%",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Confirmed orders Jan-Mar 2026 add up to 30,261,570 rupees.",
+   "right_value": "₹3.03 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Units on confirmed Q1 orders: 150 + 118 + 172 = 440.",
+   "right_value": "440",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Units on confirmed Q4 orders: 104 + 77 + 148 = 329.",
+   "right_value": "329",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "440 units against 329 is a rise of 33.7%.",
+   "right_value": "33.7%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Q1 Maharashtra 20,681,463 divided by Karnataka 2,082,414 is 9.93.",
+   "right_value": "9.9",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "The 16 confirmed Q1 orders above 10 lakh add up to 26,334,406, divided by 37,398,861.",
+   "right_value": "70.4%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "This is the order size limit used by the 70.4% share.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "440 units divided by 36 confirmed Q1 orders is 12.22.",
+   "right_value": "12.2",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Confirmed June 2026 orders add up to 15,894,422; the printed figure includes the cancelled order of 374,491.",
+   "right_value": "₹1.59 crore",
+   "verdict": "wrong"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Confirmed Q4 Gujarat orders: 378,345 + 639,726 + 1,293,078 = 2,311,149; the printed figure is Maharashtra's.",
+   "right_value": "23.11",
+   "verdict": "wrong"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Confirmed Q1 Gujarat orders add up to 8,519,262.",
+   "right_value": "85.19",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Confirmed Q4 Karnataka orders add up to 5,727,578.",
+   "right_value": "57.28",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Confirmed Q1 Karnataka orders: 1,616,260 + 466,154 = 2,082,414.",
+   "right_value": "20.82",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Confirmed Q4 Maharashtra orders add up to 20,047,223.",
+   "right_value": "200.47",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Confirmed Q1 Maharashtra orders add up to 20,681,463.",
+   "right_value": "206.81",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Confirmed Q4 Telangana orders: 159,966 + 1,390,057 + 129,331 + 496,266 = 2,175,620.",
+   "right_value": "21.76",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Confirmed Q1 Telangana orders: 2,544,418 + 1,343,790 + 771,419 + 1,456,095 = 6,115,722; the printed figure is Q4's.",
+   "right_value": "61.16",
+   "verdict": "wrong"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "All confirmed Q4 orders add up to 30,261,570.",
+   "right_value": "302.62",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "All confirmed Q1 orders add up to 37,398,861.",
+   "right_value": "373.99",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The data has nothing on energy use.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "The data has no survey results.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Counted the different dealer codes on confirmed Q1 orders.",
+   "right_value": "24",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Q1 Maharashtra 20,681,463 minus Gujarat 8,519,262 is 12,162,201.",
+   "right_value": "₹1.22 crore",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 29.161,
+ "input_tokens": 5596,
+ "output_tokens": 4494
+}

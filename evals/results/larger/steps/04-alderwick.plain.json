@@ -1,0 +1,179 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Added completed bookings for Jul-Sep 2026: agency 2,321,615 + corporate 1,576,981 + direct 2,466,312 = 6,364,908.",
+   "right_value": "£6.36 million",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Compared Q3 of 6,364,908 with Q2 of about 5.29 million; the Q2 total was inferred from the report's own hotel figures and changes, not re-added row by row.",
+   "right_value": "20.2%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Q2 completed revenue implied by the four hotel figures and their changes is about 5,294.6 thousand; checked for consistency, not re-added row by row.",
+   "right_value": "£5.29 million",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "5,014 nights over 387 completed Q3 bookings is 12.96.",
+   "right_value": "13.0",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Q3 completed revenue of 6,364.9 thousand less running costs of about 4,519.9 thousand, as a share of revenue, is 29.0%.",
+   "right_value": "29.0%",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "The change between two margins is a difference in percentage points, not a percent; the Q2 margin itself was not re-added row by row.",
+   "right_value": "1.8 percentage points",
+   "verdict": "wrong"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Mill Lane's 2,115.1 thousand divided by the total of 6,364.9 thousand is 33.2%.",
+   "right_value": "33.2%",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Mill Lane's Q3 completed revenue is about 2,115.1 thousand, which also fits its 33.2% share, not 2.35 million.",
+   "right_value": "£2.12 million",
+   "verdict": "wrong"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Old Station's 1,092,965 is 293,412 above Harbour House's 799,553, so the direction is wrong.",
+   "right_value": "£293,412 more",
+   "verdict": "wrong"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Old Station's 1,093.0 thousand divided by Harbour House's 799.6 thousand is 1.37.",
+   "right_value": "1.4",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Added the 136 completed agency bookings in Q3: 2,321,615.",
+   "right_value": "£2.32 million",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Added Harbour House's completed Q3 bookings: 799,553.",
+   "right_value": "799.6",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Compared Harbour House's 799.6 thousand with an implied Q2 of about 1,177.6 thousand; Q2 was checked for consistency with the total, not re-added row by row.",
+   "right_value": "−32.1%",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Mill Lane's completed Q3 revenue agrees with the re-added total once the other hotels are taken off, and with its 33.2% share.",
+   "right_value": "2,115.1",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Compared Mill Lane's 2,115.1 thousand with an implied Q2 of about 1,307.2 thousand; Q2 was checked for consistency with the total, not re-added row by row.",
+   "right_value": "+61.8%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Old Station's completed Q3 revenue is 1,092,965, consistent with the re-added total.",
+   "right_value": "1,093.0",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Compared Old Station's 1,093.0 thousand with an implied Q2 of about 1,307.4 thousand; Q2 was checked for consistency with the total, not re-added row by row.",
+   "right_value": "−16.4%",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Orchard Court's completed Q3 revenue agrees with the re-added total once the other three hotels are taken off.",
+   "right_value": "2,357.3",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Compared Orchard Court's 2,357.3 thousand with an implied Q2 of about 1,502.4 thousand; Q2 was checked for consistency with the total, not re-added row by row.",
+   "right_value": "+56.9%",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "All completed Q3 bookings add up to 6,364,908, and the four hotel rows also add up to about that, not 4,582.7.",
+   "right_value": "6,364.9",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Compared Q3 of 6,364.9 thousand with Q2 of about 5,294.6 thousand, as implied by the hotel rows.",
+   "right_value": "+20.2%",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The data has no website visits.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Completed corporate revenue of 1,576,981 divided by 6,364,908 is 24.78%, which rounds to 24.8%.",
+   "right_value": "24.8%",
+   "verdict": "wrong"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Counted cancelled Q3 bookings: 10 in July, 16 in August and 18 in September.",
+   "right_value": "44",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Counted all Q3 bookings: 387 completed, 44 cancelled and 16 no-shows.",
+   "right_value": "447",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Added room revenue of the 44 cancelled bookings: 210,807 + 245,022 + 275,388 = 731,217.",
+   "right_value": "£731.2 thousand",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "Compared Harbour House's 799,553 with an implied Q2 of about 1,177.6 thousand; Q2 was checked for consistency with the total, not re-added row by row.",
+   "right_value": "32.1%",
+   "verdict": "correct"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Added Harbour House's completed Q3 bookings: 799,553.",
+   "right_value": "£799,553",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 88.508,
+ "input_tokens": 37055,
+ "output_tokens": 12658
+}

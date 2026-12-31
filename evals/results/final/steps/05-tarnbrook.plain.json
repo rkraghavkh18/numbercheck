@@ -1,0 +1,191 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of freight_charge for delivered shipments Apr-Jun 2026 is 1,141,072.50.",
+   "right_value": "$1.14 million",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Sum of freight_charge for delivered shipments Jul-Sep 2026 is 990,399.41.",
+   "right_value": "$990,399",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "990,399.41 against 1,141,072.50 is a fall of 13.20%.",
+   "right_value": "13.2%",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "990,399.41 divided by 39 delivered shipments in Q1 is 25,394.86.",
+   "right_value": "$25,395",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "This is the threshold that defines large shipments.",
+   "right_value": "$10,000",
+   "verdict": "limit"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Delivered Q1 shipments over 10,000 total 946,486.58, divided by 990,399.41 is 95.57%.",
+   "right_value": "95.6%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Gross margin went from 32.81% in Q4 to 30.09% in Q1, a fall of 2.72 points.",
+   "right_value": "2.7 percentage points",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "(990,399.41 - 692,354.88 handling cost) / 990,399.41 is 30.09%.",
+   "right_value": "30.1%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Of 39 delivered Q1 shipments, all but two (4,931.43 and 4,333.51) are above 5,000.",
+   "right_value": "37",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "This is the threshold used for the shipment count.",
+   "right_value": "$5,000",
+   "verdict": "limit"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Delivered Coastal freight in Q4 sums to 143,391.39.",
+   "right_value": "143.4",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Delivered Coastal freight in Q1 sums to 66,093.92.",
+   "right_value": "66.1",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "66,093.92 against 143,391.39 is a change of -53.9%.",
+   "right_value": "−53.9%",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Delivered Inland freight in Q4 sums to 278,855.73.",
+   "right_value": "278.9",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Delivered Inland freight in Q1 sums to 420,237.44.",
+   "right_value": "420.2",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "420,237.44 against 278,855.73 is a change of +50.7%.",
+   "right_value": "+50.7%",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Delivered Northern freight in Q4 sums to 361,155.50.",
+   "right_value": "361.2",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Delivered Northern freight in Q1 sums to 276,822.14.",
+   "right_value": "276.8",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "276,822.14 against 361,155.50 is a change of -23.35%.",
+   "right_value": "−23.4%",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Delivered Island freight in Q4 sums to 357,669.88.",
+   "right_value": "357.7",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Delivered Island freight in Q1 sums to 227,245.91.",
+   "right_value": "227.2",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "227,245.91 against 357,669.88 is a change of -36.5%.",
+   "right_value": "−36.5%",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "The four lanes in Q4 sum to 1,141,072.50.",
+   "right_value": "1,141.1",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The four lanes in Q1 sum to 990,399.41.",
+   "right_value": "990.4",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "990,399.41 against 1,141,072.50 is a change of -13.2%.",
+   "right_value": "−13.2%",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Pallets on delivered shipments in Q4 sum to 452.",
+   "right_value": "452",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "Pallets on delivered shipments in Q1 sum to 387.",
+   "right_value": "387",
+   "verdict": "correct"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "387 against 452 pallets is a fall of 14.38%.",
+   "right_value": "14.4%",
+   "verdict": "correct"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "387 pallets divided by 39 delivered shipments is 9.92.",
+   "right_value": "9.9",
+   "verdict": "correct"
+  },
+  "n30": {
+   "id": "n30",
+   "calculation": "The shipments data holds nothing about newsletter readers.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 39.522,
+ "input_tokens": 5771,
+ "output_tokens": 6186
+}

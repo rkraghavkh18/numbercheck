@@ -1,0 +1,173 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Confirmed net_amount for Apr-Sep 2026 adds up to 54,339,119.",
+   "right_value": "₹5.43 crore",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "54,339,119 against H2's 53,868,232 is a rise of 0.9%, so the half finished ahead, not behind.",
+   "right_value": "0.9% ahead",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Confirmed net_amount for Oct 2025-Mar 2026 adds up to 53,868,232.",
+   "right_value": "₹5.39 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "This is the threshold that defines large orders.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Confirmed H1 orders over 10 lakh total 41,239,860, divided by 54,339,119.",
+   "right_value": "75.9%",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Gujarat went from 10,908,305 in H2 to 7,102,150 in H1, a fall of 34.9%.",
+   "right_value": "34.9%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Gujarat confirmed H1 net sales are 7,102,150, which is lakh, not crore.",
+   "right_value": "₹71.02 lakh",
+   "verdict": "wrong"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "54,339,119 minus 53,868,232 is 470,887.",
+   "right_value": "₹4.71 lakh",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "The largest confirmed H1 order is O-35077 at 2,431,590.",
+   "right_value": "₹24.32 lakh",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Net sales 54,339,119 less costs 37,904,783 leaves 16,434,336, which is 30.24% of net sales.",
+   "right_value": "30.2%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "H1 margin of 30.244% minus H2 margin of 26.994% is 3.25 points, rounded up.",
+   "right_value": "3.3 percentage points",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Counted the distinct dealer codes on confirmed H1 orders.",
+   "right_value": "22",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Gujarat confirmed H2 net sales add up to 10,908,305.",
+   "right_value": "109.08",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Gujarat confirmed H1 net sales add up to 7,102,150; the printed figure is Maharashtra's.",
+   "right_value": "71.02",
+   "verdict": "wrong"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Karnataka confirmed H2 net sales add up to 13,672,724.",
+   "right_value": "136.73",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Karnataka confirmed H1 net sales add up to 14,553,921; the printed figure is the H2 one.",
+   "right_value": "145.54",
+   "verdict": "wrong"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Maharashtra confirmed H2 net sales add up to 11,669,776.",
+   "right_value": "116.70",
+   "verdict": "wrong"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Maharashtra confirmed H1 net sales add up to 18,837,713.",
+   "right_value": "188.38",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Telangana confirmed H2 net sales add up to 17,617,427.",
+   "right_value": "176.17",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Telangana confirmed H1 net sales add up to 13,845,335.",
+   "right_value": "138.45",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "All confirmed H2 net sales add up to 53,868,232.",
+   "right_value": "538.68",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "All confirmed H1 net sales add up to 54,339,119.",
+   "right_value": "543.39",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Of 47 confirmed H1 orders, 9 are below 5 lakh, which leaves 38 above.",
+   "right_value": "38",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "This is the threshold for the order count.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "The data has nothing on complaints or settlement times.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "54,339,119 against 47,897,172 for confirmed Apr-Sep 2025 orders is a rise of 13.45%, just under the rounding point.",
+   "right_value": "13.4%",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "Confirmed H1 orders in Tools add up to 15,527,195.",
+   "right_value": "₹1.55 crore",
+   "verdict": "wrong"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 44.769,
+ "input_tokens": 6312,
+ "output_tokens": 6934
+}

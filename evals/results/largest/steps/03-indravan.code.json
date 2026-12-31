@@ -1,0 +1,161 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of net_amount for confirmed orders Jul-Sep 2026 = 1,562,863,370.",
+   "right_value": "₹156.3 crore",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "1,562,863,370 against 1,612,700,415 in Q1 is -3.09%.",
+   "right_value": "3.1%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of net_amount for confirmed orders Apr-Jun 2026 = 1,612,700,415.",
+   "right_value": "₹161.3 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Q1 less Q2 net sales = 49,837,045 rupees, which is 4.98 crore, not lakh.",
+   "right_value": "₹4.98 crore",
+   "verdict": "wrong"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "18,982 units divided by 1,609 confirmed Q2 orders = 11.797.",
+   "right_value": "11.8",
+   "verdict": "wrong"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Seeds 602,472,146 divided by Q2 net sales 1,562,863,370 = 38.55%.",
+   "right_value": "38.5%",
+   "verdict": "wrong"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "1,562,863,370 against 1,667,891,752 in Jul-Sep 2025 is -6.30%.",
+   "right_value": "6.3%",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Counted confirmed Q2 orders with net_amount above 500,000.",
+   "right_value": "1,226",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "This is the threshold used for the order count in n8.",
+   "right_value": "₹5 lakh",
+   "verdict": "limit"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Confirmed Q2 net sales for Gujarat = 338,704,513; the printed figure is Maharashtra's.",
+   "right_value": "3,387.05",
+   "verdict": "wrong"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Gujarat 338,704,513 against 296,208,287 in Q1 is +14.35%.",
+   "right_value": "+14.3%",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Confirmed Q2 net sales for Karnataka = 382,853,582.",
+   "right_value": "3,828.54",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Karnataka 382,853,582 against 336,430,899 in Q1 is +13.80%.",
+   "right_value": "+13.8%",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Confirmed Q2 net sales for Maharashtra = 581,130,748.",
+   "right_value": "5,811.31",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Maharashtra 581,130,748 against 646,673,508 in Q1 is -10.14%.",
+   "right_value": "−10.1%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Confirmed Q2 net sales for Telangana = 260,174,527.",
+   "right_value": "2,601.75",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Telangana 260,174,527 against 333,387,721 in Q1 is -21.96%.",
+   "right_value": "−22.0%",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Confirmed Q2 net sales for all states = 1,562,863,370.",
+   "right_value": "15,628.63",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Total 1,562,863,370 against 1,612,700,415 in Q1 is -3.09%.",
+   "right_value": "−3.1%",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Counted distinct dealer codes on confirmed Q2 orders = 1,013.",
+   "right_value": "1,013",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "The orders table has no staff data.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The orders table has no call data.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Sum of units on confirmed Q2 orders = 18,982.",
+   "right_value": "18,982",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "18,982 units against 19,193 in Q1 is -1.10%.",
+   "right_value": "1.1%",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Sum of units on confirmed Q1 orders = 19,193.",
+   "right_value": "19,193",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 20.908,
+ "input_tokens": 2306,
+ "output_tokens": 2674
+}

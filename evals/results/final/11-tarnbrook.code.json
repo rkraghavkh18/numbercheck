@@ -1,0 +1,201 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Sum of freight_charge for non-returned October 2026 shipments is 725,715.35.",
+   "right_value": "$725,715",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "725,715.35 / 720,079.33 - 1 = 0.78%.",
+   "right_value": "0.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of freight_charge for non-returned September 2026 shipments is 720,079.33.",
+   "right_value": "$720,079",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Delivered October shipments above 10,000 sum to 709,862.62, divided by 725,715.35 = 97.8%; 98.2% comes only if returned shipments are included.",
+   "right_value": "97.8%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n5",
+   "calculation": "Threshold used by the share figure.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n6",
+   "calculation": "October Inland 282,520.00 / Island 110,069.41 = 2.567.",
+   "right_value": "2.6",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n7",
+   "calculation": "October non-returned freight income minus handling costs, divided by freight income, = 28.51%.",
+   "right_value": "28.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "September margin 31.25% minus October margin 28.51% = 2.73 points lower.",
+   "right_value": "2.7 percentage points",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "Count of October shipments with status Returned is 4.",
+   "right_value": "Four",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Count of all October shipments is 28.",
+   "right_value": "28",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Sum of freight_charge of the 4 returned October shipments is 159,932.97.",
+   "right_value": "$159,933",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "October Inland 282,520.00 minus Northern 11,859.78 = 270,660.22.",
+   "right_value": "$270.7 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "September non-returned Coastal freight income is 187,210.86.",
+   "right_value": "187.2",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n14",
+   "calculation": "October non-returned Coastal freight income is 321,266.16.",
+   "right_value": "321.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Coastal 321,266.16 / 187,210.86 - 1 = +71.6%.",
+   "right_value": "+71.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "September non-returned Inland freight income is 199,637.62.",
+   "right_value": "199.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "October non-returned Inland freight income is 282,520.00.",
+   "right_value": "282.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n18",
+   "calculation": "Inland 282,520.00 / 199,637.62 - 1 = +41.5%.",
+   "right_value": "+41.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "September non-returned Northern freight income is 209,551.81.",
+   "right_value": "209.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "October non-returned Northern freight income is 11,859.78.",
+   "right_value": "11.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "Northern 11,859.78 / 209,551.81 - 1 = -94.3%.",
+   "right_value": "−94.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "September non-returned Island freight income is 123,679.04.",
+   "right_value": "123.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "October non-returned Island freight income is 110,069.41.",
+   "right_value": "110.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "Island 110,069.41 / 123,679.04 - 1 = -11.0%.",
+   "right_value": "−11.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "Total September non-returned freight income is 720,079.33.",
+   "right_value": "720.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n26",
+   "calculation": "Total October non-returned freight income is 725,715.35.",
+   "right_value": "725.7",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n27",
+   "calculation": "Total 725,715.35 / 720,079.33 - 1 = +0.8%.",
+   "right_value": "+0.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n28",
+   "calculation": "Sum of pallets for non-returned October shipments is 216.",
+   "right_value": "216",
+   "verdict": "correct"
+  },
+  {
+   "id": "n29",
+   "calculation": "Sum of pallets for non-returned September shipments is 263.",
+   "right_value": "263",
+   "verdict": "correct"
+  },
+  {
+   "id": "n30",
+   "calculation": "216 / 263 - 1 = -17.9%, a drop.",
+   "right_value": "17.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n31",
+   "calculation": "The shipments data has nothing on newsletter readers.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n32",
+   "calculation": "This is a plan for the coming month, and the data holds no plan figures.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ ],
+ "seconds": 22.926,
+ "dollars": "0.070856",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

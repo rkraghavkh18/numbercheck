@@ -1,0 +1,179 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of non-returned freight charges for Apr-Jun 2026 is 1,193,130.83.",
+   "right_value": "$1.19 million",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "1,193,130.83 against 1,133,764.17 in Q3 is a rise of 5.2%, not a fall.",
+   "right_value": "5.2% higher",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of non-returned freight charges for Jan-Mar 2026 is 1,133,764.17.",
+   "right_value": "$1.13 million",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "1,193,130.83 minus 1,133,764.17 is an increase of 59,366.66.",
+   "right_value": "$59,367",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Coastal rose from 119,058.83 in Q3 to 169,524.67 in Q4, up 42.4%.",
+   "right_value": "42.4%",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Sum of the six non-returned Coastal shipments in Q4 is 169,524.67.",
+   "right_value": "$169,525",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Sum of the three non-returned Inland shipments in Q4 is 148,724.31.",
+   "right_value": "$148.7 thousand",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Inland 148,724.31 divided by total 1,193,130.83 is 12.47%.",
+   "right_value": "12.5%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Q4 income 1,193,130.83 minus handling costs 852,669.20, divided by income, is 28.54%.",
+   "right_value": "28.5%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Q4 margin 28.54% against Q3 margin 30.67% is 2.1 percentage points lower, not 2.1% (the relative fall is 6.9%).",
+   "right_value": "2.1 percentage points",
+   "verdict": "wrong"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "The largest delivered shipment in Q4 is S-15893 at 84,930.34.",
+   "right_value": "$84,930",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Sum of non-returned Coastal shipments in Q3 is 119,058.83.",
+   "right_value": "119.1",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Sum of non-returned Coastal shipments in Q4 is 169,524.67.",
+   "right_value": "169.5",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Sum of non-returned Inland shipments in Q3 is 236,248.90.",
+   "right_value": "236.2",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Sum of non-returned Inland shipments in Q4 is 148,724.31.",
+   "right_value": "148.7",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Sum of non-returned Northern shipments in Q3 is 212,300.79.",
+   "right_value": "212.3",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Sum of non-returned Northern shipments in Q4 is 435,404.18.",
+   "right_value": "435.4",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Sum of non-returned Island shipments in Q3 is 566,155.65, which rounds to 566.2.",
+   "right_value": "566.2",
+   "verdict": "wrong"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Sum of non-returned Island shipments in Q4 is 439,477.67.",
+   "right_value": "439.5",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "The four lanes in Q3 add up to 1,133,764.17.",
+   "right_value": "1,133.8",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "The four lanes in Q4 add up to 1,193,130.83, not 966.4 thousand.",
+   "right_value": "1,193.1",
+   "verdict": "wrong"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Count of delivered Q4 shipments with a freight charge above 10,000 is 34.",
+   "right_value": "34",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "This is the threshold used for the count of shipments, not a claim.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The data has nothing about newsletter readers.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Sum of non-returned pallets in Q4 is 62 + 65 + 153 + 168 = 448.",
+   "right_value": "448",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Sum of non-returned pallets in Q3 is 38 + 108 + 92 + 213 = 451.",
+   "right_value": "451",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "448 against 451 pallets is a fall of 0.67%.",
+   "right_value": "0.7%",
+   "verdict": "correct"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Q4 Northern 435,404.18 minus Coastal 169,524.67 is 265,879.51.",
+   "right_value": "$265,880",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 37.229,
+ "input_tokens": 6000,
+ "output_tokens": 5656
+}

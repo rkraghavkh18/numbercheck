@@ -61,10 +61,13 @@ def marked(report: str, entries: list[dict[str, Any]]) -> str:
     return "".join([*out, report[at:]])
 
 
-def message(folder: Path, facts: dict[str, Any]) -> str:
+def message(folder: Path, facts: dict[str, Any], rows: bool = True) -> str:
     parts = [f"<facts>\n{(folder / 'setup.yaml').read_text(encoding='utf-8')}</facts>"]
     for name in facts["data"]:
         text = (folder / name).with_suffix(".csv").read_text(encoding="utf-8")
+        if not rows:
+            parts.append(f"The table {Path(name).stem} is in {Path(name).stem}.csv.")
+            continue
         parts.append(f'<data table="{Path(name).stem}">\n{text}</data>')
     report = (folder / "report.md").read_text(encoding="utf-8")
     parts.append(f"<report>\n{marked(report, facts['numbers'])}</report>")

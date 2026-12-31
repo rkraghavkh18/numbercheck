@@ -1,0 +1,153 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Q3 completed room revenue 23,541,520 against Q2 23,169,852 is a rise of 1.6%, not a fall.",
+   "right_value": "rose 1.6%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n2",
+   "calculation": "Sum of room revenue for completed bookings in Jul-Sep 2026 is 23,541,520.",
+   "right_value": "£23.54 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of room revenue for completed bookings in Apr-Jun 2026 is 23,169,852.",
+   "right_value": "£23.17 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Direct completed room revenue divided by all completed room revenue in Q3 is 35.70%.",
+   "right_value": "35.7%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Q3 room revenue 23,541,520 divided by 1,564 completed bookings is 15,052.",
+   "right_value": "£15.1 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Q3 2026 23,541,520 against Q3 2025 26,200,941 is a fall of 10.15%.",
+   "right_value": "10.2%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Q3 room revenue less running costs, divided by room revenue, is 30.51%.",
+   "right_value": "30.5%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n8",
+   "calculation": "Margin went from 30.43% in Q2 to 30.51% in Q3, a rise of 0.1 percentage points, not 0.1 percent.",
+   "right_value": "0.1 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n9",
+   "calculation": "This is the booking size limit used for the share that follows.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n10",
+   "calculation": "Room revenue of Q3 completed bookings above 10,000 divided by all Q3 room revenue is 86.32%.",
+   "right_value": "86.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Harbour House Q2 completed room revenue adds up to 6,296,648.",
+   "right_value": "6,296.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Harbour House Q3 completed room revenue adds up to 6,930,432.",
+   "right_value": "6,930.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "Mill Lane Q2 completed room revenue adds up to 2,599,362.",
+   "right_value": "2,599.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Mill Lane Q3 completed room revenue adds up to 2,213,580.",
+   "right_value": "2,213.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Old Station Q2 completed room revenue adds up to 6,694,362.",
+   "right_value": "6,694.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Old Station Q3 completed room revenue adds up to 8,456,242.",
+   "right_value": "8,456.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Orchard Court Q2 completed room revenue adds up to 7,579,480.",
+   "right_value": "7,579.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n18",
+   "calculation": "Orchard Court Q3 completed room revenue adds up to 5,941,266.",
+   "right_value": "5,941.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "All hotels' Q2 completed room revenue adds up to 23,169,852.",
+   "right_value": "23,169.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "All hotels' Q3 completed room revenue adds up to 23,541,520.",
+   "right_value": "23,541.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n21",
+   "calculation": "Mill Lane went from 2,599,362 in Q2 to 2,213,580 in Q3, a fall of 14.84%.",
+   "right_value": "14.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Mill Lane Q3 completed room revenue adds up to 2,213,580.",
+   "right_value": "£2.21 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "The tables hold no website visits.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n24",
+   "calculation": "Counted different guest ids among completed bookings in Q3, which gives 986.",
+   "right_value": "986",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 21.103,
+ "dollars": "0.062804",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

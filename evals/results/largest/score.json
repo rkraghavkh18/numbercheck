@@ -1,0 +1,218 @@
+{
+ "numbercheck": {
+  "numbers": 97,
+  "planted": {
+   "wrong": 20
+  },
+  "right": {
+   "correct": 67
+  },
+  "outside": {
+   "unchecked": 6
+  },
+  "limit": {
+   "limit": 4
+  },
+  "caught_with_the_right_figure": 20,
+  "by_mistake": {
+   "wrong value": {
+    "wrong": 2
+   },
+   "swapped digits": {
+    "wrong": 2
+   },
+   "scale slip": {
+    "wrong": 2
+   },
+   "wrong period": {
+    "wrong": 2
+   },
+   "wrong place or product": {
+    "wrong": 2
+   },
+   "wrong direction": {
+    "wrong": 2
+   },
+   "percent for points": {
+    "wrong": 2
+   },
+   "bad rounding": {
+    "wrong": 2
+   },
+   "wrong table total": {
+    "wrong": 2
+   },
+   "left-out rows included": {
+    "wrong": 2
+   }
+  },
+  "reports": 4,
+  "extra_numbers": {},
+  "dollars": 0.7356,
+  "seconds_median": 50.2,
+  "seconds_longest": 54.5
+ },
+ "one read": {
+  "numbers": 97,
+  "planted": {
+   "wrong": 20
+  },
+  "right": {
+   "correct": 67
+  },
+  "outside": {
+   "unchecked": 6
+  },
+  "limit": {
+   "limit": 4
+  },
+  "caught_with_the_right_figure": 20,
+  "by_mistake": {
+   "wrong value": {
+    "wrong": 2
+   },
+   "swapped digits": {
+    "wrong": 2
+   },
+   "scale slip": {
+    "wrong": 2
+   },
+   "wrong period": {
+    "wrong": 2
+   },
+   "wrong place or product": {
+    "wrong": 2
+   },
+   "wrong direction": {
+    "wrong": 2
+   },
+   "percent for points": {
+    "wrong": 2
+   },
+   "bad rounding": {
+    "wrong": 2
+   },
+   "wrong table total": {
+    "wrong": 2
+   },
+   "left-out rows included": {
+    "wrong": 2
+   }
+  },
+  "reports": 4,
+  "extra_numbers": {},
+  "dollars": 0.612,
+  "seconds_median": 43.4,
+  "seconds_longest": 47.5
+ },
+ "plain": {
+  "numbers": 97,
+  "planted": {
+   "correct": 2,
+   "wrong": 13,
+   "check": 5
+  },
+  "right": {
+   "correct": 54,
+   "check": 13
+  },
+  "outside": {
+   "unchecked": 6
+  },
+  "limit": {
+   "limit": 4
+  },
+  "caught_with_the_right_figure": 11,
+  "by_mistake": {
+   "wrong value": {
+    "check": 2
+   },
+   "swapped digits": {
+    "check": 2
+   },
+   "scale slip": {
+    "wrong": 2
+   },
+   "wrong period": {
+    "wrong": 1,
+    "check": 1
+   },
+   "wrong place or product": {
+    "wrong": 2
+   },
+   "wrong direction": {
+    "wrong": 2
+   },
+   "percent for points": {
+    "wrong": 2
+   },
+   "bad rounding": {
+    "correct": 2
+   },
+   "wrong table total": {
+    "wrong": 2
+   },
+   "left-out rows included": {
+    "wrong": 2
+   }
+  },
+  "reports": 4,
+  "extra_numbers": {},
+  "dollars": 2.9218,
+  "seconds_median": 60.3,
+  "seconds_longest": 98.1
+ },
+ "code": {
+  "numbers": 97,
+  "planted": {
+   "wrong": 20
+  },
+  "right": {
+   "correct": 67
+  },
+  "outside": {
+   "unchecked": 6
+  },
+  "limit": {
+   "limit": 4
+  },
+  "caught_with_the_right_figure": 20,
+  "by_mistake": {
+   "wrong value": {
+    "wrong": 2
+   },
+   "swapped digits": {
+    "wrong": 2
+   },
+   "scale slip": {
+    "wrong": 2
+   },
+   "wrong period": {
+    "wrong": 2
+   },
+   "wrong place or product": {
+    "wrong": 2
+   },
+   "wrong direction": {
+    "wrong": 2
+   },
+   "percent for points": {
+    "wrong": 2
+   },
+   "bad rounding": {
+    "wrong": 2
+   },
+   "wrong table total": {
+    "wrong": 2
+   },
+   "left-out rows included": {
+    "wrong": 2
+   }
+  },
+  "reports": 4,
+  "extra_numbers": {},
+  "dollars": 0.2538,
+  "seconds_median": 21.0,
+  "seconds_longest": 22.5
+ }
+}

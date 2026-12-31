@@ -1,0 +1,251 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of room revenue for July to September 2026, without cancelled and no-show bookings, is 688,105.",
+   "right_value": "£688.1 thousand",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "688,105 against 729,423 in Q2 is a fall of 5.7%, not a rise.",
+   "right_value": "5.7% less",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Q2 2026 room revenue is 161,216 + 267,000 + 301,207 = 729,423.",
+   "right_value": "£729,423",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Mill Lane Q3 is 32,803 + 56,930 + 36,267 = 126,000.",
+   "right_value": "£126.0 thousand",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "126,000 divided by 688,105 is 18.31%.",
+   "right_value": "18.3%",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Q3 2026 room nights are 234 + 162 + 222 = 618.",
+   "right_value": "618",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Q2 2026 room nights without cancelled bookings are 110 + 197 + 220 = 527.",
+   "right_value": "527",
+   "verdict": "wrong"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "618 against the true Q2 figure of 527 is a rise of 17.3%.",
+   "right_value": "17.3%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "(688,105 - 466,939) divided by 688,105 is 32.14%.",
+   "right_value": "32.1%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Margin rose from 31.35% to 32.14%, which is 0.8 percentage points, not 0.8% (the relative rise is 2.5%).",
+   "right_value": "0.8 percentage points",
+   "verdict": "wrong"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Of 40 completed Q3 bookings, 3 are at or below 5,000, leaving 37.",
+   "right_value": "37",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "This is the threshold used for the count of bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "688,105 against Q3 2025 room revenue of 517,441 is a rise of 32.98%.",
+   "right_value": "33.0%",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "This is the threshold that defines large bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Q3 bookings over 15,000 sum to 560,949, which is 81.52% of 688,105.",
+   "right_value": "81.5%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Harbour House July is 6,032 + 22,170 + 18,787 = 46,989.",
+   "right_value": "47.0",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Harbour House August is one booking of 6,120.",
+   "right_value": "6.1",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Harbour House September is 17,430 + 15,578 + 12,632 = 45,640.",
+   "right_value": "45.6",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Harbour House Q3 is 46,989 + 6,120 + 45,640 = 98,749.",
+   "right_value": "98.7",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Mill Lane July is one booking of 32,803.",
+   "right_value": "32.8",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Mill Lane August is 25,331 + 13,298 + 18,301 = 56,930.",
+   "right_value": "56.9",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Mill Lane September is 16,533 + 17,166 + 2,568 = 36,267.",
+   "right_value": "36.3",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Mill Lane Q3 is 32,803 + 56,930 + 36,267 = 126,000.",
+   "right_value": "126.0",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The nine Old Station bookings in July sum to 131,955.",
+   "right_value": "132.0",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Old Station August is 36,146 + 8,381 + 2,866 + 25,660 + 29,217 = 102,270.",
+   "right_value": "102.3",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Old Station September is 26,370 + 28,701 + 17,739 + 10,721 + 14,897 = 98,428, which rounds to 98.4.",
+   "right_value": "98.4",
+   "verdict": "wrong"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "Old Station Q3 is 131,955 + 102,270 + 98,428 = 332,653.",
+   "right_value": "332.7",
+   "verdict": "correct"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Orchard Court July is 21,645 + 18,600 + 32,308 = 72,553.",
+   "right_value": "72.6",
+   "verdict": "correct"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "Orchard Court August is 4,508 + 15,284 = 19,792.",
+   "right_value": "19.8",
+   "verdict": "correct"
+  },
+  "n30": {
+   "id": "n30",
+   "calculation": "Orchard Court September is 8,843 + 29,515 = 38,358.",
+   "right_value": "38.4",
+   "verdict": "correct"
+  },
+  "n31": {
+   "id": "n31",
+   "calculation": "Orchard Court Q3 is 72,553 + 19,792 + 38,358 = 130,703.",
+   "right_value": "130.7",
+   "verdict": "correct"
+  },
+  "n32": {
+   "id": "n32",
+   "calculation": "July for all hotels is 46,989 + 32,803 + 131,955 + 72,553 = 284,300.",
+   "right_value": "284.3",
+   "verdict": "wrong"
+  },
+  "n33": {
+   "id": "n33",
+   "calculation": "August for all hotels is 6,120 + 56,930 + 102,270 + 19,792 = 185,112.",
+   "right_value": "185.1",
+   "verdict": "correct"
+  },
+  "n34": {
+   "id": "n34",
+   "calculation": "September for all hotels is 45,640 + 36,267 + 98,428 + 38,358 = 218,693.",
+   "right_value": "218.7",
+   "verdict": "correct"
+  },
+  "n35": {
+   "id": "n35",
+   "calculation": "Q3 for all hotels is 284,300 + 185,112 + 218,693 = 688,105.",
+   "right_value": "688.1",
+   "verdict": "correct"
+  },
+  "n36": {
+   "id": "n36",
+   "calculation": "The data has nothing on staff training.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n37": {
+   "id": "n37",
+   "calculation": "Old Station 332,653 minus Harbour House 98,749 is 233,904.",
+   "right_value": "£233,904",
+   "verdict": "correct"
+  },
+  "n38": {
+   "id": "n38",
+   "calculation": "The data has nothing on complaints.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n39": {
+   "id": "n39",
+   "calculation": "The targets table stops at September 2026, so there is no target for the coming quarter.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n40": {
+   "id": "n40",
+   "calculation": "729,423 minus 688,105 is 41,318, and Q3 is the lower one.",
+   "right_value": "£41,318",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 40.384,
+ "input_tokens": 6380,
+ "output_tokens": 6217
+}

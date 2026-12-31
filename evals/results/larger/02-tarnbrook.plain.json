@@ -1,0 +1,165 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Freight charge of the 409 delivered shipments in Jul-Sep 2026 adds up to about 10,909.1 thousand.",
+   "right_value": "$10.91 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "10,909.1 against 10,551.7 thousand is a rise of 3.4%, not a fall.",
+   "right_value": "up 3.4%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n3",
+   "calculation": "Freight charge of delivered shipments in Apr-Jun 2026 adds up to about 10,551.7 thousand.",
+   "right_value": "$10.55 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Inland 3,044.6 against 2,473.2 thousand is up 23.1%.",
+   "right_value": "23.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Inland delivered freight in Q1 FY27 is 3,044.6 thousand.",
+   "right_value": "$3.04 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Express delivered freight of about 2,821.6 thousand divided by 10,909.1 thousand is 25.9%.",
+   "right_value": "25.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Bulk delivered freight in Q1 FY27 adds up to about 4,204.6 thousand.",
+   "right_value": "$4.20 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Delivered freight in July 2026 adds up to about 3,831.5 thousand; 4.15 million is reached only by including returned shipments.",
+   "right_value": "$3.83 million",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n9",
+   "calculation": "Freight of 10,909.1 less handling of about 7,589.3 thousand, divided by freight, is 30.4%.",
+   "right_value": "30.4%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Margin went from about 30.3% (30.26) to 30.4% (30.43), a rise of 0.2 percentage points, not 0.2 percent.",
+   "right_value": "0.2 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n11",
+   "calculation": "10,909.1 against about 13,110.2 thousand delivered in Jul-Sep 2025 is 16.8% lower.",
+   "right_value": "16.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Added up Coastal delivered freight for Apr-Jun 2026.",
+   "right_value": "2,647.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "Added up Coastal delivered freight for Jul-Sep 2026.",
+   "right_value": "3,264.8",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Added up Inland delivered freight for Apr-Jun 2026.",
+   "right_value": "2,473.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Took Inland delivered freight for Jul-Sep 2026 as the total less the other three lanes.",
+   "right_value": "3,044.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Added up Northern delivered freight for Apr-Jun 2026.",
+   "right_value": "3,182.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Took Northern delivered freight for Jul-Sep 2026 as the total less the other three lanes.",
+   "right_value": "2,692.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Added up Island delivered freight for Apr-Jun 2026.",
+   "right_value": "2,248.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Added up Island delivered freight for Jul-Sep 2026.",
+   "right_value": "1,907.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "The four Q4 lanes, 2,647.2 + 2,473.2 + 3,182.7 + 2,248.6, add up to 10,551.7.",
+   "right_value": "10,551.7",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n21",
+   "calculation": "The four Q1 lanes, 3,264.8 + 3,044.6 + 2,692.3 + 1,907.4, add up to 10,909.1.",
+   "right_value": "10,909.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "This is a forecast for next quarter, which the data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n23",
+   "calculation": "Counted the different customer ids among delivered shipments in Jul-Sep 2026.",
+   "right_value": "267",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "The data holds nothing about staff.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n25",
+   "calculation": "The data holds nothing about customer satisfaction.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n26",
+   "calculation": "About 4,787 pallets divided by 409 delivered shipments in Q1 FY27 is 11.7.",
+   "right_value": "11.7",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 164.966,
+ "dollars": "0.651052",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

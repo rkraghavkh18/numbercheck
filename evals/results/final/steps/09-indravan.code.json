@@ -1,0 +1,173 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of net_amount for non-cancelled orders, Jan-Mar 2026: 38,001,243.",
+   "right_value": "₹3.80 crore",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Q4 38,001,243 against Q3 50,851,767 is -25.27%.",
+   "right_value": "25.3%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of net_amount for non-cancelled orders, Oct-Dec 2025: 50,851,767.",
+   "right_value": "₹5.09 crore",
+   "verdict": "wrong"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Q4 FY26 38,001,243 against Jan-Mar 2025 36,347,231 is +4.55059%.",
+   "right_value": "4.6%",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Average units over the 41 confirmed Q4 orders is 12.12.",
+   "right_value": "12.1",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Q4 net sales of Tools, non-cancelled: 8,751,379.",
+   "right_value": "₹87.51 lakh",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "This is the threshold that defines large orders.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "17 non-cancelled Q4 orders over 1,000,000 divided by Q4 net sales is 67.04%.",
+   "right_value": "67.0%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Q4 Seeds net sales 2,755,892 divided by 38,001,243 is 7.25%.",
+   "right_value": "7.3%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Q4 net sales less cost, divided by net sales, non-cancelled orders, is 30.83%.",
+   "right_value": "30.8%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Q4 gross margin 30.828% less Q3 gross margin 29.353% is +1.475 points.",
+   "right_value": "1.5 percentage points",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Q4 net sales for Gujarat: 4,682,634.",
+   "right_value": "46.83",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Gujarat 4,682,634 divided by 38,001,243 is 12.32%.",
+   "right_value": "12.3%",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Q4 net sales for Karnataka: 16,136,100.",
+   "right_value": "161.36",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Karnataka 16,136,100 divided by 38,001,243 is 42.46%.",
+   "right_value": "42.5%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Q4 net sales for Maharashtra: 8,340,688.",
+   "right_value": "83.41",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Maharashtra 8,340,688 divided by 38,001,243 is 21.95%.",
+   "right_value": "21.9%",
+   "verdict": "wrong"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Q4 net sales for Telangana: 8,841,821.",
+   "right_value": "88.42",
+   "verdict": "wrong"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Telangana 8,841,821 divided by 38,001,243 is 23.27%.",
+   "right_value": "23.3%",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Q4 net sales for all four states sum to 38,001,243.",
+   "right_value": "380.01",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "The four states make up all of Q4 net sales.",
+   "right_value": "100.0%",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The data has no customer survey.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Telangana 8,841,821 less Maharashtra 8,340,688 is 501,133.",
+   "right_value": "₹5.01 lakh",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The data has no energy use.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Count of all Q4 orders, cancelled included, is 48.",
+   "right_value": "48",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Count of Q4 orders with status Cancelled is 7.",
+   "right_value": "7",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "Net_amount of the 7 cancelled Q4 orders sums to 6,360,544, which is lakh and not crore.",
+   "right_value": "₹63.61 lakh",
+   "verdict": "wrong"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 21.399,
+ "input_tokens": 2469,
+ "output_tokens": 2882
+}

@@ -1,0 +1,147 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Completed room revenue Q2 2026 25,220,220 against Q1 24,731,498 is +1.98%.",
+   "right_value": "2.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "Completed room revenue for April to June 2026 sums to 25,220,220, which is millions, not thousands.",
+   "right_value": "£25.22 million",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n3",
+   "calculation": "Completed room revenue for January to March 2026 sums to 24,731,498.",
+   "right_value": "£24.73 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Completed room revenue for April 2026 sums to 9,056,708.",
+   "right_value": "£9.06 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Corporate completed revenue 7,735,468 over 25,220,220 is 30.7%; 44.7% is the Agency share.",
+   "right_value": "30.7%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n6",
+   "calculation": "Average nights over 1,574 completed Q2 2026 bookings is 12.204.",
+   "right_value": "12.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Q2 2026 completed room revenue less running costs, over room revenue, is 30.297%.",
+   "right_value": "30.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Gross margin went from 30.972% in Q1 to 30.297% in Q2, down 0.675 points.",
+   "right_value": "0.7 percentage points",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "25,220,220 divided by 1,574 completed bookings is 16,023.01.",
+   "right_value": "£16,023",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Direct completed revenue in Q1 2026 sums to 6,186,249.",
+   "right_value": "6,186.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Direct completed revenue in Q2 2026 sums to 6,221,437.",
+   "right_value": "6,221.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Agency completed revenue in Q1 2026 sums to 8,992,249.",
+   "right_value": "8,992.2",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n13",
+   "calculation": "Agency completed revenue in Q2 2026 sums to 11,263,315; the printed figure is the Q1 one.",
+   "right_value": "11,263.3",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n14",
+   "calculation": "Corporate completed revenue in Q1 2026 sums to 9,553,000.",
+   "right_value": "9,553.0",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n15",
+   "calculation": "Corporate completed revenue in Q2 2026 sums to 7,735,468.",
+   "right_value": "7,735.5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "All completed revenue in Q1 2026 sums to 24,731,498.",
+   "right_value": "24,731.5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "All completed revenue in Q2 2026 sums to 25,220,220.",
+   "right_value": "25,220.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "The data holds nothing about phone calls.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n19",
+   "calculation": "Completed revenue 25,220,220 in Q2 2026 against 27,182,136 in Q2 2025 is -7.22%.",
+   "right_value": "7.2%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Counted Q2 2026 bookings with status Cancelled.",
+   "right_value": "156",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "Counted all Q2 2026 bookings of every status.",
+   "right_value": "1,799",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Room revenue of the 156 cancelled Q2 2026 bookings sums to 2,475,691.",
+   "right_value": "£2.48 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "Counted distinct guest ids among completed Q2 2026 bookings.",
+   "right_value": "968",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 20.661,
+ "dollars": "0.061572",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

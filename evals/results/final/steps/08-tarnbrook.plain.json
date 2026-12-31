@@ -1,0 +1,185 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Freight income of the 46 delivered shipments Jul-Dec 2026 adds up to 1,476,816.84.",
+   "right_value": "$1.48 million",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "1,476,816.84 against 1,569,762.51 is a fall of 5.92%.",
+   "right_value": "5.9%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Freight income of delivered shipments Jan-Jun 2026 adds up to 1,569,762.51.",
+   "right_value": "$1.57 million",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "The seven delivered Express shipments Jul-Dec 2026 add up to 258,248.77, which is thousands, not millions.",
+   "right_value": "$258.2 thousand",
+   "verdict": "wrong"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "The ten delivered shipments in December 2026 add up to 435,746.34.",
+   "right_value": "$435.7 thousand",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "581 pallets over 46 delivered shipments in Jul-Dec 2026 is 12.63.",
+   "right_value": "12.6",
+   "verdict": "wrong"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "1,569,762.51 minus 1,476,816.84 is 92,945.67, a decrease.",
+   "right_value": "$92,946",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Gross margin went from 28.87% to 27.27%, a fall of 1.6 percentage points, not 1.6 percent (relative fall is about 5.5%).",
+   "right_value": "1.6 percentage points",
+   "verdict": "wrong"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "(1,476,816.84 - 1,074,120.70) / 1,476,816.84 is 27.27%.",
+   "right_value": "27.3%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Delivered Coastal freight income Jan-Jun 2026 adds up to 350,697.43.",
+   "right_value": "350.7",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Delivered Coastal freight income Jul-Dec 2026 adds up to 570,708.93.",
+   "right_value": "570.7",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Coastal rose from 350,697.43 to 570,708.93, which is up 62.7%, not down.",
+   "right_value": "+62.7%",
+   "verdict": "wrong"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Delivered Inland freight income Jan-Jun 2026 adds up to 687,396.24.",
+   "right_value": "687.4",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Delivered Inland freight income Jul-Dec 2026 adds up to 443,249.73.",
+   "right_value": "443.2",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "443,249.73 against 687,396.24 is a fall of 35.5%.",
+   "right_value": "−35.5%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Delivered Northern freight income Jan-Jun 2026 adds up to 387,592.86.",
+   "right_value": "387.6",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Delivered Northern freight income Jul-Dec 2026 adds up to 249,641.87; the printed figure is Coastal's.",
+   "right_value": "249.6",
+   "verdict": "wrong"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "249,641.87 against 387,592.86 is a fall of 35.6%.",
+   "right_value": "−35.6%",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Delivered Island freight income Jan-Jun 2026 adds up to 144,075.98.",
+   "right_value": "144.1",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Delivered Island freight income Jul-Dec 2026 adds up to 213,216.31.",
+   "right_value": "213.2",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "213,216.31 against 144,075.98 is a rise of 48.0%.",
+   "right_value": "+48.0%",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The four lanes in Jan-Jun 2026 add up to 1,569,762.51.",
+   "right_value": "1,569.8",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "The four lanes in Jul-Dec 2026 add up to 1,476,816.84.",
+   "right_value": "1,476.8",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "1,476,816.84 against 1,569,762.51 is a fall of 5.92%.",
+   "right_value": "−5.9%",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "The shipment data holds nothing about newsletter readers.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Delivered Coastal freight income Jul-Dec 2026 adds up to 570,708.93.",
+   "right_value": "$570,709",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "570,708.93 against 350,697.43 is a rise of 62.7%.",
+   "right_value": "62.7%",
+   "verdict": "correct"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "Four delivered shipments of 10,000 or less total 30,373.21, so 1,446,443.63 of 1,476,816.84 is 97.9%.",
+   "right_value": "97.9%",
+   "verdict": "correct"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "This is the threshold used for the 97.9% share, not a claim.",
+   "right_value": "$10,000",
+   "verdict": "limit"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 50.315,
+ "input_tokens": 6429,
+ "output_tokens": 7801
+}

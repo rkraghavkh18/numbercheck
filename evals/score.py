@@ -27,6 +27,7 @@ SYSTEMS = {
     "numbercheck": "NumberCheck",
     "one read": "NumberCheck without the second read",
     "plain": "Plain Claude",
+    "code": "Claude with Python and the files",
 }
 VERDICTS = ("correct", "wrong", "check", "unchecked", "limit", "not_a_figure", "not found")
 
@@ -164,11 +165,12 @@ def main() -> None:
             spent["numbercheck"].append((saved["seconds"], float(saved["dollars"])))
             first = saved["first_read"]
             spent["one read"].append((first["seconds"], float(first["dollars"])))
-        path = where / f"{folder.name}.plain.json"
-        if path.exists():
-            saved = json.loads(path.read_text(encoding="utf-8"))
-            seen["plain"] += by_plain(folder, saved)
-            spent["plain"].append((saved["seconds"], float(saved["dollars"])))
+        for system in ("plain", "code"):
+            path = where / f"{folder.name}.{system}.json"
+            if path.exists():
+                saved = json.loads(path.read_text(encoding="utf-8"))
+                seen[system] += by_plain(folder, saved)
+                spent[system].append((saved["seconds"], float(saved["dollars"])))
     out: dict[str, Any] = {}
     for system, title in SYSTEMS.items():
         if not seen[system]:

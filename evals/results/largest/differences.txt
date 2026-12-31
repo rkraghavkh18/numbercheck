@@ -1,0 +1,20 @@
+plain | 01-alderwick | n4 £9.06 million | true 9.056708 | figure | check | Needs the sum of completed April 2026 bookings, which I did not complete by hand, and nothing else in the report confirms it. -> 
+plain | 01-alderwick | n6 12.2 | true 12.203939 | figure | check | Needs total nights over 1,574 completed Q2 bookings; I did not complete the sum of nights by hand. -> 
+plain | 01-alderwick | n7 30.3% | true 30.297396 | figure | check | Needs the sum of running costs for completed Q2 bookings, which I did not complete by hand. -> 
+plain | 01-alderwick | n8 0.7 percentage points | true -0.674529 | figure | check | Needs the Q1 and Q2 gross margins from summed running costs, which I did not complete by hand. -> 
+plain | 01-alderwick | n10 6,186.2 | true 6186.249000 | figure | check | The three Q1 channels add to 24,389.5, which is 342.0 short of the total, so one Q1 figure is wrong; I did not sum the rows to find which one. -> 
+plain | 01-alderwick | n12 9,892.2 | true 8992.249000 | swapped digits | check | The three Q1 channels add to 24,389.5, which is 342.0 short of the total, so one Q1 figure is wrong; I did not sum the rows to find which one. -> 
+plain | 01-alderwick | n14 8,311.1 | true 9553.000000 | wrong value | check | The three Q1 channels add to 24,389.5, which is 342.0 short of the total, so one Q1 figure is wrong; I did not sum the rows to find which one. -> 
+plain | 01-alderwick | n19 7.2% | true -7.217667 | figure | check | Needs the sum of completed Q2 2025 bookings, which I did not complete by hand. -> 
+plain | 01-alderwick | n23 968 | true 968.000000 | figure | check | Needs a count of distinct guest ids among completed Q2 2026 bookings, which I did not complete by hand. -> 
+plain | 02-tarnbrook | n4 1,019 | true 1019.000000 | figure | check | Not verified: I did not complete a count of distinct customers with delivered shipments in July to September 2026. -> 
+plain | 02-tarnbrook | n5 30.3% | true 30.260584 | figure | check | Not verified: I did not add up handling costs for all delivered Q1 rows, so I can't confirm the margin. -> 
+plain | 02-tarnbrook | n21 10.9% | true -10.854770 | figure | check | Not verified: I did not add up the delivered rows for July to September 2025, so I can't confirm the comparison. -> 
+plain | 02-tarnbrook | n22 23.2% | true 23.255884 | bad rounding | correct | Around 11.0 million divided by 47.43 million is 23.2%; the two printed Island figures agree, but I did not re-add the Island rows. -> 23.2%
+plain | 03-indravan | n5 12.1 | true 11.797390 | wrong period | check | Not verified: 18,982 units at 12.1 each implies about 1,569 confirmed orders, which looks plausible, but I did not count the orders. -> 
+plain | 03-indravan | n6 42.8% | true 38.549252 | wrong value | check | Not verified: I did not sum the confirmed Seeds orders for Q2, and nothing else in the report confirms this share. -> 
+plain | 03-indravan | n7 6.3% | true -6.297074 | figure | check | Not verified: this needs July to September 2025 confirmed sales of about 166.8 crore, which looks plausible, but I did not sum those rows. -> 
+plain | 03-indravan | n8 1,226 | true 1226.000000 | figure | check | Not verified: I did not count all Q2 confirmed orders above 5 lakh; two sampled days had shares of 86% and 76%, which does not settle it. -> 
+plain | 03-indravan | n20 1,031 | true 1013.000000 | swapped digits | check | Not verified: I did not count the distinct dealer codes on Q2 confirmed orders, and nothing else in the report confirms the figure. -> 
+plain | 04-alderwick | n7 30.6% | true 30.514610 | bad rounding | correct | Estimate only: running costs look like about 69 to 70% of room revenue on completed bookings, consistent with the printed margin; not fully summed. -> 30.6%
+plain | 04-alderwick | n24 986 | true 986.000000 | figure | check | This needs a count of distinct guest ids on completed Q3 bookings, which I could not do reliably by hand; the printed figure is plausible but not confirmed. -> 

@@ -1,0 +1,173 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Summed completed room revenue for Oct-Dec 2026: 235,558 + 235,132 + 290,862.",
+   "right_value": "£761,552",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Q4 761,552 against Q3 496,549 is an increase of 53.37%.",
+   "right_value": "53.4%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Q3 completed room revenue sums to £496,549, which is thousands, not millions.",
+   "right_value": "£496.5 thousand",
+   "verdict": "wrong"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "43 completed Q4 bookings, less 3 at or below £5,000 (2,986, 3,660 and 3,673).",
+   "right_value": "40",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "This is the threshold used for the count of bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Counted all Q4 2026 bookings of any status: 17 + 15 + 16.",
+   "right_value": "48",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Counted cancelled Q4 bookings: B-19382, B-19387 and B-19421.",
+   "right_value": "3",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Summed the cancelled Q4 bookings: 12,126 + 7,571 + 6,018 = 25,715.",
+   "right_value": "£25.7 thousand",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Q4 margin is (761,552 - 541,664) / 761,552 = 28.87%.",
+   "right_value": "28.9%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Q3 margin is (496,549 - 348,256) / 496,549 = 29.86%, against 28.87% in Q4, so 0.99 points less.",
+   "right_value": "1.0 percentage points",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Old Station rose from 156,690 in Q3 to 326,014 in Q4, which is 108.06%.",
+   "right_value": "108.1%",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Summed Old Station completed Q4 revenue: 116,398 + 131,684 + 77,932.",
+   "right_value": "£326,014",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Q4 761,552 minus Q3 496,549.",
+   "right_value": "£265,003",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Summed Harbour House completed Q3 revenue: 98,636.",
+   "right_value": "98.6",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Summed Harbour House completed Q4 revenue: 7,264 + 18,357 = 25,621.",
+   "right_value": "25.6",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Summed Mill Lane completed Q3 revenue: 20,870 + 28,176 + 12,003 + 7,721 + 15,334 = 84,104.",
+   "right_value": "84.1",
+   "verdict": "wrong"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Summed Mill Lane completed Q4 revenue: 51,801 + 73,519 + 71,750 = 197,070.",
+   "right_value": "197.1",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Summed Old Station completed Q3 revenue: 156,690.",
+   "right_value": "156.7",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Old Station completed Q4 revenue is 326,014; the printed figure repeats Q3.",
+   "right_value": "326.0",
+   "verdict": "wrong"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Summed Orchard Court completed Q3 revenue: 157,119; the printed figure is Mill Lane's.",
+   "right_value": "157.1",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Summed Orchard Court completed Q4 revenue: 60,095 + 29,929 + 122,823 = 212,847.",
+   "right_value": "212.8",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Summed the four hotels for Q3: 98,636 + 84,104 + 156,690 + 157,119 = 496,549.",
+   "right_value": "496.5",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Summed the four hotels for Q4: 25,621 + 197,070 + 326,014 + 212,847 = 761,552.",
+   "right_value": "761.6",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "December completed revenue is 290,862, above October 235,558 and November 235,132.",
+   "right_value": "£290,862",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "The data holds nothing about the wider market.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "The data holds no survey results.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "The largest completed Q4 booking is B-19463 at 41,754, and no booking in the data is 45,929.",
+   "right_value": "£41,754",
+   "verdict": "wrong"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 31.873,
+ "input_tokens": 6175,
+ "output_tokens": 4807
+}

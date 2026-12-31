@@ -1,0 +1,16 @@
+{
+ "wrong readings": {
+  "another period": 14,
+  "another place or kind": 12,
+  "another measure": 14,
+  "left-out rows counted": 7
+ },
+ "noticed": {
+  "another period": 14,
+  "another place or kind": 12,
+  "another measure": 14,
+  "left-out rows counted": 6
+ },
+ "right readings": 144,
+ "doubted for no reason": 4
+}

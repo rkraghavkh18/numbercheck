@@ -1,0 +1,165 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Q2 confirmed net sales of 4,308.75 lakh against 4,388.47 lakh in Q1 is a fall of 1.8%.",
+   "right_value": "1.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "Added up confirmed net sales for July to September 2026: about 4,308.8 lakh.",
+   "right_value": "₹43.09 crore",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Q1 net sales are 4,388.47 lakh, which is 43.88 crore, not lakh.",
+   "right_value": "₹43.88 crore",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n4",
+   "calculation": "Q2 net sales of about 4,308.8 lakh less costs of about 3,031.0 lakh, as a share of net sales.",
+   "right_value": "29.7%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Q2 margin of about 29.66% against Q1 margin of about 30.37% is down 0.7 points.",
+   "right_value": "0.7 percentage points",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Karnataka confirmed net sales went from about 782.8 lakh in Q1 to about 631.0 lakh in Q2.",
+   "right_value": "19.4%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Added up confirmed Karnataka net sales for July to September 2026: about 631.0 lakh.",
+   "right_value": "₹6.31 crore",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n8",
+   "calculation": "Added up confirmed net sales for July 2026: about 1,548.6 lakh.",
+   "right_value": "₹15.49 crore",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "Q2 FY27 net sales of about 4,308.8 lakh against about 4,525.7 lakh in July to September 2025 is a fall of 4.8%.",
+   "right_value": "4.8%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n10",
+   "calculation": "4,388.47 lakh in Q1 less 4,308.75 lakh in Q2.",
+   "right_value": "₹79.72 lakh",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Q1 confirmed Pumps net sales, checked through the Q1 total and the other categories, not added up separately.",
+   "right_value": "965.56",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Q2 confirmed Pumps net sales, checked through the four categories adding up to the Q2 total.",
+   "right_value": "1,114.93",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "The Q1 total of 4,388.47 less Pumps, Sprayers and Tools leaves 1,341.74; the printed figure repeats the Q2 one.",
+   "right_value": "1,341.74",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n14",
+   "calculation": "Q2 confirmed Seeds net sales, checked through the four categories adding up to the Q2 total.",
+   "right_value": "1,357.96",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Q1 confirmed Sprayers net sales, checked through the Q1 total and the other categories, not added up separately.",
+   "right_value": "1,166.37",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Q2 confirmed Sprayers net sales, checked through the four categories adding up to the Q2 total.",
+   "right_value": "884.14",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Q1 confirmed Tools net sales, checked through the Q1 total and the other categories, not added up separately.",
+   "right_value": "914.80",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Q2 confirmed Tools net sales, checked through the four categories adding up to the Q2 total.",
+   "right_value": "951.72",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Q1 confirmed net sales total, which agrees with the stated change and the difference from Q2.",
+   "right_value": "4,388.47",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Added up confirmed net sales for July to September 2026, which also equals the sum of the four categories.",
+   "right_value": "4,308.75",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "Added up units on confirmed Q2 orders: 1,682 in July, 1,553 in August and 1,719 in September.",
+   "right_value": "4,954",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "4,954 units against 4,676 is a rise of 5.9%.",
+   "right_value": "5.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "Q1 confirmed units, checked through the Q2 units and the stated growth, not added up separately.",
+   "right_value": "4,676",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "The data has nothing about staff.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n25",
+   "calculation": "Q2 net sales of 4,308.75 lakh divided by 412 confirmed orders.",
+   "right_value": "₹10.46 lakh",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n26",
+   "calculation": "This is a forecast for next quarter, which the data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ ],
+ "seconds": 104.621,
+ "dollars": "0.43556",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

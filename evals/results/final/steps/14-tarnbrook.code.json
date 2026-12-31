@@ -1,0 +1,155 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of freight_charge for the 34 non-returned shipments, Oct-Dec 2026, is 1,164,702.33.",
+   "right_value": "$1.16 million",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "1,164,702.33 against 1,096,923.57 in Q1 is a rise of 6.2%, so Q2 finished ahead of Q1, not behind.",
+   "right_value": "6.2% ahead (up)",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of freight_charge for non-returned shipments, Jul-Sep 2026, is 1,096,923.57, which rounds to 1.10 million.",
+   "right_value": "$1.10 million",
+   "verdict": "wrong"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Q2 non-returned freight income of Inland 683,238.79 minus Coastal 186,342.10 is 496,896.69.",
+   "right_value": "$496,897",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Count of all shipments in Oct-Dec 2026, returned ones included, is 43.",
+   "right_value": "43",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Count of Q2 shipments with status Returned is 9.",
+   "right_value": "nine",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Sum of freight_charge for the 9 returned Q2 shipments is 328,492.77.",
+   "right_value": "$328.5 thousand",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Q2 freight income minus handling costs, divided by freight income, without returned shipments, is 30.955%.",
+   "right_value": "31.0%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Q2 margin 30.955% minus Q1 margin 29.956% is 1.0 percentage points, not percent; the relative rise would be 3.3%.",
+   "right_value": "1.0 percentage points",
+   "verdict": "wrong"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Q2 non-returned freight income of Inland 683,238.79 divided by Island 218,946.37 is 3.12.",
+   "right_value": "3.1",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Sum of freight_charge for non-returned shipments in December 2026 is 409,967.16.",
+   "right_value": "$410.0 thousand",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Sum of freight_charge for non-returned shipments in October 2026 is 359,161.53.",
+   "right_value": "359.2",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Sum of pallets for non-returned shipments in October 2026 is 98.",
+   "right_value": "98",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Sum of freight_charge for non-returned shipments in November 2026 is 395,573.64.",
+   "right_value": "395.6",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Sum of pallets for non-returned shipments in November 2026 is 143.",
+   "right_value": "143",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Sum of freight_charge for non-returned shipments in December 2026 is 409,967.16.",
+   "right_value": "410.0",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Sum of pallets for non-returned shipments in December 2026 is 136.",
+   "right_value": "136",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "The three months' non-returned freight income adds up to 1,164,702.33.",
+   "right_value": "1,164.7",
+   "verdict": "wrong"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Pallets of the three months, 98 + 143 + 136, add up to 377.",
+   "right_value": "377",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "This is a plan for the next quarter, which the shipment data cannot confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Sum of pallets for non-returned shipments in Q1, Jul-Sep 2026, is 486.",
+   "right_value": "486",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Sum of pallets for non-returned Q2 shipments is 377; 504 includes the 127 pallets of returned shipments.",
+   "right_value": "377",
+   "verdict": "wrong"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Pallets went from 486 in Q1 to 377 in Q2, a fall of 22.4%.",
+   "right_value": "22.4%",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The data holds only the company's own shipments and nothing on the wider market.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 21.553,
+ "input_tokens": 2377,
+ "output_tokens": 2843
+}

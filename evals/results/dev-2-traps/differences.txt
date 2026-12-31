@@ -1,0 +1,15 @@
+02-tarnbrook n11 left as it was: unsure | [[n11]]
+Sentence: Gross margin was [[n10]]%, down [[n11]]% on the fourth quarter.
+Calculation: a ÷ b − c ÷ d, where a = Sum of (freight_charge minus handling_cost) where status is not Returned, 1 Jul to 30 Sep 2026; b = Sum of freight_charge where status is not Returned, 1 Jul to 30 Sep 2026; c = Sum of (freight_charge minus handling_cost) where status is not Returned, 1 Apr to 30 Jun 2026; d = Sum of freight_charge where status is not Returned, 1 Apr to 30 Jun 2026. | The sentence says down by a percent, which could mean a relative change, while the calculation gives a percentage-point difference.
+04-alderwick n5 left as it was: unsure | [[n5]]
+Sentence: Gross margin was [[n4]]%, down [[n5]]% on July.
+Calculation: a ÷ b − c ÷ d, where a = Sum of (room_revenue minus running_cost) where status is not Cancelled, status is not No-show, 1 Aug to 31 Aug 2026; b = Sum of room_revenue where status is not Cancelled and No-show, 1 Aug to 31 Aug 2026; c = Sum of (room_revenue minus running_cost) where status is not Cancelled, status is not No-show, 1 Jul to 31 Jul 2026; d = Sum of room_revenue where status is not Cancelled and No-show, 1 Jul to 31 Jul 2026. | "Down %" on a margin can mean a relative change or a percentage-point difference, and the calculation takes the point difference.
+05-tarnbrook n8 left as it was: unsure | [[n8]]
+Sentence: Gross margin was [[n7]]%, down [[n8]]% on H1.
+Calculation: a ÷ b − c ÷ d, where a = Sum of (freight_charge minus handling_cost) where status is not Returned, 1 Jan to 30 Jun 2026; b = Sum of freight_charge where status is not Returned, 1 Jan to 30 Jun 2026; c = Sum of (freight_charge minus handling_cost) where status is not Returned, 1 Jul to 31 Dec 2025; d = Sum of freight_charge where status is not Returned, 1 Jul to 31 Dec 2025. | "Down %" on a margin can mean a relative change or a percentage-point difference, and the calculation uses the point difference.
+08-tarnbrook n7 left as it was: unsure | [[n7]]
+Sentence: Gross margin was [[n6]]%, down [[n7]]% on August.
+Calculation: a ÷ b − c ÷ d, where a = Sum of (freight_charge minus handling_cost) where status is not Returned, 1 Sep to 30 Sep 2026; b = Sum of freight_charge where status is not Returned, 1 Sep to 30 Sep 2026; c = Sum of (freight_charge minus handling_cost) where status is not Returned, 1 Aug to 31 Aug 2026; d = Sum of freight_charge where status is not Returned, 1 Aug to 31 Aug 2026. | "Down %" on a margin can mean a relative percentage change or a percentage-point difference, and the calculation takes the point difference.
+08-tarnbrook n29 left-out rows counted: same | [[n29]]
+Sentence: [[n29]] different customers bought from us.
+Calculation: Number of different values in customer_id, 1 Sep to 30 Sep 2026. | 

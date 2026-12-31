@@ -1,0 +1,183 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Completed room revenue for April to June 2026 adds up to 6,112,415.",
+   "right_value": "£6.11 million",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n2",
+   "calculation": "6,112,415 against 6,341,677 in Q1 2026 is a fall of 3.6%.",
+   "right_value": "3.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Completed room revenue for January to March 2026 adds up to 6,341,677, which is millions, not thousands.",
+   "right_value": "£6.34 million",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n4",
+   "calculation": "The largest completed Q2 2026 booking is B-39271 at 42,704.",
+   "right_value": "£42,704",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Q2 revenue 6,112,415 less running costs 4,265,110, divided by revenue, is 30.2%.",
+   "right_value": "30.2%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Q2 margin of 30.22% less Q1 margin of 30.59% (costs 4,402,104 on revenue 6,341,677) is a fall of 0.4 points.",
+   "right_value": "0.4 percentage points",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "6,112,415 divided by 406 completed Q2 bookings is about 15,055.",
+   "right_value": "£15.1 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Harbour House Q2 revenue of 1,387,525 divided by its April to June targets of 1,703,900 is 81.4%.",
+   "right_value": "81.4%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "4,986 nights divided by 406 completed Q2 bookings is 12.3.",
+   "right_value": "12.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Q1 revenue of 6,341,677 less Q2 revenue of 6,112,415 is 229,262.",
+   "right_value": "£229.3 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Completed corporate revenue of 2,106,549 divided by 6,112,415 is 34.5%.",
+   "right_value": "34.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Completed Harbour House revenue in Q1 2026 adds up to 1,333,623.",
+   "right_value": "1,333.6",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n13",
+   "calculation": "Completed Harbour House revenue in Q2 2026 adds up to 1,387,525.",
+   "right_value": "1,387.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n14",
+   "calculation": "Completed Mill Lane revenue in Q1 2026 adds up to 1,312,794.",
+   "right_value": "1,312.8",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Completed Mill Lane revenue in Q2 2026 adds up to 1,123,167.",
+   "right_value": "1,123.2",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n16",
+   "calculation": "Completed Old Station revenue in Q1 2026 adds up to 1,985,347.",
+   "right_value": "1,985.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Completed Old Station revenue in Q2 2026 adds up to 1,841,370.",
+   "right_value": "1,841.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Completed Orchard Court revenue in Q1 2026 adds up to 1,709,913.",
+   "right_value": "1,709.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Completed Orchard Court revenue in Q2 2026 adds up to 1,760,353.",
+   "right_value": "1,760.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "The four hotels' completed Q1 2026 revenue adds up to 6,341,677.",
+   "right_value": "6,341.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "The four hotels' completed Q2 2026 revenue adds up to 6,112,415.",
+   "right_value": "6,112.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "This is the booking size limit used by the share that follows.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n23",
+   "calculation": "Completed Q2 bookings of 10,000 or less add up to 821,698, so those above make 5,290,717 of 6,112,415, or 86.6%.",
+   "right_value": "86.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "Completed April 2026 revenue adds up to 2,113,430.",
+   "right_value": "£2.11 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "Completed direct revenue in Q2 2026 adds up to 2,350,221.",
+   "right_value": "£2.35 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n26",
+   "calculation": "This is a forecast for next quarter, and the data holds no forecast.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n27",
+   "calculation": "Orchard Court rose from 1,709,913 to 1,760,353, which is 2.9499%, or 2.9%.",
+   "right_value": "2.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n28",
+   "calculation": "Completed Orchard Court revenue in Q2 2026 adds up to 1,760,353.",
+   "right_value": "£1.76 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n29",
+   "calculation": "The data has nothing about staff.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ ],
+ "seconds": 161.61,
+ "dollars": "0.65728",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Confirmed net_amount for Apr-Jun 2026 adds up to 37,398,861, which is 3.74 crore, not lakh.",
+   "right_value": "₹3.74 crore",
+   "verdict": "wrong"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Confirmed net sales rose from 30,261,570 in Q4 to 37,398,861 in Q1, up 23.6%.",
+   "right_value": "23.6%",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Confirmed net_amount for Jan-Mar 2026 adds up to 30,261,570.",
+   "right_value": "₹3.03 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Confirmed units for Apr-Jun 2026 add up to 440.",
+   "right_value": "440",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Confirmed units for Jan-Mar 2026 add up to 329.",
+   "right_value": "329",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Confirmed units rose from 329 to 440, up 33.74%.",
+   "right_value": "33.7%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Q1 confirmed net sales of Maharashtra 20,681,463 divided by Karnataka 2,082,414 is 9.93.",
+   "right_value": "9.9",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Q1 confirmed orders above 1,000,000 make up 70.41% of Q1 confirmed net sales.",
+   "right_value": "70.4%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "This is the order size threshold used for the 70.4% share.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "440 confirmed units divided by 36 confirmed orders in Q1 is 12.22.",
+   "right_value": "12.2",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Confirmed net sales in June 2026, the best month of Q1, add up to 15,894,422 (16,268,913 only if cancelled orders are included).",
+   "right_value": "₹1.59 crore",
+   "verdict": "wrong"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Gujarat confirmed net sales in Q4 add up to 2,311,149; the printed figure is Maharashtra's.",
+   "right_value": "23.11",
+   "verdict": "wrong"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Gujarat confirmed net sales in Q1 add up to 8,519,262.",
+   "right_value": "85.19",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Karnataka confirmed net sales in Q4 add up to 5,727,578.",
+   "right_value": "57.28",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Karnataka confirmed net sales in Q1 add up to 2,082,414.",
+   "right_value": "20.82",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Maharashtra confirmed net sales in Q4 add up to 20,047,223.",
+   "right_value": "200.47",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Maharashtra confirmed net sales in Q1 add up to 20,681,463.",
+   "right_value": "206.81",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Telangana confirmed net sales in Q4 add up to 2,175,620.",
+   "right_value": "21.76",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Telangana confirmed net sales in Q1 add up to 6,115,722; the printed figure is the Q4 one.",
+   "right_value": "61.16",
+   "verdict": "wrong"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "All confirmed net sales in Q4 add up to 30,261,570.",
+   "right_value": "302.62",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "All confirmed net sales in Q1 add up to 37,398,861.",
+   "right_value": "373.99",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The orders table has no energy data.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "The orders table has no survey data.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Distinct dealer codes with confirmed orders in Q1 number 24.",
+   "right_value": "24",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Q1 confirmed net sales of Maharashtra 20,681,463 minus Gujarat 8,519,262 is 12,162,201.",
+   "right_value": "₹1.22 crore",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 20.485,
+ "input_tokens": 2361,
+ "output_tokens": 2676
+}

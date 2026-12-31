@@ -1,0 +1,171 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Summed room_revenue of Q4 2026 bookings excluding Cancelled and No-show: 761,552.",
+   "right_value": "£761,552",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "761,552 / 496,549 - 1 = 53.4%.",
+   "right_value": "53.4%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Q3 2026 room revenue sums to £496,549, which is £496.5 thousand, not million.",
+   "right_value": "£0.5 million",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n4",
+   "calculation": "Counted Completed Q4 bookings with room_revenue above 5,000: 40.",
+   "right_value": "40",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Threshold used by the count of completed bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n6",
+   "calculation": "Counted all Q4 2026 bookings of any status: 48.",
+   "right_value": "48",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Counted Q4 bookings with status Cancelled: 3.",
+   "right_value": "3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Summed room_revenue of the 3 cancelled Q4 bookings: 25,715.",
+   "right_value": "£25.7 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "(761,552 - 541,664) / 761,552 = 28.87%.",
+   "right_value": "28.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "Q4 margin 28.87% minus Q3 margin 29.86% = -0.99 points.",
+   "right_value": "1.0 percentage points",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Old Station: 326,014 / 156,690 - 1 = 108.1%.",
+   "right_value": "108.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Summed Old Station room revenue in Q4: 326,014.",
+   "right_value": "£326,014",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "761,552 - 496,549 = 265,003.",
+   "right_value": "£265,003",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Harbour House Q3 room revenue sums to 98,636.",
+   "right_value": "98.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Harbour House Q4 room revenue sums to 25,621.",
+   "right_value": "25.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Mill Lane Q3 room revenue sums to 84,104, so the printed digits are swapped.",
+   "right_value": "84.1",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n17",
+   "calculation": "Mill Lane Q4 room revenue sums to 197,070.",
+   "right_value": "197.1",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Old Station Q3 room revenue sums to 156,690.",
+   "right_value": "156.7",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Old Station Q4 room revenue sums to 326,014; the printed figure is the Q3 one.",
+   "right_value": "326.0",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n20",
+   "calculation": "Orchard Court Q3 room revenue sums to 157,119; the printed figure is Mill Lane's.",
+   "right_value": "157.1",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n21",
+   "calculation": "Orchard Court Q4 room revenue sums to 212,847.",
+   "right_value": "212.8",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Q3 room revenue over all hotels sums to 496,549.",
+   "right_value": "496.5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "Q4 room revenue over all hotels sums to 761,552.",
+   "right_value": "761.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "December 2026 room revenue sums to 290,862, above October 235,558 and November 235,132.",
+   "right_value": "£290,862",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "The data has nothing on the wider market.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n26",
+   "calculation": "The data has no survey results.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n27",
+   "calculation": "The largest room_revenue among Completed Q4 bookings is 41,754.",
+   "right_value": "£41,754",
+   "verdict": "wrong"
+  }
+ ],
+ "seconds": 20.329,
+ "dollars": "0.062984",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}
