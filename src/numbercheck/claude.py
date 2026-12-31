@@ -36,8 +36,9 @@ AT_ONCE = 4
 NO_CREDENTIALS = "No Claude sign-in or API key was found on this computer."
 
 # What one number costs, in tokens with thinking included. Used for estimates only.
-PER_RECIPE = 550
-PER_OPINION = 120
+# output tokens for each figure: room for a long answer, and for the estimate the highest measured
+PER_RECIPE, USUAL_RECIPE = 550, 360
+PER_OPINION, USUAL_OPINION = 120, 45
 FORMAT_TOKENS = 1_500  # the answer format and the note the API adds about it
 
 Progress = Callable[[str, int, int], None]
@@ -92,12 +93,12 @@ def estimate(request: Request, second: bool, model: str = "") -> Estimate:
     figures = sum(len(p.ids) for p in request.parts)
     fixed = tokens(request.instructions) + tokens(request.data_message) + FORMAT_TOKENS
     text = sum(tokens(request.message(p)) for p in request.parts)
-    total = cost(price, input=text, output=figures * PER_RECIPE)
+    total = cost(price, input=text, output=figures * USUAL_RECIPE)
     if request.parts:
         total += cost(price, 0, 0, fixed * (len(request.parts) - 1), fixed)
     calls = len(request.parts)
     if second and figures:
-        total += cost(price, input=FORMAT_TOKENS + figures * 130, output=figures * PER_OPINION)
+        total += cost(price, input=FORMAT_TOKENS + figures * 130, output=figures * USUAL_OPINION)
         calls += (figures + 99) // 100
     return Estimate(dollars=total.quantize(Decimal("0.01")), figures=figures, requests=calls)
 

@@ -34,5 +34,5 @@ def test_the_image_runs_as_a_normal_user_from_pinned_images() -> None:
 def test_the_documented_command_publishes_to_this_computer_only(name: str) -> None:
     text = (ROOT / name).read_text(encoding="utf-8")
     ports = re.findall(r"-p\s+(\S+)", text)
-    assert ports or name == "README.md"
+    assert ports
     assert all(p.startswith("127.0.0.1:") for p in ports)

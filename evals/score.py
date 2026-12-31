@@ -2,8 +2,9 @@
 
     uv run python -m evals.score dev-1
 
-Writes results/<run>/score.json and prints the tables. NumberCheck's verdicts are calculated again
-from the saved answers, with and without the second read.
+Prints the tables. NumberCheck's verdicts are calculated again from the saved answers, with and without
+the second read, so a changed program can give another score than the one that was measured. That is
+why results/<run>/score.json is only written the first time, or with --save.
 """
 
 from __future__ import annotations
@@ -200,7 +201,6 @@ def main() -> None:
             f"{t['seconds_longest']:.0f} s at most"
         )
         print({k: t[k] for k in ("planted", "right", "outside", "limit", "caught_with_the_right_figure", "extra_numbers", "by_mistake")})  # fmt: skip
-    (where / "score.json").write_text(json.dumps(out, indent=1) + "\n")
     lines = []
     for system in seen:
         for s in seen[system]:
@@ -212,8 +212,14 @@ def main() -> None:
                     f"{system} | {s.report} | n{s.entry['index'] + 1} {s.entry['text']} | true "
                     f"{s.entry['true']} | {s.entry['mistake'] or s.entry['role']} | {s.verdict} | {s.note}"
                 )
+    print(f"\n{len(lines)} differences from the ideal")
+    if (where / "score.json").exists() and "--save" not in sys.argv:
+        print("\n".join(lines))
+        print(f"{where.name}/score.json was left as it was measured. --save would replace it.")
+        return
+    (where / "score.json").write_text(json.dumps(out, indent=1) + "\n")
     (where / "differences.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"\n{len(lines)} differences from the ideal are listed in {where.name}/differences.txt")
+    print(f"They are listed in {where.name}/differences.txt")
 
 
 if __name__ == "__main__":

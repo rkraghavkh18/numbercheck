@@ -276,6 +276,9 @@ def test_a_dry_run_gives_the_scores_that_it_should(
     monkeypatch.setattr("sys.argv", ["score", "dev-0"])
     score.main()
     out = json.loads((where / "score.json").read_text())
+    (where / "score.json").write_text("as measured")
+    score.main()  # a later count, perhaps with a changed program, leaves the measured score alone
+    assert (where / "score.json").read_text() == "as measured"
 
     assert out["one read"]["planted"] == {"wrong": len(planted)}
     assert out["one read"]["right"] == {"correct": len(right)}

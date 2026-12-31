@@ -4,7 +4,7 @@ NumberCheck reads reports and data that may be confidential, and may come from s
 mislead it. This page says what is protected, from whom, how each claim is tested, and what is **not**
 protected.
 
-NumberCheck runs on one person's computer. It has not been reviewed by an outside party, and it is not
+NumberCheck runs on one person's computer, directly or in a container. It has not been reviewed by an outside party, and it is not
 certified or compliant with any standard.
 
 ## In short
@@ -117,6 +117,16 @@ Twelve hostile files are run against a stand-in for Claude that obeys every inst
 | No page has a script or style inside it, and htmx runs with its safest settings | `test_web_safety.py::test_no_page_has_a_script_or_a_style_in_it`, `test_web_safety.py::test_htmx_is_switched_to_its_safest_settings` |
 | An error page says nothing about the inside of the app | `test_web_safety.py::test_a_mistake_inside_the_app_tells_nothing` |
 
+### The container
+
+| Claim | Test |
+|---|---|
+| Listening on all addresses, which a container needs, is refused outside one | `test_container.py::test_all_addresses_are_only_for_a_container` |
+| The documented command opens the port to this computer only | `test_container.py::test_the_documented_command_publishes_to_this_computer_only` |
+| It runs as a normal user, from base images fixed by their digest, and holds no key | `test_container.py::test_the_image_runs_as_a_normal_user_from_pinned_images` |
+
+The build in GitHub Actions also runs the demo without a network, without rights and on a read-only file system.
+
 ### Privacy
 
 | Claim | Test |
@@ -178,7 +188,7 @@ checked on 31 December 2026. This is a map for the reader, not a certificate.
 | LLM04 Supply Chain | Packages fixed by hash; two vendored scripts with known hashes; no CDN; the model that answered is recorded | The packages themselves are trusted; one has a known flaw, see above |
 | LLM05 Data and Model Poisoning | Nothing is trained. A setup file could carry a false meaning into next month, so each one is shown, with who confirmed it. | Wrong source data gives wrong results |
 | LLM06 Unbounded Consumption | A cost limit you set, covering the worst case; limits on size, rows, numbers, time and memory | macOS ignores the memory limit |
-| LLM07 Misinformation | Claude gives no numbers. Exact decimal arithmetic, a second read, and "Check" when anything is unclear. | Claude can misread a sentence with confidence |
+| LLM07 Misinformation | Claude gives no numbers. Exact decimal arithmetic, "Check" when anything is unclear, and a second read if you switch it on. | Claude can misread a sentence with confidence |
 | LLM08 Hidden Context Exposure | The instructions hold no secret, and the app shows them word for word | None known |
 | LLM09 Vector and Embedding Weaknesses | Does not apply: there are no embeddings and no search over documents | None |
 | LLM10 Improper Output Handling | Claude's answer is checked against a strict form and escaped wherever it is shown; column names are looked up, values are SQL parameters | None known |

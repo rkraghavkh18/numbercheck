@@ -60,6 +60,7 @@ main:focus, h2:focus { outline: none; }
 .hint { color: var(--soft); font-size: .875rem; font-weight: 400; }
 .lead { font-size: 1.125rem; }
 .wide { flex: 1 0 100%; }
+.wide .hint { margin: .2rem 0 0; }
 .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .between { justify-content: space-between; }
 
@@ -126,6 +127,7 @@ main { padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem) 4rem; }
 .columns td:nth-child(2) { overflow-wrap: anywhere; }
 .send { border: 1px solid var(--edge); border-radius: 10px; background: var(--paper); padding: 1.25rem; margin: 2rem 0 1rem; }
 .send > :last-child { margin-bottom: 0; }
+.send > .hint { margin-top: 1rem; }
 .steps { list-style: none; padding: 0; margin: 1.5rem 0; }
 .steps li { padding: .5rem 0; color: var(--soft); }
 .steps .now { color: var(--ink); font-weight: 600; }

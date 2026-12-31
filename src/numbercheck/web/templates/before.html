@@ -74,7 +74,8 @@
 <h2>Send it to Claude</h2>
 <p><strong>About ${{ guess.dollars }}</strong> for {{ guess.figures }} number{{ "s" if guess.figures != 1 }}, worked out on this computer.</p>
 <form hx-post="/checks/{{ job.id }}/send" class="row">
-<label class="wide"><input type="checkbox" name="second" value="true"> Compare every calculation with its sentence once more (about ${{ both.dollars }} in all). In our tests this found nothing that the first read had missed. It can help with a new kind of report.</label>
+<div class="wide"><label><input type="checkbox" name="second" value="true" aria-describedby="second-hint"> Compare each calculation with its sentence once more</label>
+<p class="hint" id="second-hint">About ${{ both.dollars }} in all. In our tests this found nothing that the first read had missed. It can help with a new kind of report.</p></div>
 <label for="max">Stop before</label> <span class="money">$<input id="max" name="max_cost" value="1.00" inputmode="decimal" size="6" autocomplete="off"></span>
 <button type="submit" class="primary">Send to Claude</button></form>
 {% if guess.dollars > 1 %}<p class="notice">The estimate is above $1.00. With the lower limit, some numbers would stay unread.</p>{% endif %}
