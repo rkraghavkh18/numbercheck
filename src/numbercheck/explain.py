@@ -173,7 +173,7 @@ def filter_text(f: Filter, setup: Setup, ref: Callable[[str], str]) -> str:
 
 def part_text(part: Part, setup: Setup, ref: Callable[[str], str]) -> str:
     if part.function == "count_rows":
-        what = f"Number of rows in {part.table}"
+        what = "Number of rows" + (f" in {part.table}" if part.table else "")
     else:
         column = part.column or "?"
         if part.combine != "none":

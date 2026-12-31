@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any, Literal
 
 import yaml
-from pydantic import BaseModel, BeforeValidator, ConfigDict, ValidationError
+from pydantic import BaseModel, BeforeValidator, ConfigDict, ValidationError, model_validator
 
 from . import limits
 from .data_model import DateOrder
+from .definitions import Definition
 from .errors import SetupError
 from .numerals import BILLION, CRORE, ISO_CURRENCIES, LAKH, MILLION, THOUSAND, NumberStyle
 
@@ -57,6 +58,16 @@ def _currency(value: Any) -> Any:
     return value.upper()
 
 
+def _percent(value: Any) -> Any:
+    try:
+        number = Decimal(str(value)) if not isinstance(value, bool) else Decimal(0)
+    except InvalidOperation:
+        number = Decimal(0)
+    if not number.is_finite() or not 0 < number <= 20:
+        raise ValueError("write a percentage above 0 and up to 20, such as 5")
+    return number
+
+
 Month = Annotated[int, BeforeValidator(_month)]
 Currency = Annotated[str, BeforeValidator(_currency)]
 
@@ -83,6 +94,23 @@ class Setup(_Strict):
     number_style: NumberStyle | None = None
     dates: DateOrder = ""
     amounts: Amounts = Amounts()
+    about_within_percent: Annotated[Decimal, BeforeValidator(_percent)] = Decimal(5)
+    withhold: list[str] = []  # columns whose values are never sent
+    definitions: list[Definition] = []
+
+    @model_validator(mode="after")
+    def _one_meaning_each(self) -> Setup:
+        seen: set[tuple[str, str]] = set()
+        for d in self.definitions:
+            for name in d.names:
+                if (name, d.table) in seen:
+                    raise ValueError(f"“{name}” is defined twice")
+                seen.add((name, d.table))
+        return self
+
+    @property
+    def about(self) -> Decimal:
+        return self.about_within_percent / 100
 
     @property
     def style(self) -> NumberStyle:
@@ -134,3 +162,12 @@ def read_setup(content: bytes) -> Setup:
         if first["type"] == "extra_forbidden":
             message = "this name is not known"
         raise SetupError(f"Setup file, {name}: {message}.") from exc
+
+
+def write_setup(setup: Setup) -> bytes:
+    """The setup as a setup.yaml that can be read again. Only what was set is written."""
+    raw = setup.model_dump(mode="json", exclude_defaults=True)
+    if setup.fiscal_year_starts:
+        raw["fiscal_year_starts"] = _MONTHS[setup.fiscal_year_starts - 1].capitalize()
+    text = yaml.safe_dump(raw, allow_unicode=True, sort_keys=False, width=100)
+    return b"# Facts and agreed meanings for NumberCheck.\n" + text.encode()

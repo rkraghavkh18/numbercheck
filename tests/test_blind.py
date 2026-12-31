@@ -179,7 +179,7 @@ def test_names_with_markers_come_back_as_the_real_names() -> None:
     prepared = run.Prepared(opened("It was 11.", data, INR))
     assert "[[n5]]" not in prepared.request.data
     given = recipe("n1", "value", part("sum", "[ [n5] ] sales"))
-    assert prepared.real([given])[0].parts[0].column == "[[n5]] sales"
+    assert prepared.read([given]).recipes[0].parts[0].column == "[[n5]] sales"
 
 
 # Long reports ---------------------------------------------------------------------------------------

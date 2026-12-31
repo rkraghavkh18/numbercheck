@@ -1,0 +1,5 @@
+{% import "_macros.html" as m with context %}
+{% include "_detail.html" %}
+{% include "_summary.html" %}
+{% with f = figure, swap = True %}{% include "_item.html" %}{% endwith %}
+{{ m.number(figure, figure_text, marks.get(figure.id), swap=True) }}

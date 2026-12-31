@@ -161,10 +161,11 @@ def compare(f: Figure, p: Decimal, x: Decimal, about: Decimal = CLOSE) -> Outcom
         return Outcome("fail", "The direction is the other way round.", cause)
     # with equal signs the rules speak about size: "fell nearly 6%" is about the 6
     p, x = abs(p), abs(x)
-    close = abs(x - p) <= about * x
+    close = abs(x - p) <= CLOSE * x
+    near = abs(x - p) <= about * x  # what "about" means can be agreed in setup.yaml
 
     if f.hedge == "about":
-        if close:
+        if near:
             return Outcome("pass")
         if rounds_to(f, p, x):
             return Outcome(
@@ -172,7 +173,8 @@ def compare(f: Figure, p: Decimal, x: Decimal, about: Decimal = CLOSE) -> Outcom
                 f"It rounds to the printed figure but is not close to it, although the report says “{f.hedge_word}”.",
             )
         return Outcome(
-            "fail", f"It is not within {about * 100:f}%, although the report says “{f.hedge_word}”."
+            "fail",
+            f"It is not within {(about * 100).normalize():f}%, although the report says “{f.hedge_word}”.",
         )
     if f.hedge:
         below = f.hedge in ("under", "at_most")
@@ -182,7 +184,7 @@ def compare(f: Figure, p: Decimal, x: Decimal, about: Decimal = CLOSE) -> Outcom
             return Outcome(
                 "fail", f"The report says “{f.hedge_word}”, but the figure is not {side} it."
             )
-        if close:
+        if near:
             return Outcome("pass")
         return Outcome(
             "check", f"The report says “{f.hedge_word}”, which is true but far from the figure."

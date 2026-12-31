@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Waiting for Claude Code · NumberCheck{% endblock %}
+{% block main %}
+<div class="narrow">
+<h1>Claude Code is still reading</h1>
+<p class="lead">{{ done }} of {{ total }} numbers in {{ job.report_name|clean }} have been read.</p>
+<p>The results appear when every number has been read, so that the first ones can't influence the rest. Go on in Claude Code, then load this page again.</p>
+<p><a class="button" href="/checks/{{ job.id }}">Load again</a></p>
+</div>
+{% endblock %}

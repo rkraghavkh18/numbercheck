@@ -77,6 +77,10 @@ def _parser() -> argparse.ArgumentParser:
     demo = commands.add_parser("demo", help="check the example report with recorded answers")
     demo.add_argument("--json", type=Path, metavar="FILE", help="write the full result")
 
+    web = commands.add_parser("serve", help="open the app in the browser")
+    web.add_argument("--port", type=int, default=8717)
+    web.add_argument("--no-browser", action="store_true", help="only print the link")
+
     commands.add_parser("mcp", help="let Claude Code do the reading (starts an MCP server)")
     return parser
 
@@ -86,6 +90,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "demo":
             return _demo(args)
+        if args.command == "serve":
+            from .web.server import serve
+
+            serve(args.port, not args.no_browser, "127.0.0.1", ())
+            return OK
         if args.command == "mcp":
             from .mcp_server import server
 

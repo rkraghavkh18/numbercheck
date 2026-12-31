@@ -1,0 +1,28 @@
+{% set d = term.meaning %}
+{% set k = term.key %}
+<form class="change grid" hx-post="/checks/{{ job.id }}/terms/{{ k }}/change" hx-target="#main" hx-select="#main" hx-swap="outerHTML" aria-label="Change {{ term.name|clean }}">
+<div class="field"><label for="fn-{{ k }}">Calculation</label>
+<select id="fn-{{ k }}" name="function">{% for v, words in functions.items() %}<option value="{{ v }}"{% if v == d.function %} selected{% endif %}>{{ words }}</option>{% endfor %}</select></div>
+<div class="field"><label for="col-{{ k }}">Column</label>
+<select id="col-{{ k }}" name="column"><option value="">(rows)</option>{% for c in table.columns if c.kind != "date" %}<option value="{{ c.name }}"{% if c.name == d.column %} selected{% endif %}>{{ c.name|clean }}</option>{% endfor %}</select></div>
+<div class="field"><label for="com-{{ k }}">In each row, first</label>
+<select id="com-{{ k }}" name="combine"><option value="none">use it as it is</option><option value="minus"{% if d.combine == "minus" %} selected{% endif %}>subtract another column</option><option value="times"{% if d.combine == "times" %} selected{% endif %}>multiply by another column</option></select></div>
+<div class="field"><label for="oth-{{ k }}">The other column</label>
+<select id="oth-{{ k }}" name="other_column"><option value="">(none)</option>{% for c in table.columns if c.kind == "number" %}<option value="{{ c.name }}"{% if c.name == d.other_column %} selected{% endif %}>{{ c.name|clean }}</option>{% endfor %}</select></div>
+<fieldset><legend>Only rows where</legend>
+{% for i in rows %}
+{% set f = d.filters[i] if i < d.filters|length else none %}
+<div class="row condition">
+<select name="column{{ i }}" aria-label="Column of condition {{ i + 1 }}"><option value="">(no condition)</option>{% for c in table.columns if c.kind != "date" %}<option value="{{ c.name }}"{% if f and c.name == f.column %} selected{% endif %}>{{ c.name|clean }}</option>{% endfor %}</select>
+<select name="op{{ i }}" aria-label="Comparison of condition {{ i + 1 }}">{% for v, words in operators.items() %}<option value="{{ v }}"{% if f and (v == f.op or (v == "=" and f.op == "in")) %} selected{% endif %}>{{ words }}</option>{% endfor %}</select>
+<textarea name="value{{ i }}" rows="{{ [f.values|length if f else 1, 1]|max }}" aria-label="Value of condition {{ i + 1 }}, one on each line" spellcheck="false">{{ f.values|join("\n") if f else "" }}</textarea>
+</div>
+{% endfor %}
+</fieldset>
+{% set known = table.columns|selectattr("values")|list %}
+{% if known %}<details><summary>Values in the data</summary><ul>{% for c in known %}<li>{{ c.name|clean }}: {{ c.values[:30]|join(", ")|clean }}{% if c.values|length > 30 %} and more{% endif %}</li>{% endfor %}</ul></details>{% endif %}
+<div class="field"><label for="syn-{{ k }}">Other words for the same thing, separated by commas</label>
+<input id="syn-{{ k }}" name="synonyms" value="{{ d.synonyms|join(", ") }}" maxlength="300"></div>
+<p class="hint">Dates, and what a single sentence asks for, stay as they are. The figures get the label “changed after the result was shown”.</p>
+<p class="row"><button type="submit" class="primary">Use this meaning</button><button type="button" data-clear="form-{{ k }}" data-focus="change-{{ k }}">Cancel</button></p>
+</form>

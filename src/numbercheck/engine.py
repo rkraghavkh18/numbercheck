@@ -75,7 +75,9 @@ class FigureResult(BaseModel):
     headline: str
     reasons: list[str] = []  # why it is not Correct
     recalculated: str = ""
-    corrected: str = ""  # the right figure in the report's own style
+    corrected: str = ""  # the recalculated figure with the printed digits and unit
+    right: str = ""  # the right figure with its unit, for reading it on its own
+    fix: str = ""  # what belongs in this place of the report, ready to copy
     explanation: str = ""
     cause: str = ""
     notes: list[str] = []
@@ -308,11 +310,16 @@ _SIGNED = ("change", "difference", "ratio_change")
 
 class _Evaluator:
     def __init__(
-        self, check: Check, recipes: list[Recipe], second: dict[str, tuple[SecondRead, str]] | None
+        self,
+        check: Check,
+        recipes: list[Recipe],
+        second: dict[str, tuple[SecondRead, str]] | None,
+        doubts: dict[str, list[str]] | None,
     ) -> None:
         self.check = check
         self.calc = check.calculator
         self.second = second or {}
+        self.doubts = doubts or {}
         counts = Counter(r.id for r in recipes)
         self.recipes = {r.id: r for r in recipes if counts[r.id] == 1}
         self.twice = {i for i, n in counts.items() if n > 1}
@@ -376,7 +383,7 @@ class _Evaluator:
             low, high = (f, other) if f.range_end == "low" else (other, f)
             outcome = compare_range(low, high, x)
         else:
-            outcome = compare(f, p, x)
+            outcome = compare(f, p, x, setup.about)
         if f.unit == "percent" and result.percentages:
             cause = "percent written for percentage points" if outcome.level != "fail" else ""
             outcome = Outcome(
@@ -399,7 +406,7 @@ class _Evaluator:
             )
             if outcome.level == "fail":
                 for scale, label in SCALE_LABELS.items():
-                    if compare(f, p, x * scale).level == "pass":
+                    if compare(f, p, x * scale, setup.about).level == "pass":
                         outcome = Outcome(
                             "check", f"It matches if the amounts in the data are in {label}s."
                         )
@@ -442,7 +449,7 @@ class _Evaluator:
             return self._unchecked(out, "Claude gave two answers for this number.", no_answer=True)
         if recipe is None:
             return self._unchecked(out, NO_ANSWER, no_answer=True)
-        doubts: list[str] = []
+        doubts = list(self.doubts.get(f.id, []))
         if f.range_with:
             other = self.recipes.get(f.range_with)
             if (
@@ -534,7 +541,7 @@ class _Evaluator:
             else:
                 out.notes.append(told)
         out.reasons = [r for r in (reason, *doubts) if r]
-        shown_right = with_unit(f, out.corrected)
+        shown_right = right = with_unit(f, out.corrected)
         if level == "pass" and not doubts:
             out.verdict = "correct"
             out.headline = f"Correct: the data gives {out.recalculated}."
@@ -547,9 +554,9 @@ class _Evaluator:
         else:
             out.verdict = "wrong"
             if main.outcome.cause == "percent written for percentage points":
-                shown_right = f"{out.corrected.rstrip('%').rstrip()} percentage points"
+                right = shown_right = f"{out.corrected.rstrip('%').rstrip()} percentage points"
             elif (main.p < 0) != (main.x < 0) and recipe.direction != "none":
-                shown_right = (
+                right = shown_right = (
                     f"{'up' if main.x > 0 else 'down'} {corrected(f, abs(main.x), style, True)}"
                 )
             if not cause and not f.range_with:
@@ -566,9 +573,14 @@ class _Evaluator:
                             "scale_word": label,
                         }
                     )
-                    right = corrected(renamed, main.x * f.scale / scale, style, stated)
-                    shown_right += f", which is {with_unit(renamed, right)}"
+                    right = with_unit(
+                        renamed, corrected(renamed, main.x * f.scale / scale, style, stated)
+                    )
+                    shown_right += f", which is {right}"
             out.headline = f"Wrong: the data gives {shown_right}."
+        out.right = right
+        # where a table header gives the unit, the bare figure is what belongs in the cell
+        out.fix = out.corrected if right == with_unit(f, out.corrected) else right
         return out
 
     def _unchecked(self, out: FigureResult, reason: str, no_answer: bool = False) -> FigureResult:
@@ -617,7 +629,8 @@ class _Evaluator:
                 r.verdict = "wrong"
                 r.headline = f"Wrong: the {check.rows} rows printed above it add up to {total}."
                 r.reasons.append(note)
-                r.corrected = corrected(f, check.total, style, False)
+                r.corrected = r.fix = corrected(f, check.total, style, False)
+                r.right = total
                 r.no_answer = False
             else:
                 r.notes.append(note)
@@ -649,11 +662,15 @@ def _in_a_circle(recipes: dict[str, Recipe]) -> set[str]:
 
 
 def evaluate(
-    check: Check, recipes: list[Recipe], second: dict[str, tuple[SecondRead, str]] | None = None
+    check: Check,
+    recipes: list[Recipe],
+    second: dict[str, tuple[SecondRead, str]] | None = None,
+    doubts: dict[str, list[str]] | None = None,
 ) -> list[FigureResult]:
+    """Every verdict. `doubts` holds reasons from elsewhere why a figure can't be Correct."""
     with localcontext() as context:
         context.prec = PRECISION
-        return _Evaluator(check, recipes, second).run()
+        return _Evaluator(check, recipes, second, doubts).run()
 
 
 def summarise(results: list[FigureResult]) -> Summary:

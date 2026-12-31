@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Working · NumberCheck{% endblock %}
+{% block main %}
+<div class="narrow">
+<h1>{{ "Reading the files" if task.kind == "open" else "Reading the report" }}</h1>
+<p class="lead">{{ job.report_name|clean }}</p>
+{% include "_progress.html" %}
+<p><button type="button" hx-post="/checks/{{ job.id }}/cancel">Cancel</button></p>
+<p class="hint">{% if task.kind == "open" %}Nothing has been sent. Large files can take a minute.{% else %}You can leave this page and come back. Your files are not changed.{% endif %}</p>
+</div>
+{% endblock %}

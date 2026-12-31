@@ -15,6 +15,8 @@ import shutil
 import tempfile
 import threading
 from collections import OrderedDict
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path, PurePath
 from typing import Literal
 
@@ -22,13 +24,15 @@ from pydantic import BaseModel, ValidationError
 
 from .errors import NumberCheckError
 from .recipe import Recipe, one_line
+from .review import Review
 from .run import Answers, CheckResult, Prepared, finish, now, prepare
 from .setup_file import Setup
 
 KEEP_DAYS = 30
 KEEP_OPEN = 2
 _open: OrderedDict[tuple[str, str, str], Prepared] = OrderedDict()
-_opening = threading.Lock()
+_opening = threading.Lock()  # guards the two dictionaries; reading files happens outside it
+_reading: dict[tuple[str, str, str], threading.Lock] = {}
 _ID = re.compile(r"[A-Za-z0-9_-]{16}")
 
 
@@ -46,6 +50,9 @@ class Job(BaseModel):
     source: Literal["Claude API", "Claude Code"] = "Claude API"
     answers: Answers | None = None
     shown: bool = False  # someone has seen results, so later changes are labelled
+    review: Review = Review()
+    example: bool = False
+    problem: str = ""  # why the last try to read the report did not finish
 
 
 def home() -> Path:
@@ -70,9 +77,21 @@ def _write(path: Path, content: bytes) -> None:
         raise
 
 
+def _lock_file(handle: int) -> None:
+    try:
+        import fcntl
+    except ImportError:  # Windows has no fcntl; there a job is only edited by one program
+        return
+    fcntl.flock(handle, fcntl.LOCK_EX)
+
+
 class JobStore:
     def __init__(self, folder: Path | None = None) -> None:
         self.folder = folder or home()
+
+    @staticmethod
+    def valid(id: str) -> bool:
+        return bool(_ID.fullmatch(id))
 
     def _path(self, id: str) -> Path:
         if not _ID.fullmatch(id):
@@ -86,6 +105,7 @@ class JobStore:
         setup: Setup,
         withheld: list[tuple[str, str]] | None = None,
         source: Literal["Claude API", "Claude Code"] = "Claude API",
+        example: bool = False,
     ) -> Job:
         job = Job(
             id=secrets.token_urlsafe(12),
@@ -95,6 +115,7 @@ class JobStore:
             setup=setup,
             withheld=withheld or [],
             source=source,
+            example=example,
         )
         folder = self._path(job.id)
         folder.mkdir(mode=0o700)
@@ -115,18 +136,54 @@ class JobStore:
     def save(self, job: Job) -> None:
         _write(self._path(job.id) / "job.json", job.model_dump_json().encode())
 
+    @contextmanager
+    def edit(self, id: str) -> Iterator[Job]:
+        """Read, change and write a job while nobody else does. The web app and the MCP server
+        can be two programs, so the lock is on a file."""
+        folder = self._path(id)
+        if not folder.is_dir():
+            raise NoSuchCheck("There is no such check. It may have been deleted.")
+        handle = os.open(folder / "lock", os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            _lock_file(handle)
+            job = self.get(id)
+            yield job
+            self.save(job)
+        finally:
+            os.close(handle)  # which also gives the lock back
+
+    def _key(self, job: Job) -> tuple[str, str, str]:
+        folder = str(self._path(job.id))
+        return folder, job.setup.model_dump_json(), json.dumps(sorted(job.withheld))
+
+    def peek(self, job: Job) -> Prepared | None:
+        """The job's files, if they are open already."""
+        with _opening:
+            return _open.get(self._key(job))
+
     def open(self, job: Job) -> Prepared:
         """The job's files, read again unless they were opened just now. The caller must not
         close them: the last few stay open, because reading a million rows takes a while."""
         folder = self._path(job.id)
-        key = (str(folder), job.setup.model_dump_json(), json.dumps(sorted(job.withheld)))
+        key = self._key(job)
         with _opening:
-            if key not in _open:
-                _open[key] = self._read(job, folder)
-            _open.move_to_end(key)
-            while len(_open) > KEEP_OPEN:
-                _open.popitem(last=False)
-            return _open[key]
+            mine = _reading.setdefault(key, threading.Lock())
+        try:
+            with mine:  # two requests for one check read it once; other checks don't wait
+                with _opening:
+                    prepared = _open.get(key)
+                if prepared is None:
+                    prepared = self._read(job, folder)
+                with _opening:
+                    _open[key] = prepared
+                    _open.move_to_end(key)
+                    while len(_open) > KEEP_OPEN:
+                        _open.popitem(last=False)
+                return prepared
+        finally:
+            with _opening:
+                if not mine.locked():
+                    _reading.pop(key, None)
 
     def _read(self, job: Job, folder: Path) -> Prepared:
         return prepare(
@@ -253,4 +310,4 @@ def results(prepared: Prepared, job: Job) -> CheckResult:
             f"{len(missing)} numbers have no recipe yet: {', '.join(missing[:20])}. Results are "
             "shown when every number has one."
         )
-    return finish(prepared, job.answers)
+    return finish(prepared, job.answers, job.review)

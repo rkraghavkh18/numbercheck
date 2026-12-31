@@ -6,9 +6,27 @@ hidden or shown in place without searching for it again.
 
 from __future__ import annotations
 
+import unicodedata
 from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict
+
+
+def visible(text: str) -> str:
+    """Text without characters that can't be seen. Some of them turn the reading direction
+    around, so that a figure looks like another one; others could carry a message that Claude
+    reads and the user never sees."""
+    if text.isprintable():
+        return text
+    return "".join(
+        c
+        if c.isprintable() or c in "\n\t" or unicodedata.category(c) == "Zs"
+        else ""
+        if unicodedata.category(c) in ("Cf", "Co", "Cn", "Cs")
+        else " "
+        for c in text
+    )
+
 
 BlockKind = Literal["heading", "paragraph", "item", "table"]
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="htmx-config" content='{"allowEval":false,"allowScriptTags":false,"includeIndicatorStyles":false,"historyCacheSize":0,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}'>
+<title>{% block title %}NumberCheck{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{ csrf }}"}' class="{% block kind %}{% endblock %}">
+<a class="skip" href="#main">Skip to the content</a>
+{% include "_icons.html" %}
+<header class="top">
+  <a class="brand" href="/">NumberCheck</a>
+  {% block top %}{% endblock %}
+</header>
+<div id="problem" role="alert"></div>
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<div id="say" class="vh" role="status"></div>
+<noscript><p class="notice bad">NumberCheck needs JavaScript for its buttons. The scripts come from this computer only.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{% set problems = result.figures|selectattr("verdict", "in", PROBLEMS)|list %}
+{% set seen = problems|selectattr("id", "in", marks)|list %}
+{% set ns = namespace(done=0, over=0) %}
+{% for f in problems if f.id in marks and (marks[f.id].reviewed_by or marks[f.id].overruled) %}{% set ns.done = ns.done + 1 %}{% endfor %}
+{% for id, mark in marks.items() if mark.overruled %}{% set ns.over = ns.over + 1 %}{% endfor %}
+<p id="summary" class="summary"{% if changes %} hx-swap-oob="true"{% endif %}>{{ result.summary.sentence() }}.{% if ns.over %} You overruled {{ ns.over }}.{% endif %}{% if problems %} <span class="hint">{{ ns.done }} of {{ problems|length }} reviewed.</span>{% endif %}</p>

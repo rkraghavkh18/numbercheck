@@ -3,16 +3,21 @@
 from __future__ import annotations
 
 import asyncio
+import html
 import json
+import re
 import stat
 import sys
+import urllib.error
+import urllib.request
+import webbrowser
 from pathlib import Path
 from typing import Any
 
 import pytest
 from mcp import Client, StdioServerParameters
 
-from numbercheck import jobs
+from numbercheck import jobs, mcp_server
 from numbercheck.errors import NumberCheckError
 from numbercheck.mcp_server import server
 from numbercheck.setup_file import Setup
@@ -78,7 +83,7 @@ def test_only_a_person_can_confirm_overrule_or_delete() -> None:
             return sorted(t.name for t in (await client.list_tools()).tools)
 
     assert asyncio.run(names()) == [
-        "get_hidden_report", "get_results", "start_check", "submit_recipes",
+        "get_hidden_report", "get_results", "get_review_page", "start_check", "submit_recipes",
     ]  # fmt: skip
 
 
@@ -92,7 +97,7 @@ def test_the_command_speaks_the_protocol() -> None:
         async with Client(command) as client:
             return len((await client.list_tools()).tools)
 
-    assert asyncio.run(run()) == 4
+    assert asyncio.run(run()) == 5
 
 
 def test_the_golden_example_from_start_to_end() -> None:
@@ -217,3 +222,37 @@ def test_deleting() -> None:
         store.get(kept.id)
     assert store.delete_all() == 1
     assert store.ids() == []
+
+
+def test_the_review_page_opens_without_a_key_in_the_conversation(
+    own_home: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    opened: list[str] = []
+
+    def browser(address: str) -> bool:
+        opened.append(address)
+        return True
+
+    monkeypatch.setattr(webbrowser, "open", browser)
+    monkeypatch.setattr(mcp_server, "_app", None)
+    start, args = files(own_home)
+    given = {"recipes": [r.model_dump(mode="json") for r in GOOD]}
+    _, _, page, nothing = call(
+        (start, args), ("submit_recipes", {"check_id": "$id", **given}),
+        ("get_review_page", {"check_id": "$id"}), ("get_review_page", {"check_id": "A" * 16}),
+    )  # fmt: skip
+    assert page["opened"] and "key" not in json.dumps(page)
+    assert "no such check" in nothing
+    # the browser gets the one-time link through a file that only the owner can read
+    file = Path(opened[0].removeprefix("file://"))
+    assert stat.S_IMODE(file.stat().st_mode) == 0o600
+    link = re.search(r"url=([^\"]+)", file.read_text())
+    assert link
+    with urllib.request.urlopen(html.unescape(link.group(1))) as answer:  # noqa: S310
+        assert page["address"].rsplit("/", 1)[1] in answer.read().decode()
+        cookie = answer.headers["set-cookie"].split(";")[0]
+    asked = urllib.request.Request(page["address"], headers={"Cookie": cookie})  # noqa: S310
+    with urllib.request.urlopen(asked) as answer:  # noqa: S310
+        assert "We had" in answer.read().decode()
+    with pytest.raises(urllib.error.HTTPError):  # Claude Code itself has no way in
+        urllib.request.urlopen(page["address"])  # noqa: S310

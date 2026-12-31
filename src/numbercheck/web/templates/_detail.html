@@ -1,0 +1,40 @@
+{% import "_macros.html" as m with context %}
+<div class="detail v-{{ f.verdict }}" data-shown="{{ f.id }}">
+<p class="row between">{{ m.verdict_tag(f.verdict) }}<span class="hint">{{ f.id }}</span></p>
+<h2 tabindex="-1" id="detail-title">{{ f.headline|clean }}</h2>
+{% if f.changed_after_result %}<p class="flag">Changed after the result was shown</p>{% endif %}
+{% if mark.overruled %}<p class="flag">Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at[:10] }}: {{ mark.overruled|clean }}</p>{% endif %}
+<dl class="pair">
+<div><dt>In the report</dt><dd>{{ f.text|clean }}</dd></div>
+<div><dt>From the data</dt><dd>{% if f.right %}{{ f.right|clean }}{% if f.recalculated and f.recalculated != f.right %}<small>exactly {{ f.recalculated|clean }}</small>{% endif %}{% else %}<span class="hint">no figure</span>{% endif %}</dd></div>
+</dl>
+{% if f.cause %}<p><strong>Likely cause:</strong> {{ f.cause|clean }}.</p>{% endif %}
+{% for reason in f.reasons if reason not in f.headline %}<p>{{ reason|clean }}</p>{% endfor %}
+{% if sentence %}<blockquote>{{ sentence|clean }}</blockquote>{% endif %}
+{% if f.explanation %}<h3>How it was worked out</h3>
+<p class="how">{{ f.explanation|clean }}</p>
+{% for name, term in parts %}
+<details class="rows" hx-get="/checks/{{ job.id }}/numbers/{{ f.id }}/rows?part={{ name }}" hx-trigger="toggle once" hx-target="find .slot" hx-swap="innerHTML"><summary>Show the rows{% if parts|length > 1 %} for {{ name }}{% if term %} ({{ term|clean }}){% endif %}{% endif %}</summary><div class="slot"><p class="hint">Reading the rows…</p></div></details>
+{% endfor %}
+{% if f.sql %}<details><summary>Show the query</summary>{% for q in f.sql %}<pre class="sql" tabindex="0" role="region" aria-label="Query{% if f.sql|length > 1 %} {{ loop.index }}{% endif %}">{{ q|clean }}</pre>{% endfor %}</details>{% endif %}
+{% endif %}
+{% if f.other_readings %}<h3>{{ "Another way to read it" if f.other_readings|length == 1 else "Other ways to read it" }}</h3>
+{% for o in f.other_readings %}<p>{{ o.why|clean }} {{ o.explanation|clean }} <strong>{{ "This one matches the report." if o.matches else "This one doesn't match either." if f.verdict == "wrong" else "This one doesn't match the report." }}</strong></p>{% endfor %}{% endif %}
+{% if f.notes %}<h3>Notes</h3><ul>{% for note in f.notes %}<li>{{ note|clean }}</li>{% endfor %}</ul>{% endif %}
+<div class="actions">
+{% if f.verdict in ("wrong", "check") and f.fix %}<button type="button" class="primary" data-copy="{{ f.fix|clean }}">Copy {{ f.fix|clean }}</button>{% endif %}
+<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/reviewed" hx-target="#detail"><input type="hidden" name="done" value="{{ "false" if mark.reviewed_by else "true" }}"><button type="submit" id="reviewed" aria-pressed="{{ "true" if mark.reviewed_by else "false" }}">{{ "Reviewed" if mark.reviewed_by else "Mark as reviewed" }}</button></form>
+</div>
+{% if mark.reviewed_by %}<p class="hint">Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at[:10] }}.</p>{% endif %}
+{% if mark.overruled %}
+<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail"><input type="hidden" name="undo" value="true"><button type="submit" id="overrule">Take the overruling back</button></form>
+{% else %}
+<details class="overrule"><summary>Overrule this verdict</summary>
+<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail">
+<label for="note">Why doesn't it hold? This note is required and goes into every export.</label>
+<textarea id="note" name="note" rows="3" required maxlength="1000"></textarea>
+<p class="row"><button type="submit" id="overrule">Overrule</button><span class="hint">as {{ reviewer|clean }}</span></p>
+</form></details>
+{% endif %}
+<p class="row between move"><button type="button" class="quiet" data-step="-1">Previous</button><button type="button" class="quiet" data-back>Back to the list</button><button type="button" class="quiet" data-step="1">Next</button></p>
+</div>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · NumberCheck{% endblock %}
+{% block main %}
+<div class="narrow">
+<h1>{{ title }}</h1>
+<p>{{ text }}</p>
+<p>Your own files were not changed.</p>
+{% if csrf %}<p><a class="button" href="/">Go to the start page</a></p>{% endif %}
+</div>
+{% endblock %}

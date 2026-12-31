@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ job.report_name|clean }} · NumberCheck{% endblock %}
+{% block kind %}wide{% endblock %}
+{% block top %}
+<nav aria-label="This check">
+<a href="#terms">Terms</a>
+<a href="#more">Notes</a>
+<button type="button" class="quiet" data-help>Keys</button>
+</nav>
+{% endblock %}
+{% block main %}
+<div class="review" id="review" data-check="{{ job.id }}" data-show="todo">
+<div class="left">
+<div class="head">
+<h1>{{ job.report_name|clean }}</h1>
+{% include "_summary.html" %}
+{% if result.answers.blindness != "blind" %}<p class="hint">{% if job.example %}Recorded example. {% endif %}Read by {{ result.answers.source|clean }}: it was asked not to look at the figures, but that can't be guaranteed.</p>{% endif %}
+<p class="unreadline"><strong>Not read:</strong> {{ (result.not_read|join("; ") or "nothing; every part of the file was read")|clean }}.</p>
+{% set s = result.summary %}
+{% set todo = s.wrong + s.check + s.unchecked %}
+{% if s.total and s.unchecked == s.total %}
+<div class="notice bad"><p><strong>None of the numbers could be checked.</strong>
+{% if result.questions %}Some facts are missing: {{ result.questions|map(attribute="text")|join(" ")|clean }} Start a new check and fill them in.
+{% else %}Look at the reason on a few of them. Often the data file belongs to another report, or Claude could not be reached.{% endif %} Your files are safe.</p></div>
+{% elif result.questions %}
+<div class="notice"><p><strong>Facts are missing.</strong> {{ result.questions|map(attribute="text")|join(" ")|clean }} The figures they matter for can't be Correct. To add them, start a new check.</p></div>
+{% endif %}
+</div>
+<div class="filters" role="group" aria-label="Show in the list and mark in the report">
+<button type="button" data-filter="todo" aria-pressed="true">To look at <span class="count">{{ todo }}</span></button>
+{% for v in ["wrong", "check", "unchecked", "correct", "limit", "not_a_figure"] if s[v] %}
+<button type="button" data-filter="{{ v }}" aria-pressed="false" class="v-{{ v }}">{{ m.icon(v) }}{{ LABELS[v] }} <span class="count">{{ s[v] }}</span></button>
+{% endfor %}
+<button type="button" data-filter="all" aria-pressed="false">All <span class="count">{{ s.total }}</span></button>
+</div>
+{% include "_terms.html" %}
+<article class="paper kind-{{ report_kind }}" aria-label="The report, with every number marked">
+{% for group in blocks %}
+{% if group[0].kind == "item" %}
+<ul>
+{% for b in group %}<li>{{ m.runs(b.runs, figures, marks) }}</li>
+{% endfor %}
+</ul>
+{% else %}{% set b = group[0] %}
+{% if b.where %}<p class="where">{{ b.where }}</p>{% endif %}
+{% if b.kind == "heading" %}<h{{ [b.level + 1, 6]|min }}>{{ m.runs(b.runs, figures, marks) }}</h{{ [b.level + 1, 6]|min }}>
+{% elif b.kind == "table" %}
+<div class="scroll" tabindex="0" role="region" aria-label="Table {{ loop.index }}"><table>
+{% for row in b.rows %}<tr>{% for c in row %}{% if c.header %}<th scope="{{ c.header }}"{% if c.number %} class="num"{% endif %}>{{ m.runs(c.runs, figures, marks) }}</th>{% else %}<td{% if c.number %} class="num"{% endif %}>{{ m.runs(c.runs, figures, marks) }}</td>{% endif %}{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% else %}<p>{{ m.runs(b.runs, figures, marks) }}</p>
+{% endif %}
+{% endif %}
+{% endfor %}
+</article>
+{% include "_more.html" %}
+</div>
+<aside id="panel" aria-label="Numbers">
+<div class="handle"><button type="button" class="quiet" data-close="panel">Close</button></div>
+<div id="list">
+<h2 tabindex="-1" id="list-title">Numbers</h2>
+{% if todo == 0 %}<p class="allgood"><strong>Nothing to look at.</strong> Every figure matches the data. That doesn't say the data itself is right.</p>{% endif %}
+<ol class="list">
+{% for f in result.figures %}
+{% with swap = False %}{% include "_item.html" %}{% endwith %}
+{% endfor %}
+</ol>
+</div>
+<div id="detail" hidden></div>
+</aside>
+</div>
+<button type="button" class="openlist" data-list>List of numbers</button>
+<dialog id="help" aria-labelledby="help-title">
+<h2 id="help-title">Keys</h2>
+<dl class="keys">
+<div><dt><kbd>J</kbd></dt><dd>next number to look at</dd></div>
+<div><dt><kbd>K</kbd></dt><dd>the one before</dd></div>
+<div><dt><kbd>Enter</kbd></dt><dd>open the marked number</dd></div>
+<div><dt><kbd>Esc</kbd></dt><dd>close it and go back to the report</dd></div>
+<div><dt><kbd>?</kbd></dt><dd>this list</dd></div>
+</dl>
+<p>With a filter on, J and K go through that kind of number.</p>
+<p><label><input type="checkbox" id="keys-on" checked> Use single keys</label></p>
+<form method="dialog"><button type="submit" class="primary">Close</button></form>
+</dialog>
+{% endblock %}

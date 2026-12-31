@@ -1,0 +1,6 @@
+{% if problem %}<p>{{ problem|clean }}</p>{% else %}
+<div class="scroll" tabindex="0" role="region" aria-label="Rows used"><table class="small">
+<thead><tr>{% for n in names %}<th scope="col">{{ "Row" if loop.first else n|clean }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for v in row %}<td>{{ v|clean }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+<p class="hint">{% if total > rows|length %}The first {{ rows|length }} of {{ "{:,}".format(total) }} rows.{% else %}{{ "{:,}".format(total) }} row{{ "s" if total != 1 }}.{% endif %} “Row” is the row in the file.</p>{% endif %}

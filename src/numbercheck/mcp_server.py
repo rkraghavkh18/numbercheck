@@ -8,6 +8,7 @@ a check: only a person can, on the review page.
 from __future__ import annotations
 
 import functools
+import threading
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated, Literal
@@ -22,6 +23,7 @@ from .engine import LABELS, FigureResult
 from .errors import NumberCheckError
 from .recipe import Recipe
 from .setup_file import ScaleName, Setup, read_setup
+from .web.server import App
 
 INSTRUCTIONS = """\
 NumberCheck recalculates every number in a report from its data. You read the sentences; the \
@@ -89,6 +91,26 @@ class Results(BaseModel):
     numbers: list[Found]
     more: int  # how many follow after these
     not_read: list[str]
+
+
+class ReviewPage(BaseModel):
+    address: str
+    opened: bool
+    what_to_tell_the_user: str
+
+
+_app: App | None = None
+_starting = threading.Lock()
+
+
+def _running() -> App:
+    """The web app, inside this program, on a free port. It ends when this program ends."""
+    global _app
+    with _starting:
+        if _app is None:
+            _app = App(port=0)
+            _app.start()
+        return _app
 
 
 @server.tool(annotations=WRITES)
@@ -173,11 +195,9 @@ def submit_recipes(check_id: CheckId, recipes: list[Recipe]) -> jobs.Submitted:
     be corrected and sent again. After get_results, a new recipe is still accepted, but the user
     sees that it was changed after the result was shown."""
     store = jobs.JobStore()
-    job = store.get(check_id)
-    prepared = store.open(job)
-    out = jobs.submit(prepared, job, recipes)
-    store.save(job)
-    return out
+    prepared = store.open(store.get(check_id))
+    with store.edit(check_id) as job:
+        return jobs.submit(prepared, job, recipes)
 
 
 def _found(f: FigureResult) -> Found:
@@ -204,11 +224,10 @@ def get_results(
     """The verdicts, once every number has a recipe. Report them as they are; you can't change
     them. Tell the user that this reading was not guaranteed blind."""
     store = jobs.JobStore()
-    job = store.get(check_id)
-    prepared = store.open(job)
-    result = jobs.results(prepared, job)
-    job.shown = True
-    store.save(job)
+    prepared = store.open(store.get(check_id))
+    with store.edit(check_id) as job:
+        result = jobs.results(prepared, job)
+        job.shown = True
     fine = ("correct", "limit", "not_a_figure")
     chosen = [
         f
@@ -223,3 +242,22 @@ def get_results(
         more=max(0, len(chosen) - skip - len(page)),
         not_read=result.not_read,
     )
+
+
+@server.tool(annotations=WRITES)
+@explained
+def get_review_page(check_id: CheckId) -> ReviewPage:
+    """Open the review page in the user's browser and give its address. The page is for the user:
+    there they confirm terms, overrule a verdict with a note, or delete the check."""
+    jobs.JobStore().get(check_id)
+    app = _running()
+    # the one-time key goes to the browser only; this conversation never holds it
+    opened = app.open_browser(check_id)
+    address = f"{app.address}/checks/{check_id}"
+    told = (
+        "The review page opened in the browser. It works while this Claude Code session runs."
+        if opened
+        else "No browser could be opened. Run “numbercheck serve” in a terminal; the check is "
+        "listed there under earlier checks."
+    )
+    return ReviewPage(address=address, opened=opened, what_to_tell_the_user=told)

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="narrow">
+<h1>Check the numbers in a report</h1>
+<p class="lead">NumberCheck finds every number in the report, works it out again from the data, and marks the ones that don't match.</p>
+
+<form id="files" class="drop" hx-post="/checks" hx-encoding="multipart/form-data" hx-disabled-elt="find button[type=submit]">
+  <p class="hint">Drop the report and its data files here, or choose them.</p>
+  <div class="field">
+    <label for="report">The report</label>
+    <input type="file" id="report" name="report" required accept="{{ report_types|join(',') }}" aria-describedby="report-types">
+    <p class="hint" id="report-types">Word (.docx), PDF, Markdown (.md) or plain text (.txt)</p>
+  </div>
+  <div class="field">
+    <label for="data">The data behind it</label>
+    <input type="file" id="data" name="data" multiple required accept="{{ data_types|join(',') }}" aria-describedby="data-types">
+    <p class="hint" id="data-types">One or more .csv or .xlsx files, with one row for each record</p>
+  </div>
+  <details class="field">
+    <summary>I have a setup file</summary>
+    <label for="setup">setup.yaml</label>
+    <input type="file" id="setup" name="setup" accept=".yaml,.yml" aria-describedby="setup-about">
+    <p class="hint" id="setup-about">It holds the facts about your reports, such as the first month of the fiscal year, and the meanings you agreed on earlier.</p>
+  </details>
+  <p class="row"><button type="submit" class="primary">Read the files</button>
+  <span class="busy" role="presentation">Copying the files…</span></p>
+</form>
+
+<h2>Where your files go</h2>
+<p>The files stay on this computer, and so do all rows of your data. Nothing is sent when you press the button. Before Claude reads the sentences, you see exactly what it would get, with every figure hidden.</p>
+
+<h2>Just looking?</h2>
+<p>The example is a sales review of a made-up company with seven wrong numbers in it. It needs no sign-in and costs nothing.</p>
+<form hx-post="/example"><button type="submit">Try the example</button></form>
+
+{% if not signed_in %}
+<h2>Before you check your own report</h2>
+<p>No Claude sign-in or API key was found on this computer. You can add one in either way, then start NumberCheck again:</p>
+<ul>
+<li>Sign in with <code>ant auth login</code> (<a href="https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart" rel="noreferrer">how to get the <code>ant</code> command</a>).</li>
+<li>Or set <code>ANTHROPIC_API_KEY</code> in the terminal. NumberCheck never asks for a key on a page.</li>
+</ul>
+<p>Claude Code can also do the reading, without a key: <code>claude mcp add numbercheck -- numbercheck mcp</code></p>
+{% endif %}
+
+<h2>Earlier checks</h2>
+{% if checks %}
+<ul class="checks">
+{% for job in checks %}
+<li><a href="/checks/{{ job.id }}">{{ job.report_name|clean }}</a>
+<span class="hint">{{ job.created[:10] }}{% if job.example %} · example{% endif %} · {% if job.answers %}{{ "read by Claude Code" if job.source == "Claude Code" else "finished" }}{% else %}not sent yet{% endif %}</span>
+<button type="button" class="quiet" hx-post="/checks/{{ job.id }}/delete" hx-confirm="Delete this check and its copies of the files? Your own files stay.">Delete<span class="vh"> {{ job.report_name|clean }}</span></button></li>
+{% endfor %}
+</ul>
+<p><button type="button" class="quiet danger" hx-post="/delete-everything" hx-confirm="Delete all checks and their copies of the files? Your own files stay.">Delete everything</button></p>
+{% else %}
+<p class="hint">None yet.</p>
+{% endif %}
+<p class="hint">Each check is kept in a folder only you can open, and deleted after {{ KEEP_DAYS }} days.</p>
+</div>
+{% endblock %}

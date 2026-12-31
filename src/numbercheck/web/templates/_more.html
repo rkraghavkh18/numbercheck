@@ -1,0 +1,17 @@
+<section id="more" aria-label="Notes about this check">
+<details class="box"><summary><h2>Read as not being figures</h2> <span class="count">{{ result.not_figures|length }}</span></summary>
+{% if result.not_figures %}<ul class="columns2">{% for x in result.not_figures %}<li>{{ x.text|clean }} <span class="hint">{{ x.reason|clean }}</span></li>{% endfor %}</ul>{% else %}<p>None.</p>{% endif %}</details>
+{% if result.notices %}<details class="box" open><summary><h2>Notes on the files and the reading</h2></summary>
+<ul>{% for x in result.notices %}<li>{{ x|clean }}</li>{% endfor %}</ul></details>{% endif %}
+<details class="box"><summary><h2>About this check</h2></summary>
+<dl class="about">
+<div><dt>Report</dt><dd>{{ result.report.name|clean }}<br><code>{{ result.report.sha256 }}</code></dd></div>
+{% for d in result.data %}<div><dt>Data</dt><dd>{{ d.name|clean }}<br><code>{{ d.sha256 }}</code></dd></div>{% endfor %}
+<div><dt>Sentences read by</dt><dd>{{ result.answers.source|clean }}{% if result.answers.models %} ({{ result.answers.models|join(", ")|clean }}){% endif %}, {{ result.answers.blindness }}</dd></div>
+<div><dt>Second read</dt><dd>{{ "yes" if result.answers.second is not none else "no" }}</dd></div>
+{% if result.answers.usage %}<div><dt>Cost</dt><dd>${{ "%.2f"|format(result.answers.usage.dollars) }}</dd></div>{% endif %}
+{% if result.withheld %}<div><dt>Values held back</dt><dd>{{ result.withheld|join(", ")|clean }}</dd></div>{% endif %}
+<div><dt>Version</dt><dd>NumberCheck {{ VERSION }}</dd></div>
+</dl></details>
+<p><button type="button" class="quiet danger" hx-post="/checks/{{ job.id }}/delete" hx-confirm="Delete this check and its copies of the files? Your own files stay.">Delete this check</button></p>
+</section>

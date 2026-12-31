@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}No numbers found · NumberCheck{% endblock %}
+{% block main %}
+<div class="narrow">
+<h1>No numbers were found</h1>
+<p class="lead">{{ job.report_name|clean }} has no figures that could be checked{% if check.findings.not_figures %}, only {{ check.findings.not_figures|length }} date{{ "s" if check.findings.not_figures|length != 1 }} or other text with digits{% endif %}.</p>
+<p>Nothing was sent, and your own files were not changed.</p>
+{% if check.not_read %}<p><strong>Not read:</strong> {{ check.not_read|join("; ")|clean }}.</p>
+<p>If the figures are in a picture or a scan, NumberCheck can't see them. Use the original file, or export it as a PDF with real text.</p>{% endif %}
+<p class="row"><a class="button primary" href="/">Check another report</a>
+<button type="button" hx-post="/checks/{{ job.id }}/delete">Delete this check</button></p>
+</div>
+{% endblock %}

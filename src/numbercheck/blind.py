@@ -16,10 +16,11 @@ from pydantic import BaseModel
 from . import limits
 from .calc import Calculator
 from .data_model import Column, Table
-from .document import Block, Report, Span
+from .document import Block, Report, Span, visible
+from .explain import part_text
 from .finder import Figure, Findings, NotFigure, sentences
 from .periods import read_period, show
-from .recipe import Filter, Part, Reading, Recipe
+from .recipe import Filter, Part, Reading, Recipe, one_line
 from .setup_file import SCALES, Setup
 
 HIDDEN = "[[?]]"
@@ -34,8 +35,8 @@ _DEFINITION = re.compile(
 
 def escape(text: str) -> str:
     """Break up `[[` and `]]`, so nothing in a file can look like one of our markers, and tags
-    that look like ours."""
-    text = re.sub(r"\[(?=\[)", "[ ", text)
+    that look like ours. What can't be seen isn't sent either."""
+    text = re.sub(r"\[(?=\[)", "[ ", visible(text))
     text = re.sub(r"\](?=\])", "] ", text)
     return _TAG.sub("‹", text)
 
@@ -311,7 +312,34 @@ def describe_data(calc: Calculator, setup: Setup, withheld: set[tuple[str, str]]
         lines.append("Fiscal year: its first month is not known. Use FY codes all the same.")
     else:
         lines.append(f"Fiscal year: FY2027 is {show(read_period('FY2027', setup))}.")
+    if known := agreed_terms(calc, setup, withheld):
+        lines += ["", "Agreed terms. Where the report means one of these, give the part its name as "
+                  "the term and use its meaning:", *known]  # fmt: skip
     return "\n".join(lines).strip()
+
+
+def agreed_terms(calc: Calculator, setup: Setup, withheld: set[tuple[str, str]]) -> list[str]:
+    """The meanings from setup.yaml. A value is only written out when that column's values are
+    sent anyway, so neither a withheld value nor a limit can get out this way."""
+    sent = {v.name for v in column_views(calc, withheld) if v.values_sent}
+    listed = {
+        c.name: set(c.values) for t in calc.tables.values() for c in t.columns if c.name in sent
+    }
+    out = []
+    for d in setup.definitions:
+        part = d.part()
+        for f in part.filters:
+            f.values = [
+                v if v in listed.get(f.column, set()) else "(a value that is not shown)"
+                for v in f.values
+            ]
+        words = f" (also {', '.join(quoted(s) for s in d.synonyms)})" if d.synonyms else ""
+        where = f" in table {quoted(d.table)}" if d.table else ""
+        part.table = ""
+        out.append(
+            f"- {quoted(d.name)}{words}{where}: {escape(one_line(part_text(part, setup, str), 500))}"
+        )
+    return out
 
 
 # The request -------------------------------------------------------------------------------------

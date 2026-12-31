@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Before sending · NumberCheck{% endblock %}
+{% block main %}
+<div class="narrow" id="before">
+<h1>Before anything is sent</h1>
+<p class="lead">{{ guess.figures }} number{{ "s" if guess.figures != 1 }} found in {{ job.report_name|clean }}. Claude reads the sentences around them to work out what each number means. It doesn't get the numbers.</p>
+{% if job.problem %}<div class="notice bad"><p><strong>The last try did not finish.</strong> {{ job.problem|clean }} Your files are safe, and you can send it again.</p></div>{% endif %}
+{% if check.not_read %}<div class="notice"><p><strong>Not read:</strong> {{ check.not_read|join("; ")|clean }}.</p></div>{% endif %}
+
+<details class="box"{% if questions %} open{% endif %}>
+<summary><h2>Facts about this report</h2>{% if questions %} <span class="count">{{ questions|length }} open</span>{% endif %}</summary>
+{% if questions %}<p>The files don't say these, and NumberCheck doesn't guess. Without them, the figures they matter for can't be Correct.</p>
+<ul>{% for q in questions %}<li>{{ q.text|clean }}</li>{% endfor %}</ul>{% endif %}
+<form hx-post="/checks/{{ job.id }}/facts" class="grid">
+{% set s = job.setup %}
+<div class="field"><label for="fy">The fiscal year starts in</label>
+<select id="fy" name="fiscal_year_starts"><option value="">Not known</option>{% for m in months %}<option{% if s.fiscal_year_starts == loop.index %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+<div class="field"><label for="currency">Currency of the data</label>
+<input id="currency" name="currency" value="{{ s.amounts.currency or "" }}" maxlength="3" size="6" autocomplete="off" spellcheck="false" placeholder="INR"></div>
+<div class="field"><label for="scale">Amounts in the data are in</label>
+<select id="scale" name="scale"><option value="">Not known</option>{% for x in scales %}<option value="{{ x }}"{% if s.amounts.scale == x %} selected{% endif %}>{{ "single units" if x == "units" else x }}</option>{% endfor %}</select></div>
+<div class="field"><label for="dates">Dates such as 3/4/2026</label>
+<select id="dates" name="dates"><option value="">Not needed or not known</option><option value="day_first"{% if s.dates == "day_first" %} selected{% endif %}>day first (3 April)</option><option value="month_first"{% if s.dates == "month_first" %} selected{% endif %}>month first (4 March)</option></select></div>
+<div class="field"><label for="style">Large numbers are written</label>
+<select id="style" name="number_style"><option value="western"{% if s.style == "western" %} selected{% endif %}>12,345,678.90</option><option value="indian"{% if s.style == "indian" %} selected{% endif %}>1,23,45,678.90</option><option value="european"{% if s.style == "european" %} selected{% endif %}>12.345.678,90</option></select></div>
+<div class="field"><button type="submit">Save the facts</button></div>
+</form>
+</details>
+
+<h2>The report, as Claude will see it</h2>
+<p>This is the exact text. Every figure is covered.</p>
+{% for part in parts %}
+{% if loop.length > 1 %}<details class="box"{% if loop.first %} open{% endif %}><summary><h3>Part {{ loop.index }} of {{ loop.length }}</h3></summary>{% endif %}
+<pre class="sent" tabindex="0" role="region" aria-label="Report text, part {{ loop.index }}">{% for piece, hidden in part %}{% if hidden %}<mark>{{ piece }}</mark>{% else %}{{ piece|clean }}{% endif %}{% endfor %}</pre>
+{% if loop.length > 1 %}</details>{% endif %}
+{% endfor %}
+
+<h2>Your data, as Claude will see it</h2>
+<p>No rows are sent, only the names of the columns and what kind of values they hold. Short lists of values help Claude to pick the right filter. You can hold back any list.</p>
+{% for t in tables %}
+<div class="scroll" tabindex="0" role="region" aria-label="Columns of {{ t.name|clean }}">
+<table class="columns"><caption>{{ t.name|clean }} <span class="hint">({{ "{:,}".format(t.rows) }} rows, which stay here)</span></caption>
+<thead><tr><th scope="col">Column</th><th scope="col">What Claude is told</th><th scope="col">Send the values</th></tr></thead>
+<tbody>
+{% for v in views if v.table == t.name %}
+<tr><th scope="row">{{ v.name|clean }}</th><td>{{ v.described|clean }}</td>
+<td>{% if v.can_withhold %}<label class="switch"><input type="checkbox" role="switch" name="send" value="true"{% if v.values_sent %} checked{% endif %}{% if v.name.casefold() in by_setup %} disabled{% endif %}
+ id="send-{{ loop.index }}-{{ t.name|clean }}" hx-post="/checks/{{ job.id }}/columns" hx-target="#before" hx-select="#before" hx-swap="outerHTML" hx-vals='{{ {"table": v.table, "column": v.name}|tojson }}'><span class="vh">Send the values of {{ v.name|clean }}</span><span aria-hidden="true">{{ "Yes" if v.values_sent else "No" }}</span></label>{% else %}<span class="hint">no values</span>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endfor %}
+
+<details class="box"><summary><h2>The instructions Claude gets</h2></summary>
+<p>They are the same for every report.</p>
+<pre class="sent" tabindex="0" role="region" aria-label="Instructions">{{ request_.instructions }}</pre>
+<h3>The columns, word for word</h3>
+<pre class="sent" tabindex="0" role="region" aria-label="Columns, word for word">{{ request_.data_message|clean }}</pre>
+</details>
+
+<section class="send" aria-label="Send">
+{% if recorded is not none %}
+<h2>Use the recorded answers</h2>
+{% if recorded %}
+<p>For this example Claude's answers were recorded earlier. Nothing is sent, and it costs nothing.</p>
+<form hx-post="/checks/{{ job.id }}/recorded"><button type="submit" class="primary">Check the numbers</button></form>
+{% else %}
+<p>The recording belongs to the full list of columns and the original facts. Switch the values back on to use it, or <a href="/">start the example again</a>.</p>
+{% endif %}
+{% elif signed_in %}
+<h2>Send it to Claude</h2>
+<p><strong>About ${{ guess.dollars }}</strong> for {{ guess.figures }} number{{ "s" if guess.figures != 1 }}, worked out on this computer. Claude reads the sentences once and compares the calculations with them a second time.</p>
+<form hx-post="/checks/{{ job.id }}/send" class="row">
+<label for="max">Stop before</label> <span class="money">$<input id="max" name="max_cost" value="1.00" inputmode="decimal" size="6" autocomplete="off"></span>
+<button type="submit" class="primary">Send to Claude</button></form>
+{% if guess.dollars > 1 %}<p class="notice">The estimate is above $1.00. With the lower limit, some numbers would stay unread.</p>{% endif %}
+<p class="hint">It goes to Anthropic, the company behind Claude. {{ model }} may only be used where Anthropic keeps requests for 30 days, so expect the text above to be kept that long.</p>
+{% else %}
+<h2>No Claude sign-in was found</h2>
+<p>Nothing can be sent yet. Sign in with <code>ant auth login</code>, or set <code>ANTHROPIC_API_KEY</code> in the terminal. Then start NumberCheck again; this check will still be here. It would cost about ${{ guess.dollars }}.</p>
+<form hx-post="/example"><button type="submit">Try the example instead</button></form>
+{% endif %}
+</section>
+<p><button type="button" class="quiet danger" hx-post="/checks/{{ job.id }}/delete" hx-confirm="Delete this check and its copies of the files? Your own files stay.">Delete this check</button></p>
+</div>
+{% endblock %}

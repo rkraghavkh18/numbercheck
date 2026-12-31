@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Not read · NumberCheck{% endblock %}
+{% block main %}
+<div class="narrow">
+<h1>{{ "You stopped the check" if task.state == "stopped" else "The files could not be read" }}</h1>
+<p class="lead">{% if task.state == "stopped" %}The files were not read to the end.{% else %}{{ task.message|clean }}{% endif %}</p>
+<p>Nothing was sent, and your own files were not changed.</p>
+<h2>What you can do</h2>
+<ul>{% if task.state != "stopped" %}<li>Correct the file, or save it again in its own program, and start a new check.</li>{% endif %}
+<li>Choose other files.</li></ul>
+<p class="row"><a class="button primary" href="/">Start again</a>
+<button type="button" hx-post="/checks/{{ job.id }}/delete">Delete the copies of these files</button></p>
+</div>
+{% endblock %}

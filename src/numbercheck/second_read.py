@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import secrets
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -63,14 +64,19 @@ class SecondRequest(BaseModel):
         )
 
 
-def second_request(check: Check, mask: Mask, recipes: list[Recipe]) -> SecondRequest:
+def second_request(
+    check: Check, mask: Mask, recipes: list[Recipe], agreed: list[str]
+) -> SecondRequest:
     report = check.report
 
     def hidden(span: Span) -> str:
         return " ".join(mask.text(span.start, span.end).split())
 
+    # stands for a hidden number while the rest is escaped; no file can hold it by chance or guess
+    place = secrets.token_hex(16)
+
     def ref(id: str) -> str:
-        return f"\ue000{id}\ue001"  # stays as it is while the rest is escaped
+        return f"{place}{id}{place}"
 
     def shown(m: re.Match[str]) -> str:
         f = check.figures.get(m.group(1))
@@ -92,7 +98,7 @@ def second_request(check: Check, mask: Mask, recipes: list[Recipe]) -> SecondReq
         else:
             sentence = hidden(f.sentence)
         calculation = escape(reading_text(recipe, check.setup, ref))
-        calculation = re.sub("\ue000(.*?)\ue001", shown, calculation)
+        calculation = re.sub(f"{place}(.*?){place}", shown, calculation)
         out.append(
             Question(
                 id=f.id,
@@ -103,4 +109,6 @@ def second_request(check: Check, mask: Mask, recipes: list[Recipe]) -> SecondReq
     context = [f"Title: {heading}"] if heading else []
     if known := definitions(mask, check.findings):
         context += ["What the report says about its terms:", *[f"- {d}" for d in known]]
+    if agreed:
+        context += ["Meanings that were agreed before; take them as right:", *agreed]
     return SecondRequest(context="\n".join(context), questions=out)

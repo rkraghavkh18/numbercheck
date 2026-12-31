@@ -12,8 +12,9 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
-from .blind import Mask, Names, Request, column_views, describe_data, split
+from .blind import Mask, Names, Request, agreed_terms, describe_data, split
 from .claude import Reader, Usage
+from .definitions import Agreed, agree
 from .engine import (
     Check,
     FigureResult,
@@ -28,6 +29,7 @@ from .errors import NumberCheckError
 from .finder import NotFigure
 from .prompts import FIRST_READ
 from .recipe import Recipe, one_line, tidy
+from .review import Review, Term, decide, terms
 from .second_read import Opinion, SecondRequest, second_request
 from .setup_file import Setup
 
@@ -81,6 +83,7 @@ class CheckResult(BaseModel):
     notices: list[str]
     questions: list[Question]
     answers: Answers
+    review: Review = Review()
 
 
 class Prepared:
@@ -93,12 +96,18 @@ class Prepared:
         check.findings.unread += [x for x in self.mask.stray if x.start not in known]
         self.names = Names(check.tables)
         self.withheld = set(withheld)
+        columns = {(t.name, c.name) for t in check.tables.values() for c in t.columns}
         for table, column in self.withheld:
-            if not any(
-                v.name == column and table in ("", v.table)
-                for v in column_views(check.calculator, set())
-            ):
+            if not any(column == c and table in ("", t) for t, c in columns):
                 raise NumberCheckError(f"There is no column “{column}” to hold back.")
+        for name in check.setup.withhold:  # a slip here would send what should stay
+            found = {(t, c) for t, c in columns if c.casefold() == name.strip().casefold()}
+            if not found:
+                raise NumberCheckError(
+                    f"The setup holds back the column “{name}”, but the data has no such column. "
+                    "Correct the name in the setup, or take it out."
+                )
+            self.withheld |= found
 
     @property
     def request(self) -> Request:
@@ -108,11 +117,19 @@ class Prepared:
             parts=split(self.mask, self.check.findings),
         )
 
-    def real(self, recipes: list[Recipe]) -> list[Recipe]:
-        return [tidy(self.names.restore(r)) for r in recipes]
+    def read(self, recipes: list[Recipe]) -> Agreed:
+        """Claude's recipes with the real names, and with the meanings from setup.yaml."""
+        real = [tidy(self.names.restore(r)) for r in recipes]
+        return agree(real, self.check.setup.definitions, self.check.tables)
 
     def second_request(self, recipes: list[Recipe]) -> SecondRequest:
-        return second_request(self.check, self.mask, self.real(recipes))
+        known = agreed_terms(self.check.calculator, self.check.setup, self.withheld)
+        return second_request(self.check, self.mask, self.read(recipes).recipes, known)
+
+    def terms(self, answers: Answers, review: Review) -> list[Term]:
+        """How the report's terms were read, for the person to confirm or change."""
+        read = self.read(answers.recipes)
+        return terms(read.recipes, review, read.keys)
 
     def close(self) -> None:
         self.check.close()
@@ -165,15 +182,17 @@ def ask(prepared: Prepared, reader: Reader, second: bool = True) -> Answers:
     )
 
 
-def finish(prepared: Prepared, answers: Answers) -> CheckResult:
+def finish(prepared: Prepared, answers: Answers, review: Review | None = None) -> CheckResult:
     """All arithmetic and every verdict. No network, no Claude."""
+    review = review or Review()
     check = prepared.check
     if answers.fingerprint != prepared.request.fingerprint():
         raise NumberCheckError(
             "These answers were recorded for another report, other data or other settings, so "
             "they can't be used here."
         )
-    recipes = prepared.real(answers.recipes)
+    read = prepared.read(answers.recipes)
+    recipes, changed = decide(read.recipes, review, set(read.keys))
     second: dict[str, tuple[SecondRead, str]] | None = None
     if answers.second is not None:
         given = {(o.id, o.key): o for o in answers.second}
@@ -181,9 +200,11 @@ def finish(prepared: Prepared, answers: Answers) -> CheckResult:
         for q in prepared.second_request(answers.recipes).questions:
             o = given.get((q.id, q.key()))
             second[q.id] = (o.answer, o.reason) if o else ("missing", "")
-    results = evaluate(check, recipes, second)
+        for id in changed:  # the second read was about the calculation before the person's change
+            second[id] = ("same", "")
+    results = evaluate(check, recipes, second, read.doubts)
     for result in results:
-        result.changed_after_result = result.id in answers.changed
+        result.changed_after_result = result.id in changed or result.id in answers.changed
     return CheckResult(
         created=now(),
         report=FileUsed(name=check.report.name, sha256=check.report.sha256),
@@ -197,6 +218,7 @@ def finish(prepared: Prepared, answers: Answers) -> CheckResult:
         notices=check.notices + (answers.usage.problems if answers.usage else []),
         questions=check.questions(),
         answers=answers,
+        review=review,
     )
 
 

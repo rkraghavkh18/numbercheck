@@ -28,5 +28,7 @@ The program does all arithmetic and decides every verdict.
 4. `submit_recipes` for each part. Correct what was refused; accepted recipes are locked.
 5. `get_results`. Tell the user the summary first, then each problem: the printed figure, the right
    one, and the likely cause as a guess. Name everything that was not read.
-6. Say that this reading was **not guaranteed blind**, because Claude Code could have opened the
+6. Offer the review page: `get_review_page` opens it in the user's browser. Only the user confirms
+   terms, overrules a verdict or deletes the check there.
+7. Say that this reading was **not guaranteed blind**, because Claude Code could have opened the
    report. A check with an API key (`numbercheck check`) is.
