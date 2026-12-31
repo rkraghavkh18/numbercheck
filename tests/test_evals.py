@@ -27,7 +27,8 @@ from numbercheck.recipe import Recipe
 from .fake_claude import FakeClaude, answering, message
 
 SETS = generate.HERE / "sets"
-FOLDERS = [f for split in ("dev", "final") for f in sorted((SETS / split).iterdir())]
+SPLITS = ("dev", "final", "larger", "largest")
+FOLDERS = [f for split in SPLITS for f in sorted((SETS / split).iterdir())]
 
 # The final set, as it was when it was measured. If this fails, something changed the reports after
 # the fact: get them back from git, don't change the line.
@@ -109,7 +110,7 @@ def test_the_final_set_did_not_change() -> None:
     assert generate.checksum(SETS / "final") == FINAL_SET
 
 
-@pytest.mark.parametrize("split", ["dev", "final"])
+@pytest.mark.parametrize("split", SPLITS)
 def test_the_generator_makes_the_same_reports_again(split: str, tmp_path: Path) -> None:
     generate.build(split, tmp_path)
 

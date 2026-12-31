@@ -207,12 +207,12 @@ class Writer:
         self.chance = random.Random(seed)
         self.c, self.p, self.split, self.format = company, period, split, format
         self.name, self.agreed, self.into = name, agreed, into
-        self.wording = DEV if split == "dev" else FINAL
+        self.wording = FINAL if split == "final" else DEV
         self.q, self.y = period.moved(-period.length), period.moved(-12)
         months = sorted({
             *period.months, *self.q.months, *self.y.months, add_months(period.months[-1], 1),
         })  # fmt: skip
-        each = {1: 30, 3: 15, 6: 9}[period.length]
+        each = {1: 30, 3: 15, 6: 9}[period.length] * TIMES.get(split, 1)
         self.files = {company.table: rows(company, months, each, self.chance).encode()}
         if company.targets:
             plan = targets(company, [*period.months, *self.q.months], each, self.chance)
@@ -309,7 +309,9 @@ class Writer:
             off = abs(printed - exact) / abs(exact)
             if Fraction(2, 1000) < off < Fraction(2, 100):
                 side = "about" if self.chance.random() < 0.5 else "under" if exact < printed else "over"  # fmt: skip
-                number.hedge = self.chance.choice(ABOUT[self.split][side])
+                number.hedge = self.chance.choice(
+                    ABOUT["final" if self.split == "final" else "dev"][side]
+                )
                 number.form = replace(form, before=f"{number.hedge} {form.before}")
                 return number
         return number
@@ -488,7 +490,7 @@ class Writer:
             d = chance.choice(c.places)
             plan = Amount("sum", Rows("targets", "month_start", p.months, ((c.place, d),)), "revenue_target")  # fmt: skip
             a = self.add(self.of_place(self.percent(Calc("share", (self.money(place=d), plan))), d))
-            if chance.random() < 0.5 or self.split == "dev":
+            if chance.random() < 0.5 or self.split != "final":
                 return self.say("target", D=d, a=a)
             return self.say("target", D=d, a=a, b=self.add(self.of_place(self.cash(Calc("value", (plan,))), d)))  # fmt: skip
 
@@ -531,7 +533,7 @@ class Writer:
 
     def table(self) -> tuple[str, list[list[str]]]:
         c, p, q, chance = self.c, self.p, self.q, self.chance
-        layouts = ["two periods", "with change", "by kind"] if self.split == "dev" else [
+        layouts = ["two periods", "with change", "by kind"] if self.split != "final" else [
             "two periods", "with change", "with share", "by month", "by month and place",
         ]  # fmt: skip
         if p.length == 1:
@@ -565,7 +567,7 @@ class Writer:
             return c.place, lines
         names, column = (c.kinds, "kind") if layout == "by kind" else (c.places, "place")
         third = {"with change": "Change", "with share": "Share of total"}.get(layout, "")
-        periods = [p] if third and (layout == "with share" or self.split == "dev") else [q, p]
+        periods = [p] if third and (layout == "with share" or self.split != "final") else [q, p]
         lines.append([head, *(x.short for x in periods), *([third] if third else [])])
         for name in [*names, ""]:
             where = {column: name} if name else {}
@@ -854,8 +856,18 @@ PLANS: dict[str, list[tuple[str, Month, int, str, int, bool]]] = {
         ("alderwick", (2026, 10), 3, "md", 5, True), ("tarnbrook", (2026, 10), 3, "md", 5, False),
         ("indravan", (2026, 4), 6, "md", 6, False), ("indravan", (2025, 10), 3, "docx", 4, False),
     ],
+    # an extra test in the development wording: does the size of the data matter?
+    "larger": [
+        ("alderwick", (2026, 4), 3, "md", 5, False), ("tarnbrook", (2026, 7), 3, "md", 5, False),
+        ("indravan", (2026, 7), 3, "md", 5, False), ("alderwick", (2026, 7), 3, "md", 5, False),
+    ],
+    "largest": [
+        ("alderwick", (2026, 4), 3, "md", 5, False), ("tarnbrook", (2026, 7), 3, "md", 5, False),
+        ("indravan", (2026, 7), 3, "md", 5, False), ("alderwick", (2026, 7), 3, "md", 5, False),
+    ],
 }  # fmt: skip
-SEED = {"dev": 41_000, "final": 87_000}
+SEED = {"dev": 41_000, "final": 87_000, "larger": 123_000, "largest": 154_000}
+TIMES = {"larger": 10, "largest": 40}  # so many times the rows
 
 
 def build(split: str, into: Path, first_seed: int = 0) -> list[Report]:

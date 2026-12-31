@@ -1,0 +1,6 @@
+company: Alderwick Stays
+fiscal_year_starts: January
+number_style: western
+amounts:
+  currency: GBP
+  scale: units

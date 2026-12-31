@@ -148,7 +148,7 @@ def about(where: Path, split: str, how: str = "the Claude API") -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("set", choices=["dev", "final"])
+    parser.add_argument("set", choices=["dev", "final", "larger", "largest"])
     parser.add_argument("run")
     parser.add_argument("--plain", action="store_true")
     parser.add_argument("--only", default="", help="numbers of reports, such as 1,4")
