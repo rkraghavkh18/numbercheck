@@ -1,0 +1,1364 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "status": "calculate",
+   "reason": "Total room revenue in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n2": {
+   "id": "n2",
+   "status": "calculate",
+   "reason": "Percentage change in room revenue from July 2026 to August 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "up",
+   "other_readings": []
+  },
+  "n3": {
+   "id": "n3",
+   "status": "calculate",
+   "reason": "Total room revenue in July 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n4": {
+   "id": "n4",
+   "status": "calculate",
+   "reason": "Room revenue less running costs as a share of room revenue in August 2026.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue less running costs",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "minus",
+     "other_column": "running_cost",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n5": {
+   "id": "n5",
+   "status": "calculate",
+   "reason": "Movement in the gross margin rate from July 2026 to August 2026.",
+   "formula": "ratio_change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue less running costs",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "minus",
+     "other_column": "running_cost",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "c",
+     "term": "room revenue less running costs",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "minus",
+     "other_column": "running_cost",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "d",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "down",
+   "other_readings": []
+  },
+  "n6": {
+   "id": "n6",
+   "status": "calculate",
+   "reason": "Percentage change in Harbour House room revenue from July 2026 to August 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Harbour House"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Harbour House"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "down",
+   "other_readings": []
+  },
+  "n7": {
+   "id": "n7",
+   "status": "calculate",
+   "reason": "Harbour House room revenue in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Harbour House"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n8": {
+   "id": "n8",
+   "status": "calculate",
+   "reason": "Number of completed bookings in August 2026 with room revenue above the stated limit.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "completed bookings",
+     "table": "bookings",
+     "function": "count_rows",
+     "column": null,
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Completed"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "room_revenue",
+       "op": ">",
+       "values": [
+        {
+         "ref": "n9"
+        }
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n9": {
+   "id": "n9",
+   "status": "condition",
+   "reason": "It is the booking value limit used by the count in n8.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n10": {
+   "id": "n10",
+   "status": "calculate",
+   "reason": "Harbour House room revenue in August 2026 as a share of its August revenue target.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Harbour House"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "target",
+     "table": "targets",
+     "function": "sum",
+     "column": "revenue_target",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Harbour House"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "month_start",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n11": {
+   "id": "n11",
+   "status": "calculate",
+   "reason": "Room revenue from Corporate bookings in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Corporate"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n12": {
+   "id": "n12",
+   "status": "calculate",
+   "reason": "Direct room revenue in July 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Direct"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n13": {
+   "id": "n13",
+   "status": "calculate",
+   "reason": "Direct room revenue in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Direct"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n14": {
+   "id": "n14",
+   "status": "calculate",
+   "reason": "Agency room revenue in July 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Agency"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n15": {
+   "id": "n15",
+   "status": "calculate",
+   "reason": "Agency room revenue in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Agency"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n16": {
+   "id": "n16",
+   "status": "calculate",
+   "reason": "Corporate room revenue in July 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Corporate"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n17": {
+   "id": "n17",
+   "status": "calculate",
+   "reason": "Corporate room revenue in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "channel",
+       "op": "=",
+       "values": [
+        "Corporate"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n18": {
+   "id": "n18",
+   "status": "calculate",
+   "reason": "Room revenue across all channels in July 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-07"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n19": {
+   "id": "n19",
+   "status": "calculate",
+   "reason": "Room revenue across all channels in August 2026.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n20": {
+   "id": "n20",
+   "status": "calculate",
+   "reason": "Percentage change in room revenue from August 2025 to August 2026.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2025-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "higher",
+   "other_readings": []
+  },
+  "n21": {
+   "id": "n21",
+   "status": "not_in_data",
+   "reason": "No table holds staff or turnover of staff.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n22": {
+   "id": "n22",
+   "status": "calculate",
+   "reason": "Mill Lane room revenue less Orchard Court room revenue in August 2026.",
+   "formula": "difference",
+   "parts": [
+    {
+     "name": "a",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Mill Lane"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "room revenue",
+     "table": "bookings",
+     "function": "sum",
+     "column": "room_revenue",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "No-show"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "hotel",
+       "op": "=",
+       "values": [
+        "Orchard Court"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "check_in",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "more",
+   "other_readings": []
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 47.505,
+ "input_tokens": 4318,
+ "output_tokens": 7218
+}

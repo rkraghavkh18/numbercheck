@@ -1,0 +1,1575 @@
+{
+ "answers": {
+  "format": 1,
+  "version": "0.1.0",
+  "created": "2026-12-31T19:56:39+00:00",
+  "source": "a separate Claude Code agent without tools",
+  "blindness": "blindness requested, not guaranteed",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "fingerprint": "71970aa77f15fe90263156721c5a4b81d7aee691e1e11bf08d60953fcb1113a2",
+  "recipes": [
+   {
+    "id": "n1",
+    "status": "calculate",
+    "reason": "Total freight income in September 2026, without returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n2",
+    "status": "calculate",
+    "reason": "Percentage growth in freight income from August 2026 to September 2026.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "up",
+    "direction_word": "up",
+    "other_readings": []
+   },
+   {
+    "id": "n3",
+    "status": "calculate",
+    "reason": "Total freight income in August 2026, without returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n4",
+    "status": "calculate",
+    "reason": "Percentage change in freight income from September 2025 to September 2026.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2025-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "down",
+    "direction_word": "lower",
+    "other_readings": []
+   },
+   {
+    "id": "n5",
+    "status": "calculate",
+    "reason": "Highest freight charge of a single delivered shipment in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "largest delivered shipment",
+      "table": "shipments",
+      "function": "max",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n6",
+    "status": "calculate",
+    "reason": "Freight income less handling costs as a share of freight income in September 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income less handling costs",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "minus",
+      "other_column": "handling_cost",
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n7",
+    "status": "calculate",
+    "reason": "Gross margin in September 2026 less gross margin in August 2026.",
+    "formula": "ratio_change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income less handling costs",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "minus",
+      "other_column": "handling_cost",
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "c",
+      "term": "freight income less handling costs",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "minus",
+      "other_column": "handling_cost",
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "d",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "down",
+    "direction_word": "down",
+    "other_readings": []
+   },
+   {
+    "id": "n8",
+    "status": "calculate",
+    "reason": "Freight income from Standard shipments as a share of all freight income in September 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income from Standard shipments",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "service",
+        "op": "=",
+        "values": [
+         "Standard"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n9",
+    "status": "calculate",
+    "reason": "Freight income from the Northern lane as a share of all freight income in September 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income from Northern",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n10",
+    "status": "calculate",
+    "reason": "Freight income from the Northern lane in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income from Northern",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n11",
+    "status": "condition",
+    "reason": "It is the shipment value limit used by the share in n12.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n12",
+    "status": "calculate",
+    "reason": "Freight income from shipments with a freight charge above the limit as a share of all freight income in September 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income from shipments above the limit",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "freight_charge",
+        "op": ">",
+        "values": [
+         {
+          "ref": "n11"
+         }
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n13",
+    "status": "calculate",
+    "reason": "Freight income from the Coastal lane in August 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Coastal"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n14",
+    "status": "calculate",
+    "reason": "Freight income from the Coastal lane in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Coastal"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n15",
+    "status": "calculate",
+    "reason": "Freight income from the Inland lane in August 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n16",
+    "status": "calculate",
+    "reason": "Freight income from the Inland lane in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n17",
+    "status": "calculate",
+    "reason": "Freight income from the Northern lane in August 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n18",
+    "status": "calculate",
+    "reason": "Freight income from the Northern lane in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Northern"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n19",
+    "status": "calculate",
+    "reason": "Freight income from the Island lane in August 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n20",
+    "status": "calculate",
+    "reason": "Freight income from the Island lane in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n21",
+    "status": "calculate",
+    "reason": "Freight income from all lanes in August 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-08"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n22",
+    "status": "calculate",
+    "reason": "Freight income from all lanes in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n23",
+    "status": "calculate",
+    "reason": "Freight income from Inland divided by freight income from Island in September 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "freight income from Inland",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Inland"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "freight income from Island",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "lane",
+        "op": "=",
+        "values": [
+         "Island"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n24",
+    "status": "not_in_data",
+    "reason": "No table holds website visits.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n25",
+    "status": "calculate",
+    "reason": "Number of returned shipments in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "returned shipments",
+      "table": "shipments",
+      "function": "count_rows",
+      "column": null,
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Returned"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n26",
+    "status": "calculate",
+    "reason": "Number of all shipments in September 2026, including the returned ones being counted here.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "shipments",
+      "table": "shipments",
+      "function": "count_rows",
+      "column": null,
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n27",
+    "status": "calculate",
+    "reason": "Total freight charge of the returned shipments in September 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "worth of returned shipments",
+      "table": "shipments",
+      "function": "sum",
+      "column": "freight_charge",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Returned"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n28",
+    "status": "not_supported",
+    "reason": "It is a forecast for next month, which the formulas cannot express.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n29",
+    "status": "calculate",
+    "reason": "Number of different customers with a shipment in September 2026, without returned shipments.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "different customers",
+      "table": "shipments",
+      "function": "count_distinct",
+      "column": "customer_id",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "!=",
+        "values": [
+         "Returned"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "shipped_on",
+        "op": "=",
+        "values": [
+         "2026-09"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   }
+  ],
+  "second": [
+   {
+    "id": "n1",
+    "key": "d1fb530b8133165a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n2",
+    "key": "22d133b513c15cac",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n3",
+    "key": "16fe39a122e7c999",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n4",
+    "key": "38ed955a98af49f2",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n5",
+    "key": "419d570ed2133199",
+    "answer": "unsure",
+    "reason": "The sentence says delivered, but the calculation only excludes Returned, which could include shipments not yet delivered if other statuses exist."
+   },
+   {
+    "id": "n6",
+    "key": "e25e508dac3c113d",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n7",
+    "key": "913bd7b3df23aae0",
+    "answer": "unsure",
+    "reason": "'Down %' on a margin can mean a relative percentage change or a percentage-point difference, and the calculation takes the point difference."
+   },
+   {
+    "id": "n8",
+    "key": "ffe7952f299164cc",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n9",
+    "key": "9becb12a2b414d39",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n10",
+    "key": "9d6c651e05a079e2",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n12",
+    "key": "cbbd1e018f98ec4e",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n13",
+    "key": "75408aa81c0e4f8c",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n14",
+    "key": "cca31713c400d7d8",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n15",
+    "key": "1b0ecbbb8315d369",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n16",
+    "key": "5d367ba568072147",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n17",
+    "key": "f2804431b4ed5ab0",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n18",
+    "key": "8a8402043bb16ed2",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n19",
+    "key": "59109a96292a8765",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n20",
+    "key": "7b94522718e6107b",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n21",
+    "key": "0c9f34fc6b908e01",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n22",
+    "key": "37adcca29a4d20ec",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n23",
+    "key": "279ec7f2f883b28c",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n25",
+    "key": "6b4aa935dc26b5f8",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n26",
+    "key": "266e8d28981a843c",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n27",
+    "key": "d878332e51da706a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n29",
+    "key": "8ecedcf048b09418",
+    "answer": "same",
+    "reason": ""
+   }
+  ],
+  "changed": [],
+  "usage": null
+ },
+ "first_read": {
+  "seconds": 46.675,
+  "dollars": "0.163424"
+ },
+ "seconds": 56.477999999999994,
+ "dollars": "0.201244"
+}

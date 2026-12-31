@@ -1,0 +1,195 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Confirmed net_amount Apr-Sep 2026 sums to 43,672,992.",
+   "right_value": "₹4.37 crore",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "43,672,992 against 52,065,212 is a fall of 16.1%.",
+   "right_value": "16.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Confirmed net_amount Oct 2025-Mar 2026 sums to 52,065,212.",
+   "right_value": "₹5.21 crore",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Confirmed Telangana orders in H1 FY27 sum to 10,649,144; the 1.07 crore is rounded from 1.065.",
+   "right_value": "₹1.06 crore",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n5",
+   "calculation": "Telangana 10,649,144 divided by total 43,672,992 is 24.4%.",
+   "right_value": "24.4%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n6",
+   "calculation": "(43,672,992 - 30,323,163 cost) / 43,672,992 = 30.57%.",
+   "right_value": "30.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "H1 margin 30.57% less H2 margin 28.12% (cost 37,426,916) is 2.45 points up.",
+   "right_value": "2.5 percentage points",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Maharashtra 15,331,682 less Telangana 10,649,144 is 4,682,538.",
+   "right_value": "₹46.83 lakh",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n9",
+   "calculation": "H2 52,065,212 less H1 43,672,992 is 8,392,220.",
+   "right_value": "₹83.92 lakh",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n10",
+   "calculation": "43,672,992 divided by 43 confirmed orders is 1,015,651.",
+   "right_value": "₹10.2 lakh",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Counted distinct dealer codes on confirmed H1 FY27 orders: 21.",
+   "right_value": "21",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "This is the order-size limit used by the share that follows.",
+   "right_value": "₹10 lakh",
+   "verdict": "limit"
+  },
+  {
+   "id": "n13",
+   "calculation": "Confirmed orders above 1,000,000 sum to 28,807,931, which is 65.96% of 43,672,992.",
+   "right_value": "66.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Confirmed Gujarat orders in H1 sum to 9,730,198.",
+   "right_value": "97.30",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Gujarat 9,730,198 against H2 10,331,541 is -5.8%.",
+   "right_value": "−5.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Confirmed Karnataka orders in H1 sum to 7,961,968.",
+   "right_value": "79.62",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Karnataka 7,961,968 against H2 9,944,061 is -19.9%.",
+   "right_value": "−19.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Confirmed Maharashtra orders in H1 sum to 15,331,682.",
+   "right_value": "153.32",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Maharashtra 15,331,682 against H2 14,806,478 is +3.5%.",
+   "right_value": "+3.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Confirmed Telangana orders in H1 sum to 10,649,144.",
+   "right_value": "106.49",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "Telangana 10,649,144 against H2 16,983,132 is -37.3%.",
+   "right_value": "−37.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "The four states sum to 43,672,992, or 436.73 lakh.",
+   "right_value": "436.73",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n23",
+   "calculation": "Total 43,672,992 against H2 52,065,212 is -16.1%.",
+   "right_value": "−16.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "The data has no call records.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n25",
+   "calculation": "Counted confirmed H1 orders with net_amount above 1,500,000: 11.",
+   "right_value": "11",
+   "verdict": "correct"
+  },
+  {
+   "id": "n26",
+   "calculation": "This is the order-size limit used by the count of orders.",
+   "right_value": "₹15 lakh",
+   "verdict": "limit"
+  },
+  {
+   "id": "n27",
+   "calculation": "This is a forecast, which the order data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n28",
+   "calculation": "The data has no staff records.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n29",
+   "calculation": "Counted cancelled orders dated Apr-Sep 2026: 6.",
+   "right_value": "Six",
+   "verdict": "correct"
+  },
+  {
+   "id": "n30",
+   "calculation": "Counted all orders dated Apr-Sep 2026: 43 confirmed plus 6 cancelled is 49.",
+   "right_value": "49",
+   "verdict": "correct"
+  },
+  {
+   "id": "n31",
+   "calculation": "The six cancelled H1 orders sum to 5,232,416.",
+   "right_value": "₹52.32 lakh",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 41.392,
+ "dollars": "0.15296",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

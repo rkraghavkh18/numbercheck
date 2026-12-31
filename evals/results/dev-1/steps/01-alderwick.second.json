@@ -1,0 +1,131 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "answer": "same",
+   "reason": ""
+  },
+  "n2": {
+   "id": "n2",
+   "answer": "same",
+   "reason": ""
+  },
+  "n3": {
+   "id": "n3",
+   "answer": "same",
+   "reason": ""
+  },
+  "n4": {
+   "id": "n4",
+   "answer": "same",
+   "reason": ""
+  },
+  "n5": {
+   "id": "n5",
+   "answer": "same",
+   "reason": ""
+  },
+  "n7": {
+   "id": "n7",
+   "answer": "same",
+   "reason": ""
+  },
+  "n8": {
+   "id": "n8",
+   "answer": "same",
+   "reason": ""
+  },
+  "n9": {
+   "id": "n9",
+   "answer": "same",
+   "reason": ""
+  },
+  "n10": {
+   "id": "n10",
+   "answer": "same",
+   "reason": ""
+  },
+  "n11": {
+   "id": "n11",
+   "answer": "same",
+   "reason": ""
+  },
+  "n12": {
+   "id": "n12",
+   "answer": "same",
+   "reason": ""
+  },
+  "n13": {
+   "id": "n13",
+   "answer": "same",
+   "reason": ""
+  },
+  "n14": {
+   "id": "n14",
+   "answer": "same",
+   "reason": ""
+  },
+  "n15": {
+   "id": "n15",
+   "answer": "same",
+   "reason": ""
+  },
+  "n16": {
+   "id": "n16",
+   "answer": "same",
+   "reason": ""
+  },
+  "n17": {
+   "id": "n17",
+   "answer": "same",
+   "reason": ""
+  },
+  "n18": {
+   "id": "n18",
+   "answer": "same",
+   "reason": ""
+  },
+  "n19": {
+   "id": "n19",
+   "answer": "same",
+   "reason": ""
+  },
+  "n20": {
+   "id": "n20",
+   "answer": "same",
+   "reason": ""
+  },
+  "n21": {
+   "id": "n21",
+   "answer": "same",
+   "reason": ""
+  },
+  "n22": {
+   "id": "n22",
+   "answer": "same",
+   "reason": ""
+  },
+  "n23": {
+   "id": "n23",
+   "answer": "same",
+   "reason": ""
+  },
+  "n24": {
+   "id": "n24",
+   "answer": "same",
+   "reason": ""
+  },
+  "n26": {
+   "id": "n26",
+   "answer": "same",
+   "reason": ""
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 5.15,
+ "input_tokens": 3968,
+ "output_tokens": 634
+}

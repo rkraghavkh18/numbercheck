@@ -1,0 +1,1323 @@
+{
+ "answers": {
+  "format": 1,
+  "version": "0.1.0",
+  "created": "2026-12-31T20:02:41+00:00",
+  "source": "a separate Claude Code agent without tools",
+  "blindness": "blindness requested, not guaranteed",
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "fingerprint": "012faf7ebc813f235a87335126808a440ca79936e5f440c7a91da98eddd46191",
+  "recipes": [
+   {
+    "id": "n1",
+    "status": "calculate",
+    "reason": "Growth in completed-booking room revenue in Q2 2026 against Q1 2026.",
+    "formula": "change",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "up",
+    "direction_word": "rose",
+    "other_readings": []
+   },
+   {
+    "id": "n2",
+    "status": "calculate",
+    "reason": "Total room revenue from completed bookings in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n3",
+    "status": "calculate",
+    "reason": "Total room revenue from completed bookings in Q1 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n4",
+    "status": "calculate",
+    "reason": "Number of different guests with completed bookings in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "different guests",
+      "table": "bookings",
+      "function": "count_distinct",
+      "column": "guest_id",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n5",
+    "status": "calculate",
+    "reason": "Number of completed bookings in Q2 2026 with room revenue above the stated limit.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "completed bookings",
+      "table": "bookings",
+      "function": "count_rows",
+      "column": null,
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "room_revenue",
+        "op": ">",
+        "values": [
+         {
+          "ref": "n6"
+         }
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n6",
+    "status": "condition",
+    "reason": "It is the booking value limit used by the count of completed bookings.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n7",
+    "status": "calculate",
+    "reason": "Mill Lane room revenue minus Old Station room revenue in Q2 2026.",
+    "formula": "difference",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Mill Lane"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Old Station"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "up",
+    "direction_word": "more",
+    "other_readings": []
+   },
+   {
+    "id": "n8",
+    "status": "calculate",
+    "reason": "Room revenue from completed Agency bookings in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "channel",
+        "op": "=",
+        "values": [
+         "Agency"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n9",
+    "status": "calculate",
+    "reason": "Mill Lane room revenue in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Mill Lane"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n10",
+    "status": "calculate",
+    "reason": "Mill Lane room revenue as a share of all room revenue in Q2 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Mill Lane"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n11",
+    "status": "calculate",
+    "reason": "Harbour House room revenue in Q1 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Harbour House"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n12",
+    "status": "calculate",
+    "reason": "Harbour House room revenue in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Harbour House"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n13",
+    "status": "calculate",
+    "reason": "Mill Lane room revenue in Q1 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Mill Lane"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n14",
+    "status": "calculate",
+    "reason": "Mill Lane room revenue in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Mill Lane"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n15",
+    "status": "calculate",
+    "reason": "Old Station room revenue in Q1 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Old Station"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n16",
+    "status": "calculate",
+    "reason": "Old Station room revenue in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Old Station"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n17",
+    "status": "calculate",
+    "reason": "Orchard Court room revenue in Q1 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Orchard Court"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n18",
+    "status": "calculate",
+    "reason": "Orchard Court room revenue in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "hotel",
+        "op": "=",
+        "values": [
+         "Orchard Court"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n19",
+    "status": "calculate",
+    "reason": "Room revenue of all hotels in Q1 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q1"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n20",
+    "status": "calculate",
+    "reason": "Room revenue of all hotels in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n21",
+    "status": "calculate",
+    "reason": "Average number of nights per completed booking in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room nights",
+      "table": "bookings",
+      "function": "avg",
+      "column": "nights",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n22",
+    "status": "calculate",
+    "reason": "Number of cancelled bookings in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "cancelled bookings",
+      "table": "bookings",
+      "function": "count_rows",
+      "column": null,
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Cancelled"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n23",
+    "status": "calculate",
+    "reason": "Number of all bookings in Q2 2026 whatever their status, since the cancelled ones are counted out of them.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "bookings",
+      "table": "bookings",
+      "function": "count_rows",
+      "column": null,
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n24",
+    "status": "calculate",
+    "reason": "Room revenue value of the cancelled bookings in Q2 2026.",
+    "formula": "value",
+    "parts": [
+     {
+      "name": "a",
+      "term": "worth of cancelled bookings",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Cancelled"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n25",
+    "status": "not_in_data",
+    "reason": "No table holds customer satisfaction.",
+    "formula": null,
+    "parts": [],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   },
+   {
+    "id": "n26",
+    "status": "calculate",
+    "reason": "Agency room revenue as a share of all room revenue in Q2 2026.",
+    "formula": "ratio",
+    "parts": [
+     {
+      "name": "a",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       },
+       {
+        "column": "channel",
+        "op": "=",
+        "values": [
+         "Agency"
+        ],
+        "role": "slice"
+       }
+      ]
+     },
+     {
+      "name": "b",
+      "term": "room revenue",
+      "table": "bookings",
+      "function": "sum",
+      "column": "room_revenue",
+      "combine": "none",
+      "other_column": null,
+      "filters": [
+       {
+        "column": "status",
+        "op": "=",
+        "values": [
+         "Completed"
+        ],
+        "role": "definition"
+       },
+       {
+        "column": "check_in",
+        "op": "=",
+        "values": [
+         "FY2026-Q2"
+        ],
+        "role": "slice"
+       }
+      ]
+     }
+    ],
+    "direction": "none",
+    "direction_word": "",
+    "other_readings": []
+   }
+  ],
+  "second": [
+   {
+    "id": "n1",
+    "key": "8db82801db01bca7",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n2",
+    "key": "cf16f69926afcc5f",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n3",
+    "key": "58a26fbe4a3ffb77",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n4",
+    "key": "8c23384d263d9bd3",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n5",
+    "key": "453387b956c5e84c",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n7",
+    "key": "e4e8c18bce9eb316",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n8",
+    "key": "6b35883390fe3824",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n9",
+    "key": "9fa9d48ce3a43b2f",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n10",
+    "key": "3cb43e026f2b93c9",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n11",
+    "key": "32f34a6a87aa8b8e",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n12",
+    "key": "742d69faaf112c29",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n13",
+    "key": "3412777694d163a7",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n14",
+    "key": "8eb8405f99061cd7",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n15",
+    "key": "5ec1f346900fa637",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n16",
+    "key": "5c7a1fdd0657f5bf",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n17",
+    "key": "9e61cfc18653017a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n18",
+    "key": "3242bc9fe2cc82e6",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n19",
+    "key": "db93b30610ea1985",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n20",
+    "key": "a83c356ba7b88f8a",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n21",
+    "key": "970f90fb25cd309b",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n22",
+    "key": "d9e3e6d637903336",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n23",
+    "key": "ab452b44da7be9d9",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n24",
+    "key": "d4dd1871dba57c29",
+    "answer": "same",
+    "reason": ""
+   },
+   {
+    "id": "n26",
+    "key": "1b5c7273553e277c",
+    "answer": "same",
+    "reason": ""
+   }
+  ],
+  "changed": [],
+  "usage": null
+ },
+ "first_read": {
+  "seconds": 38.503,
+  "dollars": "0.139264"
+ },
+ "seconds": 44.246,
+ "dollars": "0.168628"
+}

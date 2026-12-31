@@ -1,0 +1,185 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Sum of freight_charge for the 31 delivered September 2026 shipments = 980,995.48.",
+   "right_value": "$980,995",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "980,995.48 / 863,317.70 - 1 = 13.63% up.",
+   "right_value": "13.6%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Delivered August 2026 freight sums to 863,317.70; the printed 979,359 includes the three returned shipments.",
+   "right_value": "$863,318",
+   "verdict": "wrong"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "980,995.48 against 706,173.60 delivered in September 2025 is 38.9% higher, not lower.",
+   "right_value": "38.9% higher",
+   "verdict": "wrong"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "The largest delivered September shipment is S-14353 at 65,746.88.",
+   "right_value": "$65.7 thousand",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "(980,995.48 - 666,454.98) / 980,995.48 = 32.06%.",
+   "right_value": "32.1%",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Margin fell from 34.16% in August to 32.06% in September, which is 2.1 percentage points, not 2.1% (the relative fall is about 6.1%).",
+   "right_value": "2.1 percentage points",
+   "verdict": "wrong"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Delivered Standard freight in September 364,206.70 / 980,995.48 = 37.13%.",
+   "right_value": "37.1%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Northern 211,568.20 / 980,995.48 = 21.57%.",
+   "right_value": "21.6%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Delivered Northern freight in September sums to 211,568.20.",
+   "right_value": "$211.6 thousand",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "This is the threshold used for the share that follows.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Delivered shipments above 15,000 total 926,613.95, divided by 980,995.48 = 94.46%.",
+   "right_value": "94.5%",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Delivered Coastal freight in August sums to 103,419.44; the printed figure is Northern's.",
+   "right_value": "103.4",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Delivered Coastal freight in September sums to 244,352.27.",
+   "right_value": "244.4",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Delivered Inland freight in August sums to 460,493.78; the printed figure is September's.",
+   "right_value": "460.5",
+   "verdict": "wrong"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Delivered Inland freight in September sums to 375,907.42, which rounds to 375.9.",
+   "right_value": "375.9",
+   "verdict": "wrong"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Delivered Northern freight in August sums to 186,712.12.",
+   "right_value": "186.7",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Delivered Northern freight in September sums to 211,568.20.",
+   "right_value": "211.6",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Delivered Island freight in August sums to 112,692.36.",
+   "right_value": "112.7",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Delivered Island freight in September sums to 149,167.59.",
+   "right_value": "149.2",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "The four lanes' delivered August freight sums to 863,317.70.",
+   "right_value": "863.3",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The four lanes' delivered September freight sums to 980,995.48.",
+   "right_value": "981.0",
+   "verdict": "wrong"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "September Inland 375,907.42 / Island 149,167.59 = 2.52.",
+   "right_value": "2.5",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The data has no website visits.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Two September 2026 shipments have status Returned (S-14385 and S-14389).",
+   "right_value": "2",
+   "verdict": "correct"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Count of all September 2026 shipments, returned ones included, is 33.",
+   "right_value": "33",
+   "verdict": "correct"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "16,976.11 + 29,251.80 = 46,227.91, which is thousands, not millions.",
+   "right_value": "$46.2 thousand",
+   "verdict": "wrong"
+  },
+  "n28": {
+   "id": "n28",
+   "calculation": "This is a forecast for next month, which the data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n29": {
+   "id": "n29",
+   "calculation": "Count of distinct customer_id among delivered September 2026 shipments is 26.",
+   "right_value": "26",
+   "verdict": "correct"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 38.16,
+ "input_tokens": 5259,
+ "output_tokens": 5798
+}

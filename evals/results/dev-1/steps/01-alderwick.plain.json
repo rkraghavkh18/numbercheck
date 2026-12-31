@@ -1,0 +1,167 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Completed room revenue Q2 742,979 against Q1 628,218 is a rise of 18.27%.",
+   "right_value": "18.3%",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Completed Q2 2026 room revenue adds up to 742,979, which is thousands, not millions.",
+   "right_value": "£743.0 thousand",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Completed Q1 2026 room revenue: 107,222 + 140,356 + 209,241 + 171,399 = 628,218.",
+   "right_value": "£628,218",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Counted distinct guest_ids among the 42 completed Q2 2026 bookings.",
+   "right_value": "29",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Completed Q2 bookings with room revenue above 10,000: 8 + 9 + 9 + 4 = 30.",
+   "right_value": "30",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "This is the threshold used by the count of bookings.",
+   "right_value": "£10,000",
+   "verdict": "limit"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Mill Lane 241,286 less Old Station 230,299 in Q2 is 10,987.",
+   "right_value": "£10,987",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "The 20 completed Agency bookings in Q2 add up to 300,311.",
+   "right_value": "£300,311",
+   "verdict": "wrong"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Mill Lane completed Q2 room revenue adds up to 241,286.",
+   "right_value": "£241.3 thousand",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Mill Lane 241,286 divided by the Q2 total 742,979 is 32.48%.",
+   "right_value": "32.5%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Harbour House completed Q1 room revenue adds up to 107,222.",
+   "right_value": "107.2",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Harbour House completed Q2 room revenue adds up to 168,758.",
+   "right_value": "168.8",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Mill Lane completed Q1 room revenue adds up to 140,356.",
+   "right_value": "140.4",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Mill Lane completed Q2 room revenue adds up to 241,286.",
+   "right_value": "241.3",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Old Station completed Q1 room revenue adds up to 209,241.",
+   "right_value": "209.2",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Old Station completed Q2 room revenue adds up to 230,299.",
+   "right_value": "230.3",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Orchard Court completed Q1 room revenue adds up to 171,399; the printed figure is the Q2 one.",
+   "right_value": "171.4",
+   "verdict": "wrong"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Orchard Court completed Q2 room revenue adds up to 102,636.",
+   "right_value": "102.6",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "The four hotels' completed Q1 room revenue adds up to 628,218.",
+   "right_value": "628.2",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "The four hotels' completed Q2 room revenue adds up to 742,979.",
+   "right_value": "743.0",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "596 nights over 42 completed Q2 bookings is 14.19.",
+   "right_value": "14.2",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Cancelled Q2 bookings are B-21119, B-21131 and B-21145.",
+   "right_value": "Three",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "All Q2 bookings: 42 completed + 3 cancelled + 3 no-shows = 48.",
+   "right_value": "48",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Cancelled Q2 bookings: 14,427 + 7,976 + 6,521 = 28,924.",
+   "right_value": "£28,924",
+   "verdict": "wrong"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "The data holds nothing on customer satisfaction.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "Agency 300,311 divided by the Q2 total 742,979 is 40.4%, so around 40%.",
+   "right_value": "40%",
+   "verdict": "wrong"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 29.499,
+ "input_tokens": 6024,
+ "output_tokens": 4535
+}

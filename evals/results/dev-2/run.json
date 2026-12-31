@@ -1,0 +1,9 @@
+{
+ "set": "dev",
+ "read_by": "Claude Code agents without tools",
+ "commit": "8e83298961fb36993972ed9051265438673f7209",
+ "source_changed": false,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "at": "2026-12-31T20:00:09+00:00"
+}

@@ -1,0 +1,177 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Sum of freight_charge for non-returned shipments, Jan-Jun 2026, is 1,480,929.51.",
+   "right_value": "$1.48 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "1,480,929.51 against 1,242,790.85 in Jul-Dec 2025 is +19.16%.",
+   "right_value": "19.2%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of freight_charge for non-returned shipments, Jul-Dec 2025, is 1,242,790.85.",
+   "right_value": "$1.24 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Largest delivered freight_charge in Jan-Jun 2026 is S-9240 at 74,243.74.",
+   "right_value": "$74,244",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "1,480,929.51 minus 1,242,790.85 is 238,138.66.",
+   "right_value": "$238,139",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "577 pallets over 46 delivered shipments in H2 is 12.54.",
+   "right_value": "12.5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "(1,480,929.51 minus handling costs 991,929.47) divided by 1,480,929.51 is 33.02%.",
+   "right_value": "33.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Margin went from 33.68% in H1 to 33.02% in H2, a fall of 0.7 percentage points, not 0.7% (the relative fall is about 2.0%).",
+   "right_value": "0.7 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n9",
+   "calculation": "Counted returned shipments in Jan-Jun 2026: S-9154, S-9159, S-9184, S-9196, S-9236.",
+   "right_value": "5",
+   "verdict": "correct"
+  },
+  {
+   "id": "n10",
+   "calculation": "46 delivered plus 5 returned shipments in Jan-Jun 2026.",
+   "right_value": "51",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Freight charges of the 5 returned shipments add up to 236,240.20.",
+   "right_value": "$236.2 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "1,480,929.51 against 1,243,779.06 in Jan-Jun 2025 is +19.07%.",
+   "right_value": "19.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "Coastal non-returned freight in H2 is 185,366.31; 298.4 is the H1 figure.",
+   "right_value": "185.4",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n14",
+   "calculation": "Coastal 185,366.31 against 298,438.07 in H1 is -37.9%.",
+   "right_value": "−37.9%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Inland non-returned freight in H2 is 224,430.98.",
+   "right_value": "224.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Inland 224,430.98 against 216,685.52 in H1 is +3.57%.",
+   "right_value": "+3.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Northern non-returned freight in H2 is 614,579.25; 185.4 is the Coastal figure.",
+   "right_value": "614.6",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n18",
+   "calculation": "Northern 614,579.25 against 457,058.43 in H1 is +34.46%.",
+   "right_value": "+34.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Island non-returned freight in H2 is 456,552.97.",
+   "right_value": "456.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Island 456,552.97 against 270,608.83 in H1 is a rise of 68.7%, not a fall.",
+   "right_value": "+68.7%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n21",
+   "calculation": "The four lanes in H2 add up to 1,480,929.51.",
+   "right_value": "1,480.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Total 1,480,929.51 against 1,242,790.85 in H1 is +19.16%.",
+   "right_value": "+19.2%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "Bulk non-returned freight in H2 of 461,202.32 divided by 1,480,929.51 is 31.14%.",
+   "right_value": "31.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "Island 456,552.97 against 270,608.83 in H1 is +68.7%.",
+   "right_value": "68.7%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "Island freight in H2 is 456,552.97 dollars, which is thousands and not millions.",
+   "right_value": "$456.6 thousand",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n26",
+   "calculation": "The data has nothing on call answering times.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n27",
+   "calculation": "The data has nothing on customer satisfaction.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n28",
+   "calculation": "The 11 non-returned shipments in April 2026 add up to 448,105.47.",
+   "right_value": "$448,105",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 49.63,
+ "dollars": "0.179304",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

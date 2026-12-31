@@ -1,0 +1,153 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Compared the printed Q3 total of 23.54 million with the printed Q2 total of 23.17 million: that is a rise of 1.6%, not a fall.",
+   "right_value": "rose 1.6%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n2",
+   "calculation": "The four printed Q3 hotel figures add up to 23,541.5 thousand; I did not add up every booking row.",
+   "right_value": "£23.54 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Matches the printed Q2 total of 23,169.9 thousand; I did not add up every booking row.",
+   "right_value": "£23.17 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "Estimate only: direct bookings were about 37% of a sample of some 880 completed Q3 bookings by count, which is consistent with the printed share; revenue was not fully summed.",
+   "right_value": "35.7%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n5",
+   "calculation": "Estimate only: 23.54 million divided by roughly 1,555 completed Q3 bookings (count estimated from the booking references less 239 cancelled or no-show) gives about 15.1 thousand.",
+   "right_value": "£15.1 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n6",
+   "calculation": "Estimate only: Q3 2025 completed revenue looks like about 26 million against 23.54 million, consistent with a fall of about 10%; not fully summed.",
+   "right_value": "10.2%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Estimate only: running costs look like about 69 to 70% of room revenue on completed bookings, consistent with the printed margin; not fully summed.",
+   "right_value": "30.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "A change between two margins is a difference in percentage points, not a percentage; the size of 0.1 was not recomputed from the rows.",
+   "right_value": "0.1 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n9",
+   "calculation": "This is the threshold used by the next figure.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n10",
+   "calculation": "Estimate only: about a third of completed Q3 bookings are at or below 10 thousand and carry about 14% of revenue, consistent with the printed share; not fully summed.",
+   "right_value": "86.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "Fits the printed Q2 total and the hotel's share of a sample of about 400 completed Q2 bookings; not fully summed.",
+   "right_value": "6,296.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Fits the Q3 total, as the four hotels add up to the 23.54 million in the text; rows not fully summed.",
+   "right_value": "6,930.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "Fits the printed Q2 total and the 14.8% fall to Q3; rows not fully summed.",
+   "right_value": "2,599.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Fits the Q3 total and the 2.21 million in the text; rows not fully summed.",
+   "right_value": "2,213.6",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Fits the printed Q2 total and the hotel's share of a sample of about 400 completed Q2 bookings; not fully summed.",
+   "right_value": "6,694.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Fits the Q3 total, as the four hotels add up to the 23.54 million in the text; rows not fully summed.",
+   "right_value": "8,456.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "The Q2 hotels add up to 24,238.4, which is 1,068.5 above the total; a sample of booking counts points to Orchard Court as the one overstated, and the total less the other three hotels gives 7,579.5.",
+   "right_value": "7,579.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n18",
+   "calculation": "Fits the Q3 total, as the four hotels add up to the 23.54 million in the text; rows not fully summed.",
+   "right_value": "5,941.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "Matches the 23.17 million in the text and the 1.6% change; rows not fully summed.",
+   "right_value": "23,169.9",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Added the four Q3 hotel figures: 6,930.4 + 2,213.6 + 8,456.2 + 5,941.3 = 23,541.5.",
+   "right_value": "23,541.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n21",
+   "calculation": "Mill Lane went from 2,599.4 to 2,213.6 thousand, a fall of 14.8%.",
+   "right_value": "14.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n22",
+   "calculation": "Mill Lane's Q3 room revenue of 2,213.6 thousand rounds to 2.21 million.",
+   "right_value": "£2.21 million",
+   "verdict": "correct"
+  },
+  {
+   "id": "n23",
+   "calculation": "The data has no website visits.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n24",
+   "calculation": "This needs a count of distinct guest ids on completed Q3 bookings, which I could not do reliably by hand; the printed figure is plausible but not confirmed.",
+   "right_value": "",
+   "verdict": "unsure"
+  }
+ ],
+ "seconds": 75.962,
+ "dollars": "0.762364",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

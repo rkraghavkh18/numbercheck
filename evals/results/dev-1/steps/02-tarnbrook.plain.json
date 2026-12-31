@@ -1,0 +1,173 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Delivered freight Q1 FY27 (Jul-Sep 2026) 1,434,968.36 against Q4 FY26 (Apr-Jun 2026) 1,336,616.78 is +7.36%.",
+   "right_value": "7.4%",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Sum of freight_charge for the 41 delivered shipments in Jul-Sep 2026 is 1,434,968.36, which rounds to 1.43 million.",
+   "right_value": "$1.43 million",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Sum of freight_charge for delivered shipments in Apr-Jun 2026 is 1,336,616.78.",
+   "right_value": "$1.34 million",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Of 41 delivered shipments in Q1, only S-27166 (4,627.95) is not above 5,000, leaving 40.",
+   "right_value": "40",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "This is the threshold used by the count of shipments, not a claim.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Pallets on delivered Q1 shipments: 187 in July + 157 in August + 258 in September = 602.",
+   "right_value": "602",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "602 pallets against 526 is +14.45%, which rounds to 14.4% (76/526 = 14.449%).",
+   "right_value": "14.4%",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Pallets on delivered Q4 shipments: Coastal 107 + Inland 54 + Northern 249 + Island 116 = 526.",
+   "right_value": "526",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Counted distinct customer_id values among delivered Q1 shipments: 30.",
+   "right_value": "30",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "(1,434,968.36 - 1,061,668.91) / 1,434,968.36 = 26.01% for delivered Q1 shipments.",
+   "right_value": "26.0%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Margin went from 28.61% in Q4 to 26.01% in Q1, a fall of 2.6 percentage points, not 2.6 percent (the relative fall is about 9.1%).",
+   "right_value": "2.6 percentage points",
+   "verdict": "wrong"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "1,434,968.36 - 1,336,616.78 = 98,351.58.",
+   "right_value": "$98.4 thousand",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Sum of freight_charge for the 15 delivered shipments in September 2026 is 669,874.43.",
+   "right_value": "$669.9 thousand",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Delivered Coastal freight in Q1 sums to 467,278.00.",
+   "right_value": "467.3",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Coastal 467,278.00 against 293,216.34 in Q4 is +59.4%.",
+   "right_value": "+59.4%",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Delivered Inland freight in Q1 sums to 72,692.61.",
+   "right_value": "72.7",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Inland 72,692.61 against 177,145.35 in Q4 is -59.0%.",
+   "right_value": "−59.0%",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Delivered Northern freight in Q1 sums to 481,201.68.",
+   "right_value": "481.2",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Northern 481,201.68 against 566,090.41 in Q4 is -15.0%.",
+   "right_value": "−15.0%",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Delivered Island freight in Q1 sums to 413,796.07.",
+   "right_value": "413.8",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Island 413,796.07 against 300,164.68 in Q4 is +37.9%.",
+   "right_value": "+37.9%",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "The four lanes add up to 467,278.00 + 72,692.61 + 481,201.68 + 413,796.07 = 1,434,968.36.",
+   "right_value": "1,435.0",
+   "verdict": "wrong"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Total 1,434,968.36 against 1,336,616.78 in Q4 is +7.36%.",
+   "right_value": "+7.4%",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Delivered Express freight in Q1 of 560,366.48 divided by 1,434,968.36 is 39.05%, which rounds to 39.1%.",
+   "right_value": "39.1%",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Northern 481,201.68 minus Coastal 467,278.00 is +13,923.68, so Northern earned more than Coastal, not less.",
+   "right_value": "$13.9 thousand more",
+   "verdict": "wrong"
+  },
+  "n26": {
+   "id": "n26",
+   "calculation": "The data has no customer satisfaction figures.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n27": {
+   "id": "n27",
+   "calculation": "This is a forecast for next quarter, which the data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 48.65,
+ "input_tokens": 6172,
+ "output_tokens": 7476
+}

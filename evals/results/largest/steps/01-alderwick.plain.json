@@ -1,0 +1,149 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Compared the two printed totals: 25,220.2 / 24,731.5 = 1.0198, a rise of 2.0%; I did not re-add the Q1 total from the rows.",
+   "right_value": "2.0%",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "The Q2 total is 25,220.2 in thousands, which is £25.22 million, so the printed unit 'thousand' is wrong.",
+   "right_value": "£25.22 million",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Matches the table's Q1 total of 24,731.5 thousand and the 2.0% growth; checked by consistency only, not by adding up every row.",
+   "right_value": "£24.73 million",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Needs the sum of completed April 2026 bookings, which I did not complete by hand, and nothing else in the report confirms it.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Corporate 7,735.5 / 25,220.2 = 30.7%; 44.7% is the Agency share (11,263.3 / 25,220.2). Based on the report's table, not a full row sum.",
+   "right_value": "30.7%",
+   "verdict": "wrong"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Needs total nights over 1,574 completed Q2 bookings; I did not complete the sum of nights by hand.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Needs the sum of running costs for completed Q2 bookings, which I did not complete by hand.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Needs the Q1 and Q2 gross margins from summed running costs, which I did not complete by hand.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "1,799 bookings less 156 cancelled and 69 no-shows (both counted from the rows) leaves 1,574; 25,220.2 thousand / 1,574 = 16,023.",
+   "right_value": "£16,023",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "The three Q1 channels add to 24,389.5, which is 342.0 short of the total, so one Q1 figure is wrong; I did not sum the rows to find which one.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "With Agency at 11,263.3 (which fits the 44.7% share), Direct 6,221.4 completes the Q2 total of 25,220.2; checked by consistency, not a full row sum.",
+   "right_value": "6,221.4",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "The three Q1 channels add to 24,389.5, which is 342.0 short of the total, so one Q1 figure is wrong; I did not sum the rows to find which one.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "The Q2 total 25,220.2 less Direct 6,221.4 and Corporate 7,735.5 leaves 11,263.3, which is also exactly the 44.7% share; derived from the table, not a full row sum.",
+   "right_value": "11,263.3",
+   "verdict": "wrong"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "The three Q1 channels add to 24,389.5, which is 342.0 short of the total, so one Q1 figure is wrong; I did not sum the rows to find which one.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "With Agency at 11,263.3 (which fits the 44.7% share), Corporate 7,735.5 completes the Q2 total of 25,220.2; checked by consistency, not a full row sum.",
+   "right_value": "7,735.5",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Agrees with £24.73 million and the 2.0% growth, though the printed channels fall 342.0 short of it; checked by consistency, not a full row sum.",
+   "right_value": "24,731.5",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "1,574 completed bookings (from counted cancellations and no-shows) times the £16,023 average gives 25,220.2 thousand; not a full row sum.",
+   "right_value": "25,220.2",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "The data has nothing about phone calls.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Needs the sum of completed Q2 2025 bookings, which I did not complete by hand.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "Counted Cancelled bookings with check-in from April to June 2026: 56 + 47 + 53 = 156.",
+   "right_value": "156",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "156 cancelled and 69 no-shows, both counted, plus the 1,574 completed bookings implied by total revenue / average value make 1,799; I did not count the completed rows one by one.",
+   "right_value": "1,799",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Added the room revenue of the 156 cancelled Q2 2026 bookings: £2,475,691.",
+   "right_value": "£2.48 million",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "Needs a count of distinct guest ids among completed Q2 2026 bookings, which I did not complete by hand.",
+   "right_value": "",
+   "verdict": "unsure"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 44.684,
+ "input_tokens": 140414,
+ "output_tokens": 5742
+}

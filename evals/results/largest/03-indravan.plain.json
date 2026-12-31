@@ -1,0 +1,159 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Matches the table total of 15,628.63 lakh, which is 156.3 crore; checked against the report's own figures, not re-summed row by row.",
+   "right_value": "₹156.3 crore",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "156.29 crore against 161.3 crore is a fall of 3.1%; uses the report's totals, which I did not re-sum from the rows.",
+   "right_value": "3.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Working back from the state figures and their changes gives a Q1 total of about 16,127 lakh, or 161.3 crore; not re-summed row by row.",
+   "right_value": "₹161.3 crore",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "161.3 crore less 156.3 crore is about 4.98 crore, so the printed unit (lakh) is 100 times too small.",
+   "right_value": "₹4.98 crore",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n5",
+   "calculation": "Not verified: 18,982 units at 12.1 each implies about 1,569 confirmed orders, which looks plausible, but I did not count the orders.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  {
+   "id": "n6",
+   "calculation": "Not verified: I did not sum the confirmed Seeds orders for Q2, and nothing else in the report confirms this share.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  {
+   "id": "n7",
+   "calculation": "Not verified: this needs July to September 2025 confirmed sales of about 166.8 crore, which looks plausible, but I did not sum those rows.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  {
+   "id": "n8",
+   "calculation": "Not verified: I did not count all Q2 confirmed orders above 5 lakh; two sampled days had shares of 86% and 76%, which does not settle it.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  {
+   "id": "n9",
+   "calculation": "This is the threshold used for the order count, not a claim.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n10",
+   "calculation": "The total less the other three states leaves 3,387.03 lakh; the printed figure repeats Maharashtra's. Derived from the table, not re-summed from rows.",
+   "right_value": "3,387.03",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n11",
+   "calculation": "With Gujarat at 3,387.03, a 14.3% rise implies Q1 of about 2,963 lakh, which fits the Q1 total together with the other states; not re-summed from rows.",
+   "right_value": "+14.3%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "Fits the table total and the Q1 total implied by the state changes; not re-summed from rows.",
+   "right_value": "3,828.54",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "Implies Q1 of about 3,364 lakh, which fits the Q1 total together with the other states; not re-summed from rows.",
+   "right_value": "+13.8%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "Maharashtra has the most orders, and this value with its change fits the Q1 total, so the repeated figure belongs here; not re-summed from rows.",
+   "right_value": "5,811.31",
+   "verdict": "correct"
+  },
+  {
+   "id": "n15",
+   "calculation": "Implies Q1 of about 6,464 lakh, which fits the Q1 total together with the other states; not re-summed from rows.",
+   "right_value": "−10.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n16",
+   "calculation": "Fits the table total and the Q1 total implied by the state changes; not re-summed from rows.",
+   "right_value": "2,601.75",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "Implies Q1 of about 3,336 lakh, which fits the Q1 total together with the other states; not re-summed from rows.",
+   "right_value": "−22.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n18",
+   "calculation": "Equals 156.3 crore and fits the quarter change and the difference in money; not re-summed from rows.",
+   "right_value": "15,628.63",
+   "verdict": "correct"
+  },
+  {
+   "id": "n19",
+   "calculation": "15,628.63 lakh against about 16,127 lakh in Q1 is a fall of 3.1%; uses the report's totals, not re-summed from rows.",
+   "right_value": "−3.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "Not verified: I did not count the distinct dealer codes on Q2 confirmed orders, and nothing else in the report confirms the figure.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  {
+   "id": "n21",
+   "calculation": "The data has nothing about staff.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n22",
+   "calculation": "The data has nothing about calls.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n23",
+   "calculation": "Agrees with the printed 1.1% fall from 19,193, but I did not re-sum the units from the rows.",
+   "right_value": "18,982",
+   "verdict": "correct"
+  },
+  {
+   "id": "n24",
+   "calculation": "18,982 against 19,193 is a fall of 1.1%; uses the printed unit totals.",
+   "right_value": "1.1%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n25",
+   "calculation": "Agrees with the printed 18,982 and the 1.1% fall, but I did not re-sum the units from the rows.",
+   "right_value": "19,193",
+   "verdict": "correct"
+  }
+ ],
+ "seconds": 37.078,
+ "dollars": "0.640108",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

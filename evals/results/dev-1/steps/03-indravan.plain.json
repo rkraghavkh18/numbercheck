@@ -1,0 +1,161 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Q2 net sales 47,606,984 against Q1 34,877,760, excluding cancelled orders, is a rise of 36.5%.",
+   "right_value": "36.5%",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "Non-cancelled net_amount for July to September 2026 adds up to 47,606,984.",
+   "right_value": "₹4.76 crore",
+   "verdict": "wrong"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Non-cancelled net_amount for April to June 2026 adds up to 34,877,760.",
+   "right_value": "₹3.49 crore",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "556 units over 39 confirmed Q2 orders is 14.26.",
+   "right_value": "14.3",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Q2 Gujarat 11,121,619 less Maharashtra 8,018,020 is 3,103,599.",
+   "right_value": "₹31.04 lakh",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Gujarat's non-cancelled Q2 net sales add up to 11,121,619, which is 111.22 lakh (1.11 crore), so the printed unit is wrong.",
+   "right_value": "₹111.22 lakh",
+   "verdict": "wrong"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Gujarat 11,121,619 over total Q2 net sales 47,606,984 is 23.36%.",
+   "right_value": "23.4%",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Q2 net sales 47,606,984 less costs 33,617,077 is 13,989,907, or 29.39% of net sales.",
+   "right_value": "29.4%",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Q1 margin 31.74% (costs 23,807,903) against Q2 margin 29.39% is a fall of 2.35 points.",
+   "right_value": "2.4 percentage points",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Q2 Pumps net sales 25,106,693 over 47,606,984 is 52.74%.",
+   "right_value": "52.7%",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "Gujarat's non-cancelled Q1 net sales add up to 9,280,310.",
+   "right_value": "92.80",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Gujarat's non-cancelled Q2 net sales add up to 11,121,619; the printed figure repeats Q1.",
+   "right_value": "111.22",
+   "verdict": "wrong"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Karnataka's Q1 net sales are 520,382 + 1,286,184 + 939,340 = 2,745,906.",
+   "right_value": "27.46",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "Karnataka's Q2 net sales are 527,858 + 606,976 + 1,493,091 + 1,634,402 = 4,262,327.",
+   "right_value": "42.62",
+   "verdict": "wrong"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Maharashtra's non-cancelled Q1 net sales add up to 6,684,382.",
+   "right_value": "66.84",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "Maharashtra's non-cancelled Q2 net sales add up to 8,018,020.",
+   "right_value": "80.18",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Telangana's non-cancelled Q1 net sales add up to 16,167,162.",
+   "right_value": "161.67",
+   "verdict": "wrong"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "Telangana's non-cancelled Q2 net sales add up to 24,205,018.",
+   "right_value": "242.05",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "The four states' Q1 net sales add up to 34,877,760.",
+   "right_value": "348.78",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "The four states' Q2 net sales add up to 47,606,984.",
+   "right_value": "476.07",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "The data has nothing on customer satisfaction.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Non-cancelled September 2026 net sales add up to 20,598,161.",
+   "right_value": "₹2.06 crore",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "This is a forecast for next quarter, which the data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "Maharashtra's Q2 8,018,020 against Q1 6,684,382 is a rise of 19.95%.",
+   "right_value": "20.0%",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "Maharashtra's Q2 net sales add up to 8,018,020; 111.22 lakh is Gujarat's figure.",
+   "right_value": "₹80.18 lakh",
+   "verdict": "wrong"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 34.282,
+ "input_tokens": 5708,
+ "output_tokens": 5100
+}

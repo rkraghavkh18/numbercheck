@@ -1,0 +1,141 @@
+{
+ "answers": [
+  {
+   "id": "n1",
+   "calculation": "Sum of room revenue for the 23 completed August 2026 bookings is 381,406.",
+   "right_value": "£381,406",
+   "verdict": "correct"
+  },
+  {
+   "id": "n2",
+   "calculation": "381,406 against 333,523 is a rise of 47,883, or 14.36%.",
+   "right_value": "14.4%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n3",
+   "calculation": "Sum of room revenue for the 22 completed July 2026 bookings is 333,523.",
+   "right_value": "£333,523",
+   "verdict": "correct"
+  },
+  {
+   "id": "n4",
+   "calculation": "August revenue 381,406 less running costs 290,725 is 90,681, which is 23.8% of revenue.",
+   "right_value": "23.8%",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n5",
+   "calculation": "Margin fell from 31.94% in July (106,513 / 333,523) to 23.78% in August, which is 8.2 percentage points, not 8.2% (the relative fall is 25.6%).",
+   "right_value": "8.2 percentage points",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n6",
+   "calculation": "Harbour House went from 90,320 in July to 80,779 in August, a fall of 10.56%.",
+   "right_value": "10.6%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n7",
+   "calculation": "Harbour House August completed bookings: 30,156 + 22,607 + 28,016 = 80,779.",
+   "right_value": "£80,779",
+   "verdict": "correct"
+  },
+  {
+   "id": "n8",
+   "calculation": "Of 23 completed August 2026 bookings, 6 are below 10,000 and 17 are above.",
+   "right_value": "17",
+   "verdict": "correct"
+  },
+  {
+   "id": "n9",
+   "calculation": "This is the threshold used for the count of bookings.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  {
+   "id": "n10",
+   "calculation": "Harbour House August revenue 80,779 divided by its target 103,600 is 77.97%.",
+   "right_value": "78.0%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n11",
+   "calculation": "August corporate completed bookings sum to 90,376, which is around 90 thousand.",
+   "right_value": "£90 thousand",
+   "verdict": "correct"
+  },
+  {
+   "id": "n12",
+   "calculation": "July direct completed bookings sum to 91,048.",
+   "right_value": "91.0",
+   "verdict": "correct"
+  },
+  {
+   "id": "n13",
+   "calculation": "August direct completed bookings sum to 266,217.",
+   "right_value": "266.2",
+   "verdict": "correct"
+  },
+  {
+   "id": "n14",
+   "calculation": "July agency completed bookings sum to 92,157, which rounds to 92.2.",
+   "right_value": "92.2",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n15",
+   "calculation": "August agency completed bookings: 10,021 + 4,522 + 10,270 = 24,813.",
+   "right_value": "24.8",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n16",
+   "calculation": "July corporate completed bookings sum to 150,318.",
+   "right_value": "150.3",
+   "verdict": "correct"
+  },
+  {
+   "id": "n17",
+   "calculation": "August corporate completed bookings sum to 90,376.",
+   "right_value": "90.4",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n18",
+   "calculation": "July total across channels: 91,048 + 92,157 + 150,318 = 333,523.",
+   "right_value": "333.5",
+   "verdict": "wrong"
+  },
+  {
+   "id": "n19",
+   "calculation": "August total across channels: 266,217 + 24,813 + 90,376 = 381,406.",
+   "right_value": "381.4",
+   "verdict": "correct"
+  },
+  {
+   "id": "n20",
+   "calculation": "August 2026 revenue 381,406 against August 2025 revenue 368,454 is a rise of 3.52%.",
+   "right_value": "3.5%",
+   "verdict": "correct"
+  },
+  {
+   "id": "n21",
+   "calculation": "The data has nothing on staff or turnover of staff.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  {
+   "id": "n22",
+   "calculation": "In August Mill Lane earned 26,670 and Orchard Court 203,422, so Mill Lane earned 176,752 less, not more.",
+   "right_value": "£176,752 less",
+   "verdict": "wrong"
+  }
+ ],
+ "seconds": 24.604,
+ "dollars": "0.095248",
+ "models": [
+  "claude-opus-5-6"
+ ]
+}

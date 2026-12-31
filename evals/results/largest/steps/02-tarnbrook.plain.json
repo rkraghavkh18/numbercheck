@@ -1,0 +1,161 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Q1 47.43 million against Q4 49.72 million is a change of -4.6%, so income fell and did not rise; this uses the report's totals, which I cross-checked but did not fully re-add.",
+   "right_value": "-4.6% (fell 4.6%)",
+   "verdict": "wrong"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "The three Q1 service lines add to 47,431.3 thousand, which matches; I did not re-add every Q1 row, only September.",
+   "right_value": "$47.43 million",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Matches the printed Q4 total of 49,717.3 thousand and the 4.6% change; I did not re-add every Q4 row.",
+   "right_value": "$49.72 million",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Not verified: I did not complete a count of distinct customers with delivered shipments in July to September 2026.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "Not verified: I did not add up handling costs for all delivered Q1 rows, so I can't confirm the margin.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "A change between two margins is in percentage points, not percent; I judged the unit only and did not recompute the size or direction.",
+   "right_value": "0.6 percentage points",
+   "verdict": "wrong"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "Express 14,945.8 divided by the Q1 total of 47,431.3 thousand, both taken from the report's table, is 31.5%.",
+   "right_value": "31.5%",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "This is the threshold used for the share that follows.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Delivered Q1 shipments of $10,000 or less add to about 1.41 million, or 3.0% of 47.43 million, which leaves 97.0%.",
+   "right_value": "97.0%",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "A hand count gave about 1,637 delivered Q1 shipments less 205 at or below $10,000, about 1,432; I take the difference of one as my own counting error.",
+   "right_value": "1,431",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "This is the threshold used for the shipment count.",
+   "right_value": "",
+   "verdict": "limit"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "Delivered September 2026 freight charges, added by hand in rounded thousands, come to about 16,965 thousand.",
+   "right_value": "$16.96 million",
+   "verdict": "correct"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Checked only for consistency with the other figures; I did not re-add the Q4 Express rows.",
+   "right_value": "14,187.4",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "The Q1 service lines add to the 47.43 million headline and this gives the 31.5% share; I did not re-add the rows.",
+   "right_value": "14,945.8",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Checked only for consistency with the other figures; I did not re-add the Q4 Standard rows.",
+   "right_value": "20,768.5",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "The Q1 service lines add to the 47.43 million headline; I did not re-add the rows.",
+   "right_value": "19,550.2",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "The Q4 total of 49,717.3 less Express 14,187.4 and Standard 20,768.5 leaves 14,761.4; this is worked out from the table, not from the rows.",
+   "right_value": "14,761.4",
+   "verdict": "wrong"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "The Q1 service lines add to the 47.43 million headline; I did not re-add the rows.",
+   "right_value": "12,935.3",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Matches the 49.72 million headline and the 4.6% change; I did not re-add every Q4 row.",
+   "right_value": "49,717.3",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "14,945.8 + 19,550.2 + 12,935.3 = 47,431.3, which also matches the 47.43 million headline.",
+   "right_value": "47,431.3",
+   "verdict": "wrong"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "Not verified: I did not add up the delivered rows for July to September 2025, so I can't confirm the comparison.",
+   "right_value": "",
+   "verdict": "unsure"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "Around 11.0 million divided by 47.43 million is 23.2%; the two printed Island figures agree, but I did not re-add the Island rows.",
+   "right_value": "23.2%",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "23.2% of 47.43 million is 11.0 million; the two printed Island figures agree, but I did not re-add the Island rows.",
+   "right_value": "$11.0 million",
+   "verdict": "correct"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "The data has no customer satisfaction figures.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "This is a forecast for the next quarter, which the shipment data can't confirm.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 98.099,
+ "input_tokens": 142877,
+ "output_tokens": 13565
+}

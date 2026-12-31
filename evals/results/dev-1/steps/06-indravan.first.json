@@ -1,0 +1,1567 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "status": "calculate",
+   "reason": "Net sales in H1 FY27, without cancelled orders.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n2": {
+   "id": "n2",
+   "status": "calculate",
+   "reason": "Change in net sales in H1 FY27 against the preceding half, H2 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "down",
+   "other_readings": []
+  },
+  "n3": {
+   "id": "n3",
+   "status": "calculate",
+   "reason": "Net sales in the preceding second half, H2 FY26.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n4": {
+   "id": "n4",
+   "status": "calculate",
+   "reason": "Net sales of Telangana in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n5": {
+   "id": "n5",
+   "status": "calculate",
+   "reason": "Telangana's net sales as a share of all net sales in H1 FY27.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n6": {
+   "id": "n6",
+   "status": "calculate",
+   "reason": "Net sales less product costs as a share of net sales in H1 FY27.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales less product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n7": {
+   "id": "n7",
+   "status": "calculate",
+   "reason": "Gross margin in H1 FY27 minus gross margin in H2 FY26.",
+   "formula": "ratio_change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales less product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "c",
+     "term": "net sales less product costs",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "d",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "up",
+   "other_readings": []
+  },
+  "n8": {
+   "id": "n8",
+   "status": "calculate",
+   "reason": "Telangana's net sales minus Maharashtra's net sales in H1 FY27.",
+   "formula": "difference",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "less",
+   "other_readings": []
+  },
+  "n9": {
+   "id": "n9",
+   "status": "calculate",
+   "reason": "Net sales in H1 FY27 minus net sales in H2 FY26.",
+   "formula": "difference",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "below",
+   "other_readings": []
+  },
+  "n10": {
+   "id": "n10",
+   "status": "calculate",
+   "reason": "Average net amount of a confirmed order in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "average confirmed order",
+     "table": "orders",
+     "function": "avg",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Confirmed"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n11": {
+   "id": "n11",
+   "status": "calculate",
+   "reason": "Number of different dealers with an order that was not cancelled in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "different dealers",
+     "table": "orders",
+     "function": "count_distinct",
+     "column": "dealer_code",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n12": {
+   "id": "n12",
+   "status": "condition",
+   "reason": "It is the order value limit used by the share in n13.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n13": {
+   "id": "n13",
+   "status": "calculate",
+   "reason": "Net sales from orders above the limit as a share of all net sales in H1 FY27.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales from orders above the limit",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "net_amount",
+       "op": ">",
+       "values": [
+        {
+         "ref": "n12"
+        }
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n14": {
+   "id": "n14",
+   "status": "calculate",
+   "reason": "Net sales of Gujarat in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n15": {
+   "id": "n15",
+   "status": "calculate",
+   "reason": "Change in Gujarat's net sales in H1 FY27 against H2 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Gujarat"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n16": {
+   "id": "n16",
+   "status": "calculate",
+   "reason": "Net sales of Karnataka in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n17": {
+   "id": "n17",
+   "status": "calculate",
+   "reason": "Change in Karnataka's net sales in H1 FY27 against H2 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Karnataka"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n18": {
+   "id": "n18",
+   "status": "calculate",
+   "reason": "Net sales of Maharashtra in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n19": {
+   "id": "n19",
+   "status": "calculate",
+   "reason": "Change in Maharashtra's net sales in H1 FY27 against H2 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Maharashtra"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n20": {
+   "id": "n20",
+   "status": "calculate",
+   "reason": "Net sales of Telangana in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n21": {
+   "id": "n21",
+   "status": "calculate",
+   "reason": "Change in Telangana's net sales in H1 FY27 against H2 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "state",
+       "op": "=",
+       "values": [
+        "Telangana"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n22": {
+   "id": "n22",
+   "status": "calculate",
+   "reason": "Net sales of all states in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n23": {
+   "id": "n23",
+   "status": "calculate",
+   "reason": "Change in net sales of all states in H1 FY27 against H2 FY26.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2026-H2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n24": {
+   "id": "n24",
+   "status": "not_in_data",
+   "reason": "No table holds calls or answer times.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n25": {
+   "id": "n25",
+   "status": "calculate",
+   "reason": "Number of confirmed orders in H1 FY27 with a net amount above the limit.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "confirmed orders",
+     "table": "orders",
+     "function": "count_rows",
+     "column": null,
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Confirmed"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "net_amount",
+       "op": ">",
+       "values": [
+        {
+         "ref": "n26"
+        }
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n26": {
+   "id": "n26",
+   "status": "condition",
+   "reason": "It is the order value limit used by the count in n25.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n27": {
+   "id": "n27",
+   "status": "not_supported",
+   "reason": "It is a forecast for the next half-year.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n28": {
+   "id": "n28",
+   "status": "not_in_data",
+   "reason": "No table holds staff.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n29": {
+   "id": "n29",
+   "status": "calculate",
+   "reason": "Number of cancelled orders in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "cancelled orders",
+     "table": "orders",
+     "function": "count_rows",
+     "column": null,
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n30": {
+   "id": "n30",
+   "status": "calculate",
+   "reason": "Number of all orders in H1 FY27, cancelled ones included, since the cancelled orders are counted out of them.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "orders",
+     "table": "orders",
+     "function": "count_rows",
+     "column": null,
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  "n31": {
+   "id": "n31",
+   "status": "calculate",
+   "reason": "Net amount of the cancelled orders in H1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "worth of cancelled orders",
+     "table": "orders",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "order_date",
+       "op": "=",
+       "values": [
+        "FY2027-H1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 51.456,
+ "input_tokens": 4236,
+ "output_tokens": 8112
+}

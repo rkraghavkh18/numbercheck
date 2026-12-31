@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to commits, so a moved tag can't change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen mypy
+      # With the browser and accessibility tests, in the Chrome that the runner brings along.
+      - run: uv run --frozen pytest -n auto --dist worksteal
+      - name: The demo gives the known result, and needs no key
+        run: |
+          uv run --frozen numbercheck demo > demo.txt || test $? -eq 1  # 1: the report has mistakes
+          grep -q '23 correct, 7 wrong' demo.txt
+
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - name: Known security problems in the locked packages
+        # GHSA-rr9w-vmjp-9cg9 is in Pillow's ImageMath, which nothing here uses, and has no fix yet.
+        run: |
+          uv export --frozen --no-dev --no-emit-project --quiet --output-file locked.txt
+          uvx pip-audit@2.10.1 --require-hashes --disable-pip -r locked.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t numbercheck .
+      - name: The demo runs without a network, without rights and on a read-only file system
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges numbercheck demo > demo.txt || test $? -eq 1
+          grep -q '23 correct, 7 wrong' demo.txt
+      - name: It doesn't run as root
+        run: test "$(docker run --rm --entrypoint id numbercheck -u)" = "1000"
+      - name: The app answers on the published port, and lets nobody in without the link
+        run: |
+          docker run -d --name app -p 127.0.0.1:8717:8717 --read-only --tmpfs /tmp --cap-drop ALL \
+            --security-opt no-new-privileges numbercheck
+          for i in $(seq 20); do curl -s -o /dev/null http://127.0.0.1:8717/ && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8717/)" = "401"
+          docker stop app

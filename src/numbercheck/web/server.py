@@ -106,7 +106,11 @@ class App:
 
 def serve(port: int, browser: bool, address: str, hosts: tuple[str, ...]) -> None:
     app = App(port, address, hosts)
-    print(f"NumberCheck runs at {app.address}, for this computer only. Press Ctrl+C to stop it.")
+    if address == "127.0.0.1":
+        reach = "for this computer only"
+    else:
+        reach = f"if the container was started with -p 127.0.0.1:{app.port}:{app.port}"
+    print(f"NumberCheck runs at {app.address}, {reach}. Press Ctrl+C to stop it.")
     if browser and app.open_browser():
         print("It opened in your browser. For a new link, press Enter here.")
     else:

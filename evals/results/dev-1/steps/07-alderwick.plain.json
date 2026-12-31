@@ -1,0 +1,161 @@
+{
+ "asked": 1,
+ "items": {
+  "n1": {
+   "id": "n1",
+   "calculation": "Completed Q3 2026 room revenue: 146,318 + 233,994 + 207,396 + 124,123 = 711,831.",
+   "right_value": "£711,831",
+   "verdict": "correct"
+  },
+  "n2": {
+   "id": "n2",
+   "calculation": "711,831 / 590,211 - 1 = 20.6%, up.",
+   "right_value": "20.6%",
+   "verdict": "correct"
+  },
+  "n3": {
+   "id": "n3",
+   "calculation": "Completed Q2 2026 room revenue: 99,306 + 235,328 + 133,373 + 122,204 = 590,211.",
+   "right_value": "£590,211",
+   "verdict": "correct"
+  },
+  "n4": {
+   "id": "n4",
+   "calculation": "Cancelled bookings in Q3 2026: B-6392, B-6415, B-6449 and B-6469, so 4.",
+   "right_value": "4",
+   "verdict": "correct"
+  },
+  "n5": {
+   "id": "n5",
+   "calculation": "All Q3 2026 bookings: 37 completed + 4 cancelled + 3 no-shows = 44.",
+   "right_value": "44",
+   "verdict": "correct"
+  },
+  "n6": {
+   "id": "n6",
+   "calculation": "Cancelled room revenue in Q3: 28,835 + 29,554 + 27,541 + 30,916 = 116,846.",
+   "right_value": "£116.8 thousand",
+   "verdict": "correct"
+  },
+  "n7": {
+   "id": "n7",
+   "calculation": "(711,831 - 501,989) / 711,831 = 29.48%.",
+   "right_value": "29.5%",
+   "verdict": "correct"
+  },
+  "n8": {
+   "id": "n8",
+   "calculation": "Q3 margin 29.48% less Q2 margin (590,211 - 409,017) / 590,211 = 30.70% gives -1.22 points.",
+   "right_value": "1.2 percentage points",
+   "verdict": "correct"
+  },
+  "n9": {
+   "id": "n9",
+   "calculation": "Completed Q3 agency bookings: 86,864 at Mill Lane + 64,495 at Old Station = 151,359.",
+   "right_value": "£151,359",
+   "verdict": "correct"
+  },
+  "n10": {
+   "id": "n10",
+   "calculation": "Counted distinct guest ids among the 37 completed Q3 bookings: 29.",
+   "right_value": "29",
+   "verdict": "correct"
+  },
+  "n11": {
+   "id": "n11",
+   "calculation": "37 completed Q3 bookings less the 6 at or below £10,000 = 31.",
+   "right_value": "31",
+   "verdict": "correct"
+  },
+  "n12": {
+   "id": "n12",
+   "calculation": "This is the threshold used by the count of bookings above £10,000.",
+   "right_value": "£10,000",
+   "verdict": "limit"
+  },
+  "n13": {
+   "id": "n13",
+   "calculation": "Completed Q3 Harbour House revenue sums to 146,318.",
+   "right_value": "146.3",
+   "verdict": "correct"
+  },
+  "n14": {
+   "id": "n14",
+   "calculation": "146,318 / 99,306 - 1 = +47.3%.",
+   "right_value": "+47.3%",
+   "verdict": "correct"
+  },
+  "n15": {
+   "id": "n15",
+   "calculation": "Completed Q3 Mill Lane revenue sums to 233,994.",
+   "right_value": "234.0",
+   "verdict": "correct"
+  },
+  "n16": {
+   "id": "n16",
+   "calculation": "233,994 / 235,328 - 1 = -0.6%.",
+   "right_value": "−0.6%",
+   "verdict": "correct"
+  },
+  "n17": {
+   "id": "n17",
+   "calculation": "Completed Q3 Old Station revenue sums to 207,396.",
+   "right_value": "207.4",
+   "verdict": "correct"
+  },
+  "n18": {
+   "id": "n18",
+   "calculation": "207,396 / 133,373 - 1 = +55.5%.",
+   "right_value": "+55.5%",
+   "verdict": "correct"
+  },
+  "n19": {
+   "id": "n19",
+   "calculation": "Completed Q3 Orchard Court revenue sums to 124,123.",
+   "right_value": "124.1",
+   "verdict": "correct"
+  },
+  "n20": {
+   "id": "n20",
+   "calculation": "124,123 / 122,204 - 1 = +1.6%.",
+   "right_value": "+1.6%",
+   "verdict": "correct"
+  },
+  "n21": {
+   "id": "n21",
+   "calculation": "The four hotels' completed Q3 revenue adds up to 711,831.",
+   "right_value": "711.8",
+   "verdict": "correct"
+  },
+  "n22": {
+   "id": "n22",
+   "calculation": "711,831 / 590,211 - 1 = +20.6%.",
+   "right_value": "+20.6%",
+   "verdict": "correct"
+  },
+  "n23": {
+   "id": "n23",
+   "calculation": "The data has no staff figures, so turnover can't be worked out.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  },
+  "n24": {
+   "id": "n24",
+   "calculation": "124,123 / (52,600 + 44,900 + 58,000 = 155,500) = 79.8%.",
+   "right_value": "79.8%",
+   "verdict": "correct"
+  },
+  "n25": {
+   "id": "n25",
+   "calculation": "This is a forecast for next quarter, and the data holds no forecast or Q4 target.",
+   "right_value": "",
+   "verdict": "cannot_check"
+  }
+ },
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "seconds": 31.913,
+ "input_tokens": 6128,
+ "output_tokens": 4737
+}
