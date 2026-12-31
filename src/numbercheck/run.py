@@ -167,7 +167,8 @@ class Prepared:
     def second_request(self, recipes: list[Recipe]) -> SecondRequest:
         check = self.check
         known = agreed_terms(check.calculator, check.setup, self.withheld, self.cover)
-        return second_request(check, self.mask, self.read(recipes).recipes, known, self.cover)
+        read = self.read(recipes).recipes
+        return second_request(check, self.mask, read, known, self.cover, self.columns)
 
     def terms(self, answers: Answers, review: Review) -> list[Term]:
         """How the report's terms were read, for the person to confirm or change."""

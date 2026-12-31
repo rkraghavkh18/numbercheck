@@ -87,6 +87,10 @@ def _parser() -> argparse.ArgumentParser:
     web = commands.add_parser("serve", help="open the app in the browser")
     web.add_argument("--port", type=int, default=8717)
     web.add_argument("--no-browser", action="store_true", help="only print the link")
+    web.add_argument(
+        "--in-container", action="store_true",
+        help="for the Docker image only: listen on all addresses inside the container",
+    )  # fmt: skip
 
     commands.add_parser("mcp", help="let Claude Code do the reading (starts an MCP server)")
     return parser
@@ -107,9 +111,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "recheck":
             return _recheck(args)
         if args.command == "serve":
-            from .web.server import serve
+            from .web.server import everywhere, serve
 
-            serve(args.port, not args.no_browser, "127.0.0.1", ())
+            if args.in_container:
+                serve(args.port, False, everywhere(), ())
+            else:
+                serve(args.port, not args.no_browser, "127.0.0.1", ())
             return OK
         if args.command == "mcp":
             from .mcp_server import server

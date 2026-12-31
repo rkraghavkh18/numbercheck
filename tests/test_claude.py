@@ -127,6 +127,21 @@ def test_the_second_read_can_take_correct_away(opinion: str) -> None:
     assert verdicts(result) == ["check", "check"]
 
 
+def test_the_second_read_knows_the_values_it_may_know() -> None:
+    """Without them it can't tell whether "paid" and "is not Cancelled" are the same."""
+
+    def context(withheld: tuple[tuple[str, str], ...] = ()) -> str:
+        rows = [("North", "Paid"), ("South", "Paid"), ("North", "Cancelled"), ("South", "Paid")]
+        data = "region,status,qty\n" + "".join(f"{r},{s},{i}\n" for i, (r, s) in enumerate(rows))
+        paid = {"column": "status", "op": "!=", "values": ["Cancelled"], "role": "definition"}
+        prepared = run.Prepared(opened("We sold 4 paid units.", data, INR), withheld)
+        return prepared.second_request([recipe("n1", "value", part("sum", "qty", paid))]).context
+
+    assert '- "status": text, one of: "Cancelled", "Paid"' in context()
+    assert "region" not in context()  # no calculation uses it
+    assert "one of" not in context((("", "status"),))
+
+
 @pytest.mark.parametrize("reply", ["", "{}", '{"opinions": []}', '{"opinions": [{"id": "n1"}]}'])
 def test_a_second_read_without_an_answer_is_not_a_yes(reply: str) -> None:
     good = answering(GIVEN)

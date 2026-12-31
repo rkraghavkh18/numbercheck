@@ -22,6 +22,17 @@ from .guard import Access
 PORT = 8717
 
 
+def everywhere(marks: tuple[str, ...] = ("/.dockerenv", "/run/.containerenv")) -> str:
+    """All addresses, which only a container may use: from outside, it is reached through the one
+    port that was published. On a normal computer this would open the app to the whole network."""
+    if not any(Path(mark).exists() for mark in marks):
+        raise NumberCheckError(
+            "--in-container only works inside a container. Without it, NumberCheck listens on "
+            "this computer only."
+        )
+    return "0.0.0.0"  # noqa: S104
+
+
 def listen(port: int, address: str = "127.0.0.1") -> socket.socket:
     """The socket is opened here, so the port is known, and taken, before a link is made."""
     out = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

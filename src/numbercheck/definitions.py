@@ -15,7 +15,7 @@ from typing import Any, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
-from .data_model import Table
+from .data_model import Column, Table
 from .recipe import Filter, Function, Operator, Part, Reading, Recipe, Ref, one_line, parse_period
 
 AGGREGATES: tuple[Function, ...] = ("sum", "avg", "min", "max", "median")
@@ -100,14 +100,18 @@ def is_meaning(f: Filter) -> bool:
     )
 
 
-def _filter_key(f: Filter) -> str:
+def _filter_keys(f: Filter) -> set[str]:
+    """The same however a condition is written: "is not A or B" is "is not A" and "is not B"."""
     op = "in" if f.op == "=" else f.op
-    return json.dumps([f.column, op, sorted(str(v) for v in f.values)])
+    texts = sorted(str(v) for v in f.values)
+    return {
+        json.dumps([f.column, op, x]) for x in ([[t] for t in texts] if op == "!=" else [texts])
+    }
 
 
 def term_key(part: Part) -> str:
     """The same for all parts that use one term with one meaning."""
-    meaning = sorted(_filter_key(f) for f in part.filters if is_meaning(f))
+    meaning = sorted({key for f in part.filters if is_meaning(f) for key in _filter_keys(f)})
     content = [normal(part.term), part.table, part.function, part.column, part.combine]
     text = json.dumps([*content, part.other_column, meaning])
     return hashlib.sha256(text.encode()).hexdigest()[:16]
@@ -133,8 +137,8 @@ def redefine(part: Part, meaning: Definition, function: Function | None = None) 
     """The part with the agreed meaning, and still with everything its sentence asks for."""
     agreed = meaning.part(part.table)
     filters = list(agreed.filters)
-    known = {_filter_key(f) for f in filters}
-    filters += [f for f in part.filters if not is_meaning(f) and _filter_key(f) not in known]
+    known = {key for f in filters for key in _filter_keys(f)}
+    filters += [f for f in part.filters if not is_meaning(f) and not _filter_keys(f) <= known]
     return agreed.model_copy(
         update={
             "name": part.name,
@@ -161,6 +165,31 @@ def each_part(recipe: Recipe, change: Callable[[Part], Part]) -> Recipe:
 def missing_column(meaning: Definition, table: Table) -> str:
     names = [meaning.column, meaning.other_column, *(f.column for f in meaning.filters)]
     return next((n for n in names if n is not None and table.column(n) is None), "")
+
+
+def _left(filters: list[Filter], column: Column) -> set[str | None] | None:
+    """The values of a text column that pass, None standing for an empty cell. No answer when that
+    can't be told from the list of its values."""
+    if column.kind != "text" or not column.values or len(column.values) != column.distinct:
+        return None
+    left: set[str | None] = {*column.values, *([None] if column.blanks else [])}
+    for f in filters:
+        if f.op not in ("=", "in", "!=") or any(isinstance(v, Ref) for v in f.values):
+            return None
+        if not set(f.values) <= set(column.values):  # perhaps a slip, so it isn't explained away
+            return None
+        left = left - set(f.values) if f.op == "!=" else left & set(f.values)
+    return left
+
+
+def _same_values(name: str, read: list[Filter], used: list[Filter], table: Table) -> bool:
+    """Whether two lists of conditions pick the same rows by this column, as "is Paid" and "is not
+    Cancelled" do when it holds nothing else. Picking more or fewer is a conflict to show."""
+    column = table.column(name)
+    if column is None:
+        return False
+    one, other = (_left([f for f in x if f.column == name], column) for x in (read, used))
+    return one is not None and one == other
 
 
 # Meanings agreed before, from setup.yaml ---------------------------------------------------------
@@ -205,8 +234,13 @@ def agree(recipes: list[Recipe], definitions: list[Definition], tables: dict[str
                 return part
             function = part.function  # "average net sales" is still about net sales
         out = redefine(part, meaning, function)
-        kept = {_filter_key(f) for f in out.filters}
-        dropped = [f for f in part.filters if _filter_key(f) not in kept]
+        kept = {key for f in out.filters for key in _filter_keys(f)}
+        dropped = [
+            f
+            for f in part.filters
+            if not _filter_keys(f) <= kept
+            and not _same_values(f.column, part.filters, out.filters, table)
+        ]
         if dropped:
             columns = ", ".join(f"“{one_line(f.column, 60)}”" for f in dropped)
             doubt(f"The sentence was read with a condition on {columns} that is not part of the agreed meaning of “{name}”.")  # fmt: skip

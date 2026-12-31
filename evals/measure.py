@@ -131,7 +131,7 @@ def measure(folder: Path, system: str, where: Path, purse: Purse, reader: Any = 
     return f"{folder.name}: {out['seconds']:.0f} s, ${Decimal(out['dollars']):.2f} {trouble}"
 
 
-def about(where: Path, split: str) -> None:
+def about(where: Path, split: str, how: str = "the Claude API") -> None:
     """Which version was measured."""
     git = ["git", "-C", str(HERE)]
     commit = subprocess.run([*git, "rev-parse", "HEAD"], capture_output=True, text=True, check=True)  # noqa: S603
@@ -141,7 +141,7 @@ def about(where: Path, split: str) -> None:
     if path.exists():
         return
     path.write_text(json.dumps({
-        "set": split, "commit": commit.stdout.strip(), "source_changed": bool(changes.stdout),
+        "set": split, "read_by": how, "commit": commit.stdout.strip(), "source_changed": bool(changes.stdout),
         "model": Reader(Decimal(1)).model, "effort": EFFORT, "at": run.now(),
     }, indent=1) + "\n")  # fmt: skip
 

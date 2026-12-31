@@ -13,7 +13,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import limits
-from .blind import Cover, Mask, definitions, marker, title
+from .blind import ColumnView, Cover, Mask, definitions, marker, title
 from .document import Span
 from .engine import Check
 from .explain import reading_text
@@ -64,8 +64,9 @@ class SecondRequest(BaseModel):
 
 
 def second_request(
-    check: Check, mask: Mask, recipes: list[Recipe], agreed: list[str], cover: Cover
-) -> SecondRequest:
+    check: Check, mask: Mask, recipes: list[Recipe], agreed: list[str], cover: Cover,
+    columns: list[ColumnView],
+) -> SecondRequest:  # fmt: skip
     report = check.report
 
     def hidden(span: Span) -> str:
@@ -111,4 +112,9 @@ def second_request(
         context += ["What the report says about its terms:", *[f"- {d}" for d in known]]
     if agreed:
         context += ["Meanings that were agreed before; take them as right:", *agreed]
+    # without these, "delivered" and "is not Returned" can't be told to be the same or not
+    used = {(p.table, f.column) for r in recipes for p in r.parts for f in p.filters}
+    if held := [c for c in columns if c.values_sent and (c.table, c.name) in used]:
+        context += ["All values of the text columns that the calculations use:"]
+        context += [f"- {cover.quoted(c.name)}: {c.described}" for c in held]
     return SecondRequest(context="\n".join(context), questions=out)

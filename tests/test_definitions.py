@@ -106,6 +106,48 @@ def test_a_meaning_that_does_not_fit_is_a_doubt(
     assert any(reason in r for r in result.figures[0].reasons), result.figures[0].reasons
 
 
+@pytest.mark.parametrize(
+    ("op", "values", "agreed", "verdict"),
+    [
+        # the same rows, written in another way
+        ("!=", ["Cancelled", "Refunded"], '[{column: status, op: "!=", values: [Cancelled]}, {column: status, op: "!=", values: [Refunded]}]', "correct"),
+        ("!=", ["Refunded", "Cancelled"], '[{column: status, op: "!=", values: [Cancelled, Refunded]}]', "correct"),
+        ("=", ["Paid"], '[{column: status, op: "!=", values: [Cancelled, Refunded]}]', "correct"),
+        ("!=", ["Cancelled", "Refunded"], '[{column: status, op: "=", values: [Paid]}]', "correct"),
+        # the sentence includes or leaves out something else than was agreed: never without a word
+        ("in", ["Paid", "Refunded"], '[{column: status, op: "=", values: [Paid]}]', "check"),
+        ("!=", ["Cancelled"], '[{column: status, op: "=", values: [Paid]}]', "check"),
+        ("=", ["Paid", "Cancelled"], '[{column: status, op: "!=", values: [Cancelled, Refunded]}]', "check"),
+        ("=", ["Refunded"], '[{column: status, op: "=", values: [Paid]}]', "check"),
+        ("=", ["Paied"], '[{column: status, op: "=", values: [Paid]}]', "check"),
+    ],
+)  # fmt: skip
+def test_conditions_are_compared_by_the_rows_they_pick(
+    op: str, values: list[str], agreed: str, verdict: str
+) -> None:
+    setup = f"""
+definitions:
+  - {{name: sales, function: sum, column: net_amount, filters: {agreed}}}
+"""
+    read = everything(
+        filters=[{"column": "status", "op": op, "values": values, "role": "definition"}]
+    )
+    _, result = run("Sales were ₹7,500.", read, setup=setup)  # what the agreed meaning gives
+    assert result.figures[0].verdict == verdict
+
+
+def test_an_empty_cell_is_not_forgotten_when_conditions_are_compared() -> None:
+    """ "is not Cancelled" keeps a row without a status, "is Paid" doesn't."""
+    data = "status,net_amount\nPaid,1000\nPaid,2000\nCancelled,4000\n,500\nPaid,10\nPaid,20\n"
+    setup = """
+definitions:
+  - {name: sales, function: sum, column: net_amount, filters: [{column: status, op: "!=", values: [Cancelled]}]}
+"""
+    read = everything(filters=[{"column": "status", "op": "=", "values": ["Paid"], "role": "definition"}])  # fmt: skip
+    _, result = run("Sales were ₹3,530.", read, setup=setup, data=data)
+    assert result.figures[0].verdict == "check"
+
+
 def test_a_meaning_for_a_table_that_is_not_there_is_named() -> None:
     _, result = run("Sales were ₹12,000.", everything(), setup=NET + "    table: orders\n")
     assert result.figures[0].verdict == "correct"  # as Claude read it

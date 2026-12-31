@@ -17,7 +17,7 @@ from typing import Any
 import httpx2
 import pytest
 
-from evals import generate, measure, plain, score, truth, wording
+from evals import agents, generate, measure, plain, score, truth, wording
 from evals.align import pair
 from evals.perfect import read_perfectly
 from evals.truth import Amount, Calc, Rows
@@ -328,3 +328,84 @@ def test_the_interval_around_a_share() -> None:
     assert low == 0 and abs(high - 4.58) < 0.01
     low, high = score.interval(40, 80)
     assert abs(low - 39.3) < 0.05 and abs(high - 60.7) < 0.05
+
+
+# The run without an API key ---------------------------------------------------------------------
+
+
+def log_of(path: Path, *used: tuple[str, dict[str, Any]]) -> Path:
+    """An agent's log as Claude Code writes it: one line for each block, the usage repeated."""
+    lines: list[dict[str, Any]] = [{"type": "api-request", "timestamp": "2026-12-31T10:00:00.000Z"}]
+    for i, (tool, given) in enumerate(used):
+        said = {
+            "id": f"msg_{i}", "model": "claude-opus-5-6", "usage": {"output_tokens": 700},
+            "content": [{"type": "tool_use", "name": tool, "input": given}],
+        }  # fmt: skip
+        thought = {**said, "content": [{"type": "thinking", "thinking": ""}]}
+        lines += [
+            {"type": "assistant", "timestamp": "2026-12-31T10:00:05.000Z", "message": thought},
+            {"type": "assistant", "timestamp": "2026-12-31T10:00:30.000Z", "message": said},
+        ]
+    path.write_text("\n".join(json.dumps(x) for x in lines), encoding="utf-8")
+    return path
+
+
+def test_agents_get_the_text_that_the_api_would_get(tmp_path: Path) -> None:
+    folder, recipes = perfect(tmp_path)
+    where = tmp_path / "results"
+    fake = FakeClaude(answering(recipes))
+    measure.measure(folder, "numbercheck", where, measure.Purse(tmp_path / "s.json"), reader(fake))
+    sent = fake.bodies[0]
+    asked = agents.task(folder, "first", where)
+    assert asked
+    assert asked.system == sent["system"][0]["text"]
+    assert asked.text == "\n\n".join(c["text"] for c in sent["messages"][0]["content"])
+    assert asked.prompt in json.loads(
+        next(x for x in agents.script("r", "first", [asked]).splitlines() if x.startswith("const asks"))
+        .removeprefix("const asks = ")
+    )[0]["prompt"]  # fmt: skip
+    assert "$ref" not in json.dumps(agents.flat(agents.FORMS["first"][0].model_json_schema()))
+
+
+def test_the_answers_of_agents_are_scored_like_those_of_the_api(tmp_path: Path) -> None:
+    folder, recipes = perfect(tmp_path)
+    where = tmp_path / "results"
+    given = [r.model_dump(mode="json") for r in recipes]
+    asked = None
+    for part in (given[:20], given[20:]):  # the second ask is only for what was missing
+        asked = agents.task(folder, "first", where)
+        assert asked
+        log = agents.read_log(log_of(tmp_path / "log", ("StructuredOutput", {"recipes": part})))
+        agents.take(where, "first", asked, log)
+    assert asked and asked.ids == [r["id"] for r in given[20:]]
+    assert agents.task(folder, "first", where) is None
+    done = agents.load(where, folder.name, "first")
+    assert (done.output_tokens, done.seconds) == (1400, 60)
+
+    asked = agents.task(folder, "second", where)
+    assert asked
+    opinions = [{"id": i, "answer": "same", "reason": ""} for i in asked.ids]
+    log = agents.read_log(log_of(tmp_path / "log", ("StructuredOutput", {"opinions": opinions})))
+    agents.take(where, "second", asked, log)
+    agents.combine(folder, where)
+    saved = json.loads((where / f"{folder.name}.numbercheck.json").read_text(encoding="utf-8"))
+    assert saved["answers"]["blindness"] == "blindness requested, not guaranteed"
+    seen, extra = score.by_numbercheck(folder, saved, second=True)
+    assert not extra
+    out = score.tally(seen)
+    assert set(out["planted"]) == {"wrong"} and set(out["right"]) == {"correct"}
+
+
+def test_an_agent_that_used_a_tool_is_thrown_away(tmp_path: Path) -> None:
+    folder, recipes = perfect(tmp_path)
+    where = tmp_path / "results"
+    asked = agents.task(folder, "first", where)
+    assert asked
+    answer = {"recipes": [r.model_dump(mode="json") for r in recipes]}
+    log = agents.read_log(
+        log_of(
+            tmp_path / "log", ("Read", {"file_path": "truth.json"}), ("StructuredOutput", answer)
+        )
+    )
+    assert "THROWN AWAY, it used Read" in agents.take(where, "first", asked, log)
+    assert not agents.load(where, folder.name, "first").items
