@@ -1,0 +1,78 @@
+[project]
+name = "numbercheck"
+version = "0.1.0"
+description = "Spell-check for numbers: recalculates every figure in a report from the data behind it."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Raghav Khandelwal" }]
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.25.0",
+    "defusedxml>=0.7.1",
+    "duckdb>=2.0.1",
+    "fastapi>=0.170.8",
+    "jinja2>=3.1.6",
+    "lxml>=6.2.1",
+    "mcp>=2.4.1",
+    "pdfplumber>=0.11.11",
+    "pydantic>=2.14.4",
+    "python-calamine>=0.12.0",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6.0.5",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+numbercheck = "numbercheck.cli:main"
+
+[dependency-groups]
+dev = [
+    "fpdf2>=2.9.0",
+    "httpx>=0.29.0",
+    "hypothesis>=6.179.0",
+    "lxml-stubs>=0.5.1",
+    "mypy>=2.5.0",
+    "openpyxl>=3.1.5",
+    "playwright>=1.66.1",
+    "pytest>=9.2.0",
+    "pytest-xdist>=3.9.0",
+    "python-docx>=1.2.0",
+    "ruff>=0.17.8",
+    "types-defusedxml>=0.7.0.20261226",
+    "types-openpyxl>=3.1.5.20261230",
+    "types-pyyaml>=6.0.12.20261230",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF"]
+ignore = [
+  "E501",   # the formatter owns line length
+  "RUF001", # the reports contain characters such as the en dash and the multiplication sign
+  "RUF002",
+  "RUF003",
+  "SIM102",  # nested ifs keep the walrus matches readable
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607", "S608"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+strict_equality = false  # comparing a Decimal with a whole number is fine in a test
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
