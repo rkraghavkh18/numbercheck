@@ -17,7 +17,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from . import limits
-from .calc import PRECISION, Calculator, CannotCheck, Result
+from .calc import PRECISION, SAY_MONEY, Calculator, CannotCheck, Result
 from .causes import likely_cause
 from .data_model import DataFile, Table
 from .document import Report
@@ -445,7 +445,7 @@ class _Evaluator:
             if share:
                 raise CannotCheck("The calculation gives a share, not an amount of money.")
             if result.dimension != "money":
-                doubts.append("The data does not show that these values are money.")
+                doubts.append(f"The data does not show that these values are money. {SAY_MONEY}")
         elif share:
             doubts.append("The calculation gives a share, but the figure has no unit.")
 

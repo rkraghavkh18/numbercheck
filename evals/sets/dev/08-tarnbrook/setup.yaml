@@ -1,0 +1,6 @@
+company: Tarnbrook Freight
+fiscal_year_starts: July
+number_style: western
+amounts:
+  currency: USD
+  scale: units

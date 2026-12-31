@@ -31,13 +31,18 @@ _AMOUNT_NAME = re.compile(
     r"amount|sales|revenue|turnover|cost|price|value|profit|budget|spend|expen[sd]|\bfees?\b|"
     r"\btax|\bgst\b|\bvat\b|income|earning|salar|wage|payment|\bpaid\b|balance|debit|credit|"
     r"discount|\bgross\b|\bnet\b|\bmrr\b|\barr\b|\bgmv\b|\bcogs\b|opex|capex|billing|invoiced|"
-    r"payable|receivable|\bactuals?\b|forecast|loan|deposit",
+    r"payable|receivable|\bactuals?\b|forecast|loan|deposit|charge|premium|\brent(?:al)?s?\b|"
+    r"commission|takings|proceeds|tariff|funding|grant|donation|refund|bonus|payroll|spent|"
+    r"royalt|subsid",
     re.IGNORECASE,
 )
 _NOT_AMOUNT_NAME = re.compile(
     r"count|\bqty\b|quantity|units?\b|pct|percent|%|\brate\b|ratio|number|\bno\b|\bid\b|days|hours",
     re.IGNORECASE,
 )
+
+
+SAY_MONEY = "If they are amounts, say so in the setup file, under amounts and columns."
 
 
 class CannotCheck(NumberCheckError):
@@ -381,7 +386,12 @@ class Calculator:
         kinds = [self._kind(table, c, doubts) for c in used]
         money = [k for k in kinds if k[0] == "money"]
         if part.combine == "minus" and (kinds[0][0] != kinds[1][0] or kinds[0][2] != kinds[1][2]):
-            raise CannotCheck("The calculation subtracts two different kinds of value.")
+            raise CannotCheck(
+                f"The calculation takes “{used[1].name}” from “{used[0].name}”, and only one of them "
+                f"is known to hold money. {SAY_MONEY}"
+                if len({kinds[0][0], kinds[1][0]} & {"money"}) == 1 and kinds[0][0] != kinds[1][0]
+                else "The calculation subtracts two different kinds of value."
+            )
         if part.combine == "times" and len(money) == 2:
             raise CannotCheck("The calculation multiplies two amounts of money.")
         if len(money) == 2 and money[0][1] != money[1][1]:

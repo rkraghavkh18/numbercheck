@@ -1,0 +1,18 @@
+company: Indravan Agro
+fiscal_year_starts: April
+number_style: indian
+amounts:
+  currency: INR
+  scale: units
+definitions:
+  - name: net sales
+    synonyms: [sales, turnover]
+    function: sum
+    column: net_amount
+    filters:
+      - { column: status, op: "!=", values: [Cancelled] }
+  - name: units
+    function: sum
+    column: units
+    filters:
+      - { column: status, op: "!=", values: [Cancelled] }

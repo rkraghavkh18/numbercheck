@@ -1,0 +1,18 @@
+company: Tarnbrook Freight
+fiscal_year_starts: July
+number_style: western
+amounts:
+  currency: USD
+  scale: units
+definitions:
+  - name: freight income
+    synonyms: [income, turnover]
+    function: sum
+    column: freight_charge
+    filters:
+      - { column: status, op: "!=", values: [Returned] }
+  - name: pallets
+    function: sum
+    column: pallets
+    filters:
+      - { column: status, op: "!=", values: [Returned] }

@@ -104,10 +104,11 @@ class Findings(BaseModel):
 
 # Vocabulary --------------------------------------------------------------------------------
 
+# A full stop can belong to "Aug.", but after "August" it ends the sentence: "in August. 22 orders"
 _MONTH = (
-    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|"
-    r"Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|"
-    r"SEP|OCT|NOV|DEC)\.?"
+    r"(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|"
+    r"MAY)|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEP|OCT|"
+    r"NOV|DEC)\.?)"
 )
 _DAY = r"\d{1,2}(?:st|nd|rd|th)?"
 _YEAR = r"(?:19|20)\d{2}"
@@ -341,6 +342,13 @@ _HEDGE_BEFORE = [
     (kind, re.compile(rf"(?:^|[\s(“\"'])(?P<w>{words})\s*(?:the\s+|an?\s+)?$", re.IGNORECASE))
     for kind, words in _HEDGES
 ]
+# "20% more than the 480 of last year" compares with a known figure. It doesn't soften it.
+_COMPARES = re.compile(r"(?:\s+than|^above|^below|^over|^under)$", re.IGNORECASE)
+_AFTER_A_NUMBER = re.compile(
+    r"(?:\d|%|\bper\s?cent|\bpoints?|\bpp|\bbps|\bhalf|\btwice|\btimes|\b(?:thousand|lakhs?|million|"
+    r"crores?|billion|bn|cr|k|m)|\d\s+[a-z]+)\s*$",
+    re.IGNORECASE,
+)
 _WENT_UP_TO = re.compile(
     r"\b(?:went|go|goes|going|gone|rose|risen|rising|moved?|grew|grown|is|was|are|were|came|"
     r"climbed|jumped|edged|crept|inched|back|sales|revenue|costs?)\s+up\s+to\s*$",
@@ -679,6 +687,11 @@ class _Scan:
             if m := pattern.search(before):
                 if m.group("w").lower().startswith("up") and _WENT_UP_TO.search(before):
                     continue
+                if _COMPARES.search(m.group("w")) and (
+                    re.search(r"\sthe\s+$", before, re.IGNORECASE)
+                    or _AFTER_A_NUMBER.search(before[: m.start("w")])
+                ):
+                    return {}
                 return {"hedge": kind, "hedge_word": m.group("w")}
         for kind, pattern in _HEDGE_AFTER:
             if m := pattern.match(self.text, end):

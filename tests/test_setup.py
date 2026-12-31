@@ -6,7 +6,7 @@ import datetime as dt
 from decimal import Decimal
 
 import pytest
-from hypothesis import given
+from hypothesis import example, given
 from hypothesis import strategies as st
 
 from numbercheck.errors import SetupError
@@ -97,6 +97,7 @@ definitions:
 words = st.text(min_size=1, max_size=20)
 
 
+@example(company="0", names=["aaa"], column="a\x85b", values=["\u2028", "\x85"], about=Decimal(1))
 @given(
     company=words,
     names=st.lists(st.from_regex(r"[a-z]{3,8}( [a-z]{3,8})?", fullmatch=True), min_size=1, max_size=4, unique=True),

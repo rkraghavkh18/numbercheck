@@ -1,0 +1,6 @@
+company: Indravan Agro
+fiscal_year_starts: April
+number_style: indian
+amounts:
+  currency: INR
+  scale: units

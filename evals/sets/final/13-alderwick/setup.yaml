@@ -1,0 +1,18 @@
+company: Alderwick Stays
+fiscal_year_starts: January
+number_style: western
+amounts:
+  currency: GBP
+  scale: units
+definitions:
+  - name: room revenue
+    synonyms: [revenue, takings]
+    function: sum
+    column: room_revenue
+    filters:
+      - { column: status, op: "!=", values: [Cancelled, No-show] }
+  - name: room nights
+    function: sum
+    column: nights
+    filters:
+      - { column: status, op: "!=", values: [Cancelled, No-show] }

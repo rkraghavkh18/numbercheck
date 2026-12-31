@@ -196,10 +196,30 @@ def test_european_style_is_asked_for_not_guessed() -> None:
         ("up to ₹5 crore", "at_most"), ("over ₹5 crore", "over"), ("more than doubled", "over"),
         ("at least 5%", "at_least"), ("500+ customers", "at_least"),
         ("sales went up to ₹5 crore", ""), ("up 17.7%", ""), ("₹5 crore", ""),
+        ("less than a third", "under"), ("fewer than 480 orders", "under"),
+        ("more orders than the 480 of Q4", ""), ("more than the 480 of Q4", ""),
+        ("far above the ₹5 crore of Q4", ""),
     ],
 )  # fmt: skip
 def test_words_that_soften_a_number(text: str, hedge: str) -> None:
     assert only(text).hedge == hedge
+
+
+def test_a_month_at_the_end_of_a_sentence_does_not_take_the_next_number() -> None:
+    assert [f.text for f in find("It fell in August. 22 bookings were large.").figures] == ["22"]
+    assert [f.text for f in find("It fell in May. 12 did not.").figures] == ["12"]
+    for text in ("We met on Aug. 22.", "We met on August 22.", "Since Sept. 2025 it is open."):
+        assert find(text).figures == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["We sold 546 units, 16.2% more than the 470 of Q1.", "We sold 546, 16.2% more than 470.",
+     "Costs were ₹2 crore above ₹5 crore.", "It took 12 days less than 30 days.",
+     "The rate is 2 percentage points higher than 5%.", "That is 1.5 times more than 480."],
+)  # fmt: skip
+def test_a_comparison_does_not_soften_what_it_compares_with(text: str) -> None:
+    assert [f.hedge for f in find(text).figures][1:] in ([""], ["", ""])
 
 
 def test_unknown_digits_are_named_not_dropped() -> None:

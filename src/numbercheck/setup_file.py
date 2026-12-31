@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any, Literal
 
@@ -178,6 +179,16 @@ class _Dumper(yaml.SafeDumper):
 
 _Dumper.add_representer(
     Decimal, lambda dumper, v: dumper.represent_scalar("tag:yaml.org,2002:float", f"{v:f}")
+)
+
+
+_BREAKS = re.compile("[\x85\u2028\u2029]")  # rare line breaks, which YAML only keeps when escaped
+
+_Dumper.add_representer(
+    str,
+    lambda dumper, v: dumper.represent_scalar(
+        "tag:yaml.org,2002:str", v, style='"' if _BREAKS.search(v) else None
+    ),
 )
 
 
