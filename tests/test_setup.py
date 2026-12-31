@@ -3,14 +3,29 @@
 from __future__ import annotations
 
 import datetime as dt
+from decimal import Decimal
 
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from numbercheck.errors import SetupError
 from numbercheck.periods import UnknownPeriod, read_period
-from numbercheck.setup_file import Setup, read_setup
+from numbercheck.setup_file import Setup, read_setup, write_setup
 
 from .golden import FOLDER
+
+TWICE = """
+definitions:
+  - {name: net sales, function: sum, column: a}
+  - {name: revenue, synonyms: [Net Sales], function: sum, column: b}
+"""
+YES_NO = """
+definitions:
+  - name: members
+    function: count_rows
+    filters: [{column: active, op: "=", values: [Yes]}]
+"""
 
 
 def test_the_golden_setup() -> None:
@@ -37,6 +52,16 @@ def test_the_golden_setup() -> None:
         ("company: [", "not valid YAML"),
         ("company: 5", "company"),
         ("1: x", "must be text"),
+        ("withhold: customer", "withhold"),
+        ("about_within_percent: 0", "above 0 and up to 20"),
+        ("about_within_percent: 50", "above 0 and up to 20"),
+        ("about_within_percent: true", "above 0 and up to 20"),
+        ("definitions: [{name: x, function: exec, column: a}]", "definitions.0.function"),
+        ("definitions: [{name: x, function: sum, column: a, sql: DROP}]", "this name is not known"),
+        ("definitions: [{name: x, function: sum}]", "name a column"),
+        ("definitions: [{name: ' ', function: count_rows}]", "a name in words"),
+        (TWICE, "defined twice"),
+        (YES_NO, "in quotes"),
         ("\xff", None),
     ],
 )
@@ -48,6 +73,49 @@ def test_mistakes_are_refused_with_a_reason(text: str, message: str | None) -> N
 
 def test_an_empty_file_is_an_empty_setup() -> None:
     assert read_setup(b"") == Setup()
+
+
+def test_plain_yaml_is_read_as_it_was_meant() -> None:
+    """Dates, numbers and a bare = mean something else in YAML. None of them becomes a float."""
+    text = """
+about_within_percent: 2.5
+definitions:
+  - name: sales
+    function: sum
+    column: amount
+    filters: [{column: year, op: =, values: [2026, 1.10]}]
+    confirmed_on: 2026-10-05
+"""
+    setup = read_setup(text.encode())
+    assert setup.about == Decimal("0.025")
+    assert setup.definitions[0].filters[0].model_dump() == {
+        "column": "year", "op": "=", "values": ["2026", "1.10"]
+    }  # fmt: skip
+    assert setup.definitions[0].confirmed_on == "2026-10-05"
+
+
+words = st.text(min_size=1, max_size=20)
+
+
+@given(
+    company=words,
+    names=st.lists(st.from_regex(r"[a-z]{3,8}( [a-z]{3,8})?", fullmatch=True), min_size=1, max_size=4, unique=True),
+    column=words,
+    values=st.lists(words | st.sampled_from(["No", "on", "null", "=", "1.10", "2026-10-05", "*a", "&a", "!!x", "- a", "a: b", "#"]), min_size=1, max_size=3),
+    about=st.decimals(min_value="0.1", max_value=20, places=1),
+)  # fmt: skip
+def test_what_is_written_reads_back_the_same(
+    company: str, names: list[str], column: str, values: list[str], about: Decimal
+) -> None:
+    raw = {
+        "company": company, "fiscal_year_starts": 7, "about_within_percent": about,
+        "withhold": [column], "definitions": [
+            {"name": n, "function": "sum", "column": column, "synonyms": [n + " all"],
+             "filters": [{"column": column, "op": "!=", "values": values}]} for n in names
+        ],
+    }  # fmt: skip
+    setup = Setup.model_validate(raw)
+    assert read_setup(write_setup(setup)) == setup
 
 
 @pytest.mark.parametrize(

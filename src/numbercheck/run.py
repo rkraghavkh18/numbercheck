@@ -12,9 +12,19 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
-from .blind import Mask, Names, Request, agreed_terms, describe_data, split
+from .blind import (
+    ColumnView,
+    Cover,
+    Mask,
+    Names,
+    Request,
+    agreed_terms,
+    column_views,
+    describe_data,
+    split,
+)
 from .claude import Reader, Usage
-from .definitions import Agreed, agree
+from .definitions import AGGREGATES, Agreed, Definition, agree, normal
 from .engine import (
     Check,
     FigureResult,
@@ -27,6 +37,7 @@ from .engine import (
 )
 from .errors import NumberCheckError
 from .finder import NotFigure
+from .origin import Origin
 from .prompts import FIRST_READ
 from .recipe import Recipe, one_line, tidy
 from .review import Review, Term, decide, terms
@@ -94,7 +105,8 @@ class Prepared:
         self.mask = Mask(check.report, check.findings)
         known = {x.start for x in check.findings.unread}
         check.findings.unread += [x for x in self.mask.stray if x.start not in known]
-        self.names = Names(check.tables)
+        self.cover = Cover(check.findings.figures)
+        self.names = Names(check.tables, self.cover)
         self.withheld = set(withheld)
         columns = {(t.name, c.name) for t in check.tables.values() for c in t.columns}
         for table, column in self.withheld:
@@ -113,9 +125,39 @@ class Prepared:
     def request(self) -> Request:
         return Request(
             instructions=FIRST_READ,
-            data=describe_data(self.check.calculator, self.check.setup, self.withheld),
+            data=describe_data(self.check.calculator, self.check.setup, self.withheld, self.cover),
             parts=split(self.mask, self.check.findings),
         )
+
+    @property
+    def columns(self) -> list[ColumnView]:
+        """Every column as Claude would see it."""
+        return column_views(self.check.calculator, self.withheld, self.cover)
+
+    @property
+    def notices(self) -> list[str]:
+        """What is odd about the files, and agreed meanings that can't be used with this data."""
+        out = list(self.check.notices)
+        for d in self.check.setup.definitions:
+            if d.table and d.table not in self.check.tables:
+                out.append(
+                    f"The setup says what “{one_line(d.name, 60)}” means in the table "
+                    f"“{one_line(d.table, 60)}”. The data has no such table, so that meaning was "
+                    "not used."
+                )
+        return out
+
+    def origin(self, agreed: Iterable[Definition]) -> Origin:
+        sent = {(v.table, v.name) for v in self.columns if v.values_sent}
+        listed = {
+            (t.name, c.name, v)
+            for t in self.check.tables.values()
+            for c in t.columns
+            if (t.name, c.name) in sent
+            for v in c.values
+        }
+        # what a column is called is no reason to pick single rows, so only the report counts
+        return Origin("\n".join(p.text for p in self.request.parts), listed, agreed)
 
     def read(self, recipes: list[Recipe]) -> Agreed:
         """Claude's recipes with the real names, and with the meanings from setup.yaml."""
@@ -123,8 +165,9 @@ class Prepared:
         return agree(real, self.check.setup.definitions, self.check.tables)
 
     def second_request(self, recipes: list[Recipe]) -> SecondRequest:
-        known = agreed_terms(self.check.calculator, self.check.setup, self.withheld)
-        return second_request(self.check, self.mask, self.read(recipes).recipes, known)
+        check = self.check
+        known = agreed_terms(check.calculator, check.setup, self.withheld, self.cover)
+        return second_request(check, self.mask, self.read(recipes).recipes, known, self.cover)
 
     def terms(self, answers: Answers, review: Review) -> list[Term]:
         """How the report's terms were read, for the person to confirm or change."""
@@ -202,7 +245,11 @@ def finish(prepared: Prepared, answers: Answers, review: Review | None = None) -
             second[q.id] = (o.answer, o.reason) if o else ("missing", "")
         for id in changed:  # the second read was about the calculation before the person's change
             second[id] = ("same", "")
-    results = evaluate(check, recipes, second, read.doubts)
+    doubts = dict(read.doubts)
+    confirmed = [*check.setup.definitions, *(t.meaning for t in review.terms)]
+    for id, found in prepared.origin(confirmed).doubts(recipes, check.tables).items():
+        doubts[id] = [*doubts.get(id, []), *found]
+    results = evaluate(check, recipes, second, doubts)
     for result in results:
         result.changed_after_result = result.id in changed or result.id in answers.changed
     return CheckResult(
@@ -215,11 +262,59 @@ def finish(prepared: Prepared, answers: Answers, review: Review | None = None) -
         figures=results,
         not_figures=check.findings.not_figures,
         not_read=check.not_read,
-        notices=check.notices + (answers.usage.problems if answers.usage else []),
+        notices=prepared.notices + (answers.usage.problems if answers.usage else []),
         questions=check.questions(),
         answers=answers,
         review=review,
     )
+
+
+def next_setup(prepared: Prepared, review: Review) -> Setup:
+    """The facts, the held-back columns and the agreed meanings of this check, for the next report."""
+    setup = prepared.check.setup
+    one_table = len(prepared.check.tables) == 1  # its name often changes from month to month
+    new: list[Definition] = []
+    for decision in review.terms:
+        meaning = decision.meaning
+        if one_table:
+            meaning = meaning.model_copy(update={"table": ""})
+        same = [d for d in new if d.table == meaning.table and d.names & meaning.names]
+        if not same:
+            new.append(meaning)
+        elif any(not _only_function(d, meaning) for d in same):
+            raise NumberCheckError(
+                f"“{one_line(meaning.name, 60)}” was confirmed with two meanings, so they can't be "
+                "saved. Undo one of them under “How we read your terms”."
+            )
+        elif meaning.function == "sum":  # "average net sales" is still about net sales
+            new = [meaning if d in same else d for d in new]
+    kept = []
+    for old in setup.definitions:
+        newer = [d for d in new if d.names & old.names and (not old.table or d.table == old.table)]
+        for d in newer:  # the words that were agreed to mean the same still do
+            known = {*d.names, *(n for other in new for n in other.names)}
+            words = [w for w in [old.name, *old.synonyms] if normal(w) not in known]
+            new[new.index(d)] = d.model_copy(update={"synonyms": [*d.synonyms, *words]})
+        if not newer:
+            kept.append(old)
+    withhold = list(dict.fromkeys([*setup.withhold, *sorted(c for _, c in prepared.withheld)]))
+    known_columns = {x.casefold() for x in setup.withhold}
+    return setup.model_copy(
+        update={
+            "definitions": [*kept, *new],
+            "withhold": [
+                x for x in withhold if x in setup.withhold or x.casefold() not in known_columns
+            ],
+        }
+    )
+
+
+def _only_function(a: Definition, b: Definition) -> bool:
+    """Whether two meanings differ at most in how the column is summed up."""
+    skip = {"function", "synonyms", "name", "confirmed_by", "confirmed_on"}
+    if a.model_dump(exclude=skip) != b.model_dump(exclude=skip):
+        return False
+    return a.function == b.function or {a.function, b.function} <= set(AGGREGATES)
 
 
 def read_answers(content: bytes) -> Answers:

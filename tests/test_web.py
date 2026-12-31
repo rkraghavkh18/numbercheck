@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from numbercheck import run
+from numbercheck import export, run
 from numbercheck.jobs import Job, JobStore, submit
 from numbercheck.setup_file import read_setup
 from numbercheck.web.server import App
@@ -287,7 +287,7 @@ def test_a_claude_code_check_shows_nothing_until_it_is_complete(me: Visitor, app
 def test_the_page_and_the_command_line_give_the_same_results(me: Visitor, check: str) -> None:
     prepared = run.prepare(
         ("report.md", GOLDEN["report.md"]), [("sales.csv", GOLDEN["sales.csv"])],
-        __import__("numbercheck.setup_file", fromlist=["x"]).read_setup(GOLDEN["setup.yaml"]),
+        read_setup(GOLDEN["setup.yaml"]),
     )  # fmt: skip
     try:
         answers = run.Answers(
@@ -300,6 +300,39 @@ def test_the_page_and_the_command_line_give_the_same_results(me: Visitor, check:
     page = me.get(check).text
     shown = {id: verdict for verdict, id in re.findall(r'class="n v-(\w+)[^"]*" id="m-(n\d+)"', page)}  # fmt: skip
     assert shown == expected
+
+
+def test_the_downloads_are_files_and_the_record_holds_up_without_claude(
+    me: Visitor, check: str
+) -> None:
+    me.post(f"{check}/reviewer", name="Asha")
+    me.post(f"{check}/numbers/n8/overrule", note="Agreed with finance")
+    for path, name, kind in (
+        ("export/html", "report-checked.html", "text/html"),
+        ("export/csv", "report-checked.csv", "text/csv"),
+        ("export/json", "report-checked.json", "application/json"),
+        ("setup.yaml", "setup.yaml", "application/yaml"),
+    ):
+        got = me.get(f"{check}/{path}")
+        assert got.status == 200 and got.headers["content-type"].split(";")[0] == kind
+        assert got.headers["content-disposition"] == f'attachment; filename="{name}"'
+        assert path == "setup.yaml" or "Agreed with finance" in got.text
+    saved = export.read_result(me.get(f"{check}/export/json").text.encode())
+    data = [("sales.csv", GOLDEN["sales.csv"])]
+    assert export.recheck(saved, ("report.md", GOLDEN["report.md"]), data) == []
+
+
+def test_an_unfinished_check_can_not_be_exported(me: Visitor) -> None:
+    got = me.upload(
+        ("report.md", GOLDEN["report.md"]), ("sales.csv", GOLDEN["sales.csv"]),
+        setup=GOLDEN["setup.yaml"],
+    )  # fmt: skip
+    address = got.headers["hx-redirect"]
+    me.settle(address)
+    for path in ("export/html", "export/csv", "export/json", "setup.yaml"):
+        got = me.get(f"{address}/{path}")
+        assert got.status == 422 and "content-disposition" not in got.headers, path
+    assert me.get(f"{address}/export/exe").status in (404, 422)
 
 
 def test_a_long_report_is_shown_quickly(tmp_path: Path) -> None:

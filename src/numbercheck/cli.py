@@ -10,7 +10,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
-from . import run
+from . import export, run
 from .claude import Cancelled, Reader, credentials_found, estimate, model_name
 from .engine import LABELS, FigureResult, Verdict
 from .errors import NumberCheckError
@@ -53,7 +53,7 @@ def _parser() -> argparse.ArgumentParser:
     check.add_argument("--setup", type=Path, help="a setup.yaml with the facts about the reports")
     check.add_argument("--replay", type=Path, help="use recorded answers; nothing is sent")
     check.add_argument("--max-cost", default="1.00", help="stop before this many dollars")
-    check.add_argument("--json", type=Path, metavar="FILE", help="write the full result")
+    _exports(check)
     check.add_argument("--save-answers", type=Path, metavar="FILE", help="for a later --replay")
     check.add_argument("--yes", action="store_true", help="send without asking first")
     check.add_argument(
@@ -75,7 +75,14 @@ def _parser() -> argparse.ArgumentParser:
     facts.add_argument("--number-style", choices=["western", "indian", "european"])
 
     demo = commands.add_parser("demo", help="check the example report with recorded answers")
-    demo.add_argument("--json", type=Path, metavar="FILE", help="write the full result")
+    _exports(demo)
+
+    again = commands.add_parser(
+        "recheck", help="work a saved result out again, without Claude, and compare"
+    )
+    again.add_argument("result", type=Path, help="the JSON file of an earlier check")
+    again.add_argument("report", type=Path)
+    again.add_argument("data", type=Path, nargs="+")
 
     web = commands.add_parser("serve", help="open the app in the browser")
     web.add_argument("--port", type=int, default=8717)
@@ -85,11 +92,20 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _exports(parser: argparse.ArgumentParser) -> None:
+    files = parser.add_argument_group("write the result to a file")
+    files.add_argument("--json", type=Path, metavar="FILE", help="everything, for recheck")
+    files.add_argument("--html", type=Path, metavar="FILE", help="the marked report, to print")
+    files.add_argument("--csv", type=Path, metavar="FILE", help="one row for each number")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         if args.command == "demo":
             return _demo(args)
+        if args.command == "recheck":
+            return _recheck(args)
         if args.command == "serve":
             from .web.server import serve
 
@@ -150,9 +166,28 @@ def _demo(args: argparse.Namespace) -> int:
     )
     try:
         answers = run.read_answers((folder / "answers.json").read_bytes())
-        return _report(run.finish(prepared, answers), prepared, args.json)
+        return _report(run.finish(prepared, answers), prepared, args)
     finally:
         prepared.close()
+
+
+def _recheck(args: argparse.Namespace) -> int:
+    saved = export.read_result(args.result.read_bytes())
+    changed = export.recheck(saved, _load(args.report), [_load(p) for p in args.data])
+    if changed:
+        print(f"Changed: this is not what {shown(args.result.name)} says.")
+        for text in changed:
+            print(_wrapped(text))
+        return PROBLEMS
+    print(
+        f"The same: {saved.summary.sentence()}. The files are the ones that were checked, and "
+        "every result came out as saved. Claude was not asked."
+    )
+    print(
+        "This does not show who made the file. Names and notes in it can be edited, and so can "
+        "results together with their calculations."
+    )
+    return OK
 
 
 def _check(args: argparse.Namespace) -> int:
@@ -187,7 +222,7 @@ def _check(args: argparse.Namespace) -> int:
             answers = _ask(prepared, limit, args.second_read)
         if args.save_answers:
             args.save_answers.write_text(answers.model_dump_json(indent=1), encoding="utf-8")
-        return _report(run.finish(prepared, answers), prepared, args.json)
+        return _report(run.finish(prepared, answers), prepared, args)
     finally:
         prepared.close()
 
@@ -247,7 +282,7 @@ def _ask(prepared: Prepared, limit: Decimal, second: bool) -> run.Answers:
 # Printing -----------------------------------------------------------------------------------------
 
 
-def _report(result: CheckResult, prepared: Prepared, json_file: Path | None) -> int:
+def _report(result: CheckResult, prepared: Prepared, args: argparse.Namespace) -> int:
     check = prepared.check
     print(f"NumberCheck {result.version} · {shown(result.report.name)}\n")
     print(result.summary.sentence() + "\n")
@@ -279,9 +314,15 @@ def _report(result: CheckResult, prepared: Prepared, json_file: Path | None) -> 
         )
         for problem in a.usage.problems:
             print(f"Problem: {shown(problem)}")
-    if json_file:
-        json_file.write_text(result.model_dump_json(indent=1), encoding="utf-8")
-        print(f"Full result: {json_file}")
+    if args.json:
+        args.json.write_bytes(export.as_json(result))
+        print(f"Full record: {args.json}")
+    if args.html:
+        args.html.write_bytes(export.as_html(result, prepared))
+        print(f"Report to read or print: {args.html}")
+    if args.csv:
+        args.csv.write_bytes(export.as_csv(result))
+        print(f"Table: {args.csv}")
     return exit_code(result)
 
 
@@ -327,7 +368,7 @@ def _footer(prepared: Prepared) -> None:
         more = f" and {len(others) - 12} more" if len(others) > 12 else ""
         print(f"Not figures: {len(others)} ({listed}{more}).")
     print(f"Not read: {'; '.join(shown(x) for x in check.not_read) or 'nothing'}.")
-    for notice in check.notices:
+    for notice in prepared.notices:
         print(f"Note: {shown(notice)}")
     for q in check.questions():
         print(f"Please tell NumberCheck: {q.text} For example: {q.option}")

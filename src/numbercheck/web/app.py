@@ -9,41 +9,38 @@ from collections import OrderedDict
 from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from pathlib import Path, PurePath
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Form, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
-from jinja2 import Environment, PackageLoader, StrictUndefined
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException
 
-from .. import limits, run
-from ..blind import column_views
+from .. import export, limits, run
 from ..calc import CannotCheck
 from ..claude import Cancelled, Reader, credentials_found, estimate, model_name
 from ..definitions import Definition, normal, term_key
-from ..document import visible
-from ..engine import LABELS, FigureResult
+from ..engine import FigureResult
 from ..errors import NumberCheckError
-from ..explain import part_text
-from ..jobs import KEEP_DAYS, Job, JobStore, NoSuchCheck
-from ..recipe import Part, one_line
+from ..jobs import Job, JobStore, NoSuchCheck, keep_days
+from ..recipe import one_line
 from ..review import Mark, Term, TermDecision, decide
 from ..run import CheckResult, Prepared
-from ..setup_file import SCALES, Setup, read_setup
+from ..setup_file import SCALES, Setup, read_setup, write_setup
 from .guard import Access, Guard, opening_key
 from .page import grouped, markers, pages, printed
 from .tasks import Task, Tasks
+from .templating import environment, meaning_text
 
 EXAMPLE = Path(__file__).parent.parent / "examples" / "meridian"
 REPORT_TYPES = (".md", ".txt", ".docx", ".pdf")
 DATA_TYPES = (".csv", ".xlsx")
 MONTHS = [dt.date(2000, m, 1).strftime("%B") for m in range(1, 13)]
-PROBLEMS = ("wrong", "check", "unchecked")
+ABOUTS = [Decimal(x) for x in (1, 2, 3, 5, 10)]
 FUNCTION_WORDS = {
     "sum": "Sum of",
     "avg": "Average of",
@@ -81,19 +78,7 @@ class Web:
         self.tasks = Tasks()
         self._results: OrderedDict[str, tuple[str, CheckResult]] = OrderedDict()
         self._lock = threading.Lock()
-        env = Environment(
-            loader=PackageLoader("numbercheck.web"),
-            autoescape=True,
-            undefined=StrictUndefined,
-            trim_blocks=True,
-            lstrip_blocks=True,
-        )
-        env.filters["clean"] = visible
-        env.filters["short"] = one_line
-        env.globals.update(
-            LABELS=LABELS, KEEP_DAYS=KEEP_DAYS, VERSION=run.VERSION, PROBLEMS=PROBLEMS
-        )
-        self.env = env
+        self.env = environment()
 
     def html(self, request: Request, name: str, status: int = 200, **values: Any) -> HTMLResponse:
         text = self.env.get_template(name).render(csrf=request.state.csrf or "", **values)
@@ -217,6 +202,7 @@ def create_app(
     @app.get("/")
     def start(request: Request) -> Response:
         store = web.store
+        store.delete_old()  # the app may stay open for weeks
         checks = []
         for id in store.ids():
             try:
@@ -226,7 +212,7 @@ def create_app(
         checks.sort(key=lambda j: j.created, reverse=True)
         return web.html(
             request, "start.html", checks=checks, signed_in=credentials_found(),
-            report_types=REPORT_TYPES, data_types=DATA_TYPES,
+            report_types=REPORT_TYPES, data_types=DATA_TYPES, keep_days=keep_days(),
         )  # fmt: skip
 
     @app.post("/checks")
@@ -313,7 +299,8 @@ def create_app(
             request_=asked,
             parts=[markers(asked.message(p)) for p in asked.parts],
             tables=list(check.tables.values()),
-            views=column_views(check.calculator, prepared.withheld),
+            views=prepared.columns,
+            notices=prepared.notices,
             by_setup={x.strip().casefold() for x in check.setup.withhold},
             questions=check.questions(),
             guess=estimate(asked, True),
@@ -321,6 +308,7 @@ def create_app(
             signed_in=credentials_found(),
             recorded=recorded,
             months=MONTHS,
+            abouts=sorted({*ABOUTS, check.setup.about_within_percent}),
             scales=list(SCALES),
         )
 
@@ -333,6 +321,7 @@ def create_app(
         scale: Annotated[str, Form()] = "",
         dates: Annotated[str, Form()] = "",
         number_style: Annotated[str, Form()] = "",
+        about: Annotated[str, Form()] = "5",
     ) -> Response:
         with web.store.edit(id) as job:
             _not_answered(job)
@@ -340,6 +329,7 @@ def create_app(
             raw["fiscal_year_starts"] = fiscal_year_starts or None
             raw["dates"] = dates
             raw["number_style"] = number_style or None
+            raw["about_within_percent"] = about
             raw["amounts"]["currency"] = currency.strip() or None
             raw["amounts"]["scale"] = scale or None
             try:
@@ -492,14 +482,11 @@ def create_app(
             (r for r in decide(read.recipes, job.review, set(read.keys)).recipes if r.id == f.id),
             None,
         )
-        sentence = "" if figure.row >= 0 else check.sentence(figure)
-        place = " · ".join(x for x in (figure.row_label, figure.column_header) if x)
         parts = recipe.parts if recipe and recipe.status == "calculate" else []
         return {
             "f": f,
             "figure_text": printed(check, figure),
             "mark": job.review.marks.get(f.id, Mark()),
-            "sentence": one_line(sentence or place, 400),
             "parts": [(p.name, one_line(p.term, 80)) for p in parts],
             "reason": recipe.reason if recipe else "",
         }
@@ -571,6 +558,30 @@ def create_app(
         with web.store.edit(id) as job:
             job.review.reviewer = name
         return _changed(request, id)
+
+    # Exports -----------------------------------------------------------------------------------------
+
+    def _file(content: bytes, name: str, kind: str) -> Response:
+        # `name` is made of plain letters, digits and dashes, whatever the report was called
+        head = {"Content-Disposition": f'attachment; filename="{name}"'}
+        return Response(content, media_type=kind, headers=head)
+
+    @app.get("/checks/{id}/export/{kind}")
+    def export_file(request: Request, id: str, kind: Literal["html", "csv", "json"]) -> Response:
+        _, prepared, result = load(id)
+        content = {
+            "html": lambda: export.as_html(result, prepared),
+            "csv": lambda: export.as_csv(result),
+            "json": lambda: export.as_json(result),
+        }[kind]()
+        types = {"html": "text/html", "csv": "text/csv", "json": "application/json"}
+        return _file(content, export.file_name(result, kind), types[kind])
+
+    @app.get("/checks/{id}/setup.yaml")
+    def setup_file(request: Request, id: str) -> Response:
+        job, prepared, _ = load(id)
+        content = write_setup(run.next_setup(prepared, job.review))
+        return _file(content, "setup.yaml", "application/yaml")
 
     # Terms -------------------------------------------------------------------------------------------
 
@@ -679,9 +690,3 @@ def create_app(
         return go(request, "/")
 
     return guard
-
-
-def meaning_text(meaning: Definition, setup: Setup) -> str:
-    part: Part = meaning.part()
-    text = part_text(part, setup, str)
-    return text.removesuffix(f" in {part.table}") if part.function == "count_rows" else text

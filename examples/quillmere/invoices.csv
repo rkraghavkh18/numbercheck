@@ -1,0 +1,52 @@
+invoice_id,invoice_date,customer,plan,region,type,status,seats,amount
+Q-1001,04/02/2026,Alder & Finch,Team,North America,Subscription,Paid,78,45864.00
+Q-1002,04/06/2026,Fernhollow Farms,Starter,Europe,Subscription,Paid,9,3132.00
+Q-1003,04/10/2026,Copperline Freight,Starter,Asia Pacific,Subscription,Paid,14,4872.00
+Q-1004,04/12/2026,Eastlight Optics,Team,North America,Subscription,Paid,62,36456.00
+Q-1005,04/17/2026,Copperline Freight,Enterprise,Asia Pacific,Subscription,Paid,366,346968.00
+Q-1006,04/21/2026,Alder & Finch,Team,Europe,Subscription,Paid,35,20580.00
+Q-1007,04/24/2026,Bluewick Dental,Team,North America,Subscription,Paid,65,38220.00
+Q-1008,04/29/2026,Hollins Pike,Enterprise,Europe,Subscription,Refunded,401,380148.00
+Q-1009,05/01/2026,Copperline Freight,Team,Europe,Subscription,Paid,88,51744.00
+Q-1010,05/06/2026,Greywater Labs,Enterprise,Europe,Subscription,Paid,172,163056.00
+Q-1011,05/11/2026,Lanternworks,Team,North America,Services,Paid,0,11000.00
+Q-1012,05/13/2026,Bluewick Dental,Starter,Europe,Subscription,Paid,5,1740.00
+Q-1013,05/15/2026,Lanternworks,Enterprise,North America,Subscription,Paid,228,216144.00
+Q-1014,05/18/2026,Bluewick Dental,Team,Europe,Subscription,Paid,56,32928.00
+Q-1015,05/22/2026,Hollins Pike,Team,North America,Subscription,Paid,84,49392.00
+Q-1016,05/24/2026,Ivorygate Hotels,Starter,North America,Subscription,Paid,11,3828.00
+Q-1017,05/27/2026,Greywater Labs,Starter,North America,Subscription,Paid,9,3132.00
+Q-1018,06/01/2026,Dunmarrow Press,Starter,North America,Services,Paid,0,16500.00
+Q-1019,06/05/2026,Greywater Labs,Team,Asia Pacific,Subscription,Paid,77,45276.00
+Q-1020,06/10/2026,Eastlight Optics,Team,Europe,Subscription,Paid,40,23520.00
+Q-1021,06/13/2026,Hollins Pike,Team,Europe,Subscription,Paid,81,47628.00
+Q-1022,06/15/2026,Hollins Pike,Enterprise,Europe,Subscription,Refunded,386,365928.00
+Q-1023,06/17/2026,Greywater Labs,Team,North America,Subscription,Paid,37,21756.00
+Q-1024,06/19/2026,Alder & Finch,Starter,North America,Subscription,Refunded,16,5568.00
+Q-1025,06/24/2026,Alder & Finch,Team,North America,Subscription,Paid,59,34692.00
+Q-1026,06/26/2026,Kestrel Yards,Starter,Asia Pacific,Services,Paid,0,11000.00
+Q-1027,06/30/2026,Hollins Pike,Team,North America,Subscription,Paid,52,30576.00
+Q-1028,07/05/2026,Fernhollow Farms,Enterprise,Europe,Services,Refunded,0,10000.00
+Q-1029,07/07/2026,Lanternworks,Starter,North America,Subscription,Paid,14,4872.00
+Q-1030,07/10/2026,Bluewick Dental,Team,North America,Subscription,Paid,36,21168.00
+Q-1031,07/12/2026,Greywater Labs,Team,North America,Subscription,Paid,45,26460.00
+Q-1032,07/16/2026,Greywater Labs,Starter,Europe,Services,Paid,0,12000.00
+Q-1033,07/20/2026,Bluewick Dental,Enterprise,North America,Subscription,Paid,158,149784.00
+Q-1034,07/25/2026,Lanternworks,Team,Europe,Subscription,Paid,52,30576.00
+Q-1035,07/29/2026,Greywater Labs,Starter,North America,Services,Paid,0,4500.00
+Q-1036,08/02/2026,Kestrel Yards,Starter,Asia Pacific,Subscription,Paid,5,1740.00
+Q-1037,08/07/2026,Dunmarrow Press,Team,Europe,Subscription,Paid,25,14700.00
+Q-1038,08/11/2026,Ivorygate Hotels,Team,Asia Pacific,Services,Refunded,0,4500.00
+Q-1039,08/13/2026,Eastlight Optics,Enterprise,North America,Subscription,Paid,190,180120.00
+Q-1040,08/18/2026,Lanternworks,Enterprise,Europe,Subscription,Paid,359,340332.00
+Q-1041,08/21/2026,Lanternworks,Team,North America,Subscription,Paid,63,37044.00
+Q-1042,08/25/2026,Greywater Labs,Starter,North America,Subscription,Paid,19,6612.00
+Q-1043,08/30/2026,Eastlight Optics,Starter,Asia Pacific,Subscription,Paid,19,6612.00
+Q-1044,09/04/2026,Hollins Pike,Starter,Europe,Subscription,Paid,9,3132.00
+Q-1045,09/07/2026,Dunmarrow Press,Enterprise,Asia Pacific,Subscription,Paid,229,217092.00
+Q-1046,09/12/2026,Alder & Finch,Team,North America,Subscription,Paid,59,34692.00
+Q-1047,09/15/2026,Copperline Freight,Team,Europe,Subscription,Paid,71,41748.00
+Q-1048,09/17/2026,Lanternworks,Team,Asia Pacific,Subscription,Paid,27,15876.00
+Q-1049,09/20/2026,Bluewick Dental,Starter,Europe,Subscription,Refunded,10,3480.00
+Q-1050,09/25/2026,Dunmarrow Press,Enterprise,Europe,Subscription,Paid,397,376356.00
+Q-1051,09/29/2026,Fernhollow Farms,Starter,Asia Pacific,Subscription,Paid,7,2436.00

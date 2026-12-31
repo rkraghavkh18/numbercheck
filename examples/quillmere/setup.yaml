@@ -1,0 +1,37 @@
+# The facts about Quillmere Software's reports, and the meanings its finance team agreed on.
+# Quillmere is a made-up company.
+company: Quillmere Software
+fiscal_year_starts: January # the calendar year
+number_style: western # 1,234,567.89
+dates: month_first # 07/14/2026
+amounts:
+  currency: USD
+  scale: units # the data holds dollars, not thousands
+about_within_percent: 3 # "about $73,000" may be off by 3%
+withhold: [customer] # these names are never sent to Claude
+definitions:
+  - name: revenue
+    synonyms: [net revenue, sales]
+    function: sum
+    column: amount
+    filters:
+      - { column: status, op: "!=", values: [Refunded] }
+    confirmed_by: J. Osei, finance
+    confirmed_on: 2026-10-05
+  - name: subscription revenue
+    synonyms: [subscriptions, recurring revenue]
+    function: sum
+    column: amount
+    filters:
+      - { column: type, op: "=", values: [Subscription] }
+      - { column: status, op: "!=", values: [Refunded] }
+    confirmed_by: J. Osei, finance
+    confirmed_on: 2026-10-05
+  - name: seats sold
+    synonyms: [seats]
+    function: sum
+    column: seats
+    filters:
+      - { column: status, op: "!=", values: [Refunded] }
+    confirmed_by: J. Osei, finance
+    confirmed_on: 2026-10-05

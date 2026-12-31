@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from collections.abc import Iterable
 from typing import NamedTuple
 
@@ -41,8 +42,62 @@ def escape(text: str) -> str:
     return _TAG.sub("‹", text)
 
 
-def quoted(text: str) -> str:
-    return escape(json.dumps(text, ensure_ascii=False))
+class Cover:
+    """Hides the report's own figures where they also stand in the data: in a column name, or in
+    a category such as "net sales were 45,652,500". Size words and separators don't matter, so
+    45652500 is covered when the report says 4.57 crore."""
+
+    _NUMBER = re.compile(r"\d(?:[\d.,'’\u00a0\u202f]*\d)?")
+    _SIGN = re.compile(r"[₹$€£¥]\s*$|\b(?:Rs|INR|USD|EUR|GBP)\.?\s*$", re.IGNORECASE)
+    _UNIT = re.compile(
+        r"\s*(?:%|per\s?cent|percent|crores?\b|lakhs?\b|[mb]illion\b|thousand\b|cr\b|points\b|bps\b)",
+        re.IGNORECASE,
+    )
+
+    def __init__(self, figures: Iterable[Figure] = ()) -> None:
+        printed = [m.group() for f in figures for m in self._NUMBER.finditer(f.text)]
+        self.all = {self._digits(x) for x in printed} - {""}
+        self.long = {self._digits(x) for x in printed if self._length(x) >= 3} - {""}
+
+    @staticmethod
+    def _length(text: str) -> int:
+        return sum(c.isdecimal() for c in text)
+
+    @staticmethod
+    def _digits(text: str) -> str:
+        """The digits that matter: the same for 4.57, 45,70,000 and 0.0457."""
+        return "".join(str(unicodedata.digit(c)) for c in text if c.isdecimal()).strip("0")
+
+    def _known(self, text: str, start: int, end: int) -> bool:
+        number = text[start:end]
+        digits = self._digits(number)
+        if digits in self.all and (self._SIGN.search(text[:start]) or self._UNIT.match(text, end)):
+            return True
+        if self._length(number) < 3:
+            return False  # as in "Q2" or "size 10"
+        if digits in self.long:
+            return True
+        if re.fullmatch(r"(?:19|20)\d\d", number):
+            return False  # a year can look like a figure that was rounded
+        for size in range(3, len(digits)):
+            down = int(digits[:size])
+            if {str(down).strip("0"), str(down + 1).strip("0")} & self.long:
+                return True
+        return False
+
+    def hide(self, text: str) -> str:
+        """Text from the data as Claude may see it."""
+        text = visible(text)
+        out, at = "", 0
+        for m in self._NUMBER.finditer(text):
+            if self._known(text, m.start(), m.end()):
+                out += escape(text[at : m.start()])
+                out += (" " if out.endswith("[") else "") + HIDDEN
+                at = m.end()
+        return out + _spaced(out, escape(text[at:]))
+
+    def quoted(self, text: str) -> str:
+        return self.hide(json.dumps(text, ensure_ascii=False))
 
 
 def marker(f: Figure) -> str:
@@ -258,7 +313,9 @@ def _short_list(table: Table, column: Column) -> bool:
     )
 
 
-def _describe(calc: Calculator, table: Table, column: Column, withheld: bool) -> ColumnView:
+def _describe(
+    calc: Calculator, table: Table, column: Column, withheld: bool, cover: Cover
+) -> ColumnView:
     listed = False
     can = False
     if column.personal:
@@ -283,7 +340,7 @@ def _describe(calc: Calculator, table: Table, column: Column, withheld: bool) ->
         listed = can and not withheld
         text = "text"
         if listed:
-            text += ", one of: " + ", ".join(quoted(v) for v in column.values)
+            text += ", one of: " + ", ".join(cover.quoted(v) for v in column.values)
         elif can:
             text += ", its values are withheld"
         else:
@@ -293,35 +350,43 @@ def _describe(calc: Calculator, table: Table, column: Column, withheld: bool) ->
     )
 
 
-def column_views(calc: Calculator, withheld: set[tuple[str, str]]) -> list[ColumnView]:
+def column_views(
+    calc: Calculator, withheld: set[tuple[str, str]], cover: Cover
+) -> list[ColumnView]:
     return [
-        _describe(calc, t, c, (t.name, c.name) in withheld or ("", c.name) in withheld)
+        _describe(calc, t, c, (t.name, c.name) in withheld or ("", c.name) in withheld, cover)
         for t in calc.tables.values()
         for c in t.columns
     ]
 
 
-def describe_data(calc: Calculator, setup: Setup, withheld: set[tuple[str, str]]) -> str:
+def describe_data(
+    calc: Calculator, setup: Setup, withheld: set[tuple[str, str]], cover: Cover
+) -> str:
     lines: list[str] = []
-    views = column_views(calc, withheld)
+    views = column_views(calc, withheld, cover)
     for table in calc.tables.values():
-        lines.append(f"Table {quoted(table.name)}")
-        lines += [f"- {quoted(v.name)}: {v.described}" for v in views if v.table == table.name]
+        lines.append(f"Table {cover.quoted(table.name)}")
+        lines += [
+            f"- {cover.quoted(v.name)}: {v.described}" for v in views if v.table == table.name
+        ]
         lines.append("")
     if setup.fiscal_year_starts is None:
         lines.append("Fiscal year: its first month is not known. Use FY codes all the same.")
     else:
         lines.append(f"Fiscal year: FY2027 is {show(read_period('FY2027', setup))}.")
-    if known := agreed_terms(calc, setup, withheld):
+    if known := agreed_terms(calc, setup, withheld, cover):
         lines += ["", "Agreed terms. Where the report means one of these, give the part its name as "
                   "the term and use its meaning:", *known]  # fmt: skip
     return "\n".join(lines).strip()
 
 
-def agreed_terms(calc: Calculator, setup: Setup, withheld: set[tuple[str, str]]) -> list[str]:
+def agreed_terms(
+    calc: Calculator, setup: Setup, withheld: set[tuple[str, str]], cover: Cover
+) -> list[str]:
     """The meanings from setup.yaml. A value is only written out when that column's values are
     sent anyway, so neither a withheld value nor a limit can get out this way."""
-    sent = {v.name for v in column_views(calc, withheld) if v.values_sent}
+    sent = {v.name for v in column_views(calc, withheld, cover) if v.values_sent}
     listed = {
         c.name: set(c.values) for t in calc.tables.values() for c in t.columns if c.name in sent
     }
@@ -333,11 +398,12 @@ def agreed_terms(calc: Calculator, setup: Setup, withheld: set[tuple[str, str]])
                 v if v in listed.get(f.column, set()) else "(a value that is not shown)"
                 for v in f.values
             ]
-        words = f" (also {', '.join(quoted(s) for s in d.synonyms)})" if d.synonyms else ""
-        where = f" in table {quoted(d.table)}" if d.table else ""
+        words = f" (also {', '.join(cover.quoted(s) for s in d.synonyms)})" if d.synonyms else ""
+        where = f" in table {cover.quoted(d.table)}" if d.table else ""
         part.table = ""
         out.append(
-            f"- {quoted(d.name)}{words}{where}: {escape(one_line(part_text(part, setup, str), 500))}"
+            f"- {cover.quoted(d.name)}{words}{where}: "
+            f"{cover.hide(one_line(part_text(part, setup, str), 500))}"
         )
     return out
 
@@ -371,9 +437,9 @@ class Request(BaseModel):
 
 class Names:
     """Turns the names and values Claude saw back into the real ones. They differ only when a
-    name holds something that had to be escaped."""
+    name holds something that had to be escaped or hidden."""
 
-    def __init__(self, tables: dict[str, Table]) -> None:
+    def __init__(self, tables: dict[str, Table], cover: Cover) -> None:
         names = [
             text
             for t in tables.values()
@@ -382,7 +448,7 @@ class Names:
         known = set(names)
         self._real: dict[str, str] = {}
         for text in names:
-            seen = escape(text)
+            seen = cover.hide(text)
             if seen != text:
                 clash = seen in known or self._real.get(seen, text) != text
                 self._real[seen] = "(two names look the same)" if clash else text

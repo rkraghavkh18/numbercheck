@@ -48,7 +48,7 @@
 <ul class="checks">
 {% for job in checks %}
 <li><a href="/checks/{{ job.id }}">{{ job.report_name|clean }}</a>
-<span class="hint">{{ job.created[:10] }}{% if job.example %} · example{% endif %} · {% if job.answers %}{{ "read by Claude Code" if job.source == "Claude Code" else "finished" }}{% else %}not sent yet{% endif %}</span>
+<span class="hint">{{ job.created|when }}{% if job.example %} · example{% endif %} · {% if job.answers %}{{ "read by Claude Code" if job.source == "Claude Code" else "finished" }}{% else %}not sent yet{% endif %}</span>
 <button type="button" class="quiet" hx-post="/checks/{{ job.id }}/delete" hx-confirm="Delete this check and its copies of the files? Your own files stay.">Delete<span class="vh"> {{ job.report_name|clean }}</span></button></li>
 {% endfor %}
 </ul>
@@ -56,6 +56,6 @@
 {% else %}
 <p class="hint">None yet.</p>
 {% endif %}
-<p class="hint">Each check is kept in a folder only you can open, and deleted after {{ KEEP_DAYS }} days.</p>
+<p class="hint">Each check is kept in a folder only you can open, and deleted after {{ keep_days }} day{{ "s" if keep_days != 1 }}.</p>
 </div>
 {% endblock %}

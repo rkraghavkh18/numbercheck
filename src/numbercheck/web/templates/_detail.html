@@ -3,14 +3,14 @@
 <p class="row between">{{ m.verdict_tag(f.verdict) }}<span class="hint">{{ f.id }}</span></p>
 <h2 tabindex="-1" id="detail-title">{{ f.headline|clean }}</h2>
 {% if f.changed_after_result %}<p class="flag">Changed after the result was shown</p>{% endif %}
-{% if mark.overruled %}<p class="flag">Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at[:10] }}: {{ mark.overruled|clean }}</p>{% endif %}
+{% if mark.overruled %}<p class="flag">Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}: {{ mark.overruled|clean }}</p>{% endif %}
 <dl class="pair">
 <div><dt>In the report</dt><dd>{{ f.text|clean }}</dd></div>
 <div><dt>From the data</dt><dd>{% if f.right %}{{ f.right|clean }}{% if f.recalculated and f.recalculated != f.right %}<small>exactly {{ f.recalculated|clean }}</small>{% endif %}{% else %}<span class="hint">no figure</span>{% endif %}</dd></div>
 </dl>
 {% if f.cause %}<p><strong>Likely cause:</strong> {{ f.cause|clean }}.</p>{% endif %}
 {% for reason in f.reasons if reason not in f.headline %}<p>{{ reason|clean }}</p>{% endfor %}
-{% if sentence %}<blockquote>{{ sentence|clean }}</blockquote>{% endif %}
+{% if f.sentence %}<blockquote>{{ f.sentence|clean }}</blockquote>{% endif %}
 {% if f.explanation %}<h3>How it was worked out</h3>
 <p class="how">{{ f.explanation|clean }}</p>
 {% for name, term in parts %}
@@ -25,7 +25,7 @@
 {% if f.verdict in ("wrong", "check") and f.fix %}<button type="button" class="primary" data-copy="{{ f.fix|clean }}">Copy {{ f.fix|clean }}</button>{% endif %}
 <form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/reviewed" hx-target="#detail"><input type="hidden" name="done" value="{{ "false" if mark.reviewed_by else "true" }}"><button type="submit" id="reviewed" aria-pressed="{{ "true" if mark.reviewed_by else "false" }}">{{ "Reviewed" if mark.reviewed_by else "Mark as reviewed" }}</button></form>
 </div>
-{% if mark.reviewed_by %}<p class="hint">Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at[:10] }}.</p>{% endif %}
+{% if mark.reviewed_by %}<p class="hint">Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at|when }}.</p>{% endif %}
 {% if mark.overruled %}
 <form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail"><input type="hidden" name="undo" value="true"><button type="submit" id="overrule">Take the overruling back</button></form>
 {% else %}

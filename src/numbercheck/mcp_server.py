@@ -166,7 +166,7 @@ def start_check(
         parts=len(prepared.request.parts),
         please_ask_the_user=[q.text for q in check.questions()],
         not_read=check.not_read,
-        notices=check.notices,
+        notices=prepared.notices,
     )
 
 

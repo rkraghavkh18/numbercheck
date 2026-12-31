@@ -12,6 +12,7 @@ from collections import Counter
 from typing import Any
 
 from .document import Report, ReportBuilder
+from .recipe import one_line
 from .xml_parts import Package, attr, child, local, switched_on
 
 _SUPER = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
@@ -49,6 +50,8 @@ class _Word:
         self.heading_styles: dict[str, int] = {}
         self.contents_styles: set[str] = set()
         self.in_contents = False
+        self.on_paper = False  # directly on the page, not on the colour of a cell or a shape
+        self.unseen: list[str] = []
         self.styles()
 
     def styles(self) -> None:
@@ -100,6 +103,16 @@ class _Word:
             return True
         return paragraph_hidden
 
+    def hard_to_see(self, properties: Any) -> bool:
+        """White on the white page, or too small to read. Instructions meant for a program and
+        not for the reader are often written like this."""
+        found = {local(p): (attr(p, "val") or "") for p in properties}
+        colour = found.get("color", "")
+        white = re.fullmatch(r"(?:[Ff][0-9A-Fa-f]){3}", colour) is not None
+        size = found.get("sz", "")
+        tiny = size.isdigit() and int(size) <= 4  # in half points
+        return (white and "shd" not in found and "highlight" not in found) or tiny
+
     def run_text(self, run: Any, hidden: bool) -> str:
         parts: list[str] = []
         properties = child(run, "rPr")
@@ -139,6 +152,9 @@ class _Word:
         if hidden and text.strip():
             self.skipped["hidden"] += 1
             return ""
+        if self.on_paper and text.strip() and properties is not None:
+            if self.hard_to_see(properties):
+                self.unseen.append(text.strip())
         return text
 
     def field(self, kind: str) -> None:
@@ -220,6 +236,8 @@ class _Word:
             level = self.heading_styles.get(sid, 0)
             hidden = sid in self.hidden_styles
             contents = sid in self.contents_styles
+            if child(properties, "shd") is not None:
+                self.on_paper = False
             outline = child(properties, "outlineLvl")
             if outline is not None and (value := attr(outline, "val") or "").isdigit():
                 level = int(value) + 1 if int(value) < 9 else 0
@@ -241,7 +259,9 @@ class _Word:
         for item in node:
             kind = local(item)
             if kind == "p":
+                self.on_paper = not where.endswith("text box")
                 text, level, listed = self.paragraph(item)
+                self.on_paper = False
                 name = "heading" if level else "item" if listed else "paragraph"
                 self.out.block(name, text, level, where)  # type: ignore[arg-type]
                 self.read_boxes(where)
@@ -378,6 +398,13 @@ def read_word(name: str, content: bytes) -> Report:
         notices.append(
             "This file has tracked changes. Insertions were read as part of the text and "
             "deletions as gone."
+        )
+    if word.unseen:
+        n = len(word.unseen)
+        notices.append(
+            f"{n} piece{'s' if n > 1 else ''} of text {'are' if n > 1 else 'is'} white or tiny, so "
+            f"a reader may not see {'them. They were' if n > 1 else 'it. It was'} read like the rest: "
+            f"“{one_line(' / '.join(word.unseen), 200)}”"
         )
     return Report(
         name=name,

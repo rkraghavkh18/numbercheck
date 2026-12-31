@@ -34,13 +34,18 @@ def part(
 
 
 def net(*filters: dict[str, Any]) -> dict[str, Any]:
-    return part("sum", "net_amount", PAID, *filters)
+    return part("sum", "net_amount", PAID, *filters, term="net sales")
 
 
 def margin(period: str) -> dict[str, Any]:
     return part(
-        "sum", "net_amount", PAID, when(period), combine="minus", other_column="cost_amount"
-    )
+        "sum", "net_amount", PAID, when(period), combine="minus", other_column="cost_amount",
+        term="gross margin",
+    )  # fmt: skip
+
+
+def units(period: str) -> dict[str, Any]:
+    return part("sum", "units", PAID, when(period), term="units sold")
 
 
 def recipe(id: str, formula: str | None, *parts: dict[str, Any], **more: Any) -> Recipe:
@@ -85,18 +90,15 @@ def recipes() -> list[Recipe]:
             **up("improved"),
         ),
         recipe("n12", "ratio", margin(Q2), net(when(Q2))),
-        recipe("n13", "value", part("sum", "units", PAID, when(Q2))),
-        recipe(
-            "n14", "change", part("sum", "units", PAID, when(Q2)),
-            part("sum", "units", PAID, when(Q1)), **down("down"),
-        ),
-        recipe("n15", "value", part("sum", "units", PAID, when(Q1))),
+        recipe("n13", "value", units(Q2)),
+        recipe("n14", "change", units(Q2), units(Q1), **down("down")),
+        recipe("n15", "value", units(Q1)),
         recipe("n16", None, status="condition", reason="The limit for the large invoices."),
         recipe("n17", "ratio", net(when(Q2), big), net(when(Q2))),
-        recipe("n18", "value", part("avg", "net_amount", PAID, when(Q2))),
-        recipe("n19", "value", part("count_rows", None, cancelled, when(Q2))),
-        recipe("n20", "value", part("count_rows", None, when(Q2))),
-        recipe("n21", "value", part("sum", "net_amount", cancelled, when(Q2))),
+        recipe("n18", "value", part("avg", "net_amount", PAID, when(Q2), term="paid invoice")),
+        recipe("n19", "value", part("count_rows", None, cancelled, when(Q2), term="invoices")),
+        recipe("n20", "value", part("count_rows", None, when(Q2), term="invoices")),
+        recipe("n21", "value", part("sum", "net_amount", cancelled, when(Q2), term="cancelled invoices")),
         recipe("n22", "value", net(when("2026-08"))),
         recipe("n23", None, status="not_in_data", reason="The data does not hold customer satisfaction."),
     ]  # fmt: skip

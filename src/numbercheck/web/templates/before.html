@@ -7,6 +7,8 @@
 {% if job.problem %}<div class="notice bad"><p><strong>The last try did not finish.</strong> {{ job.problem|clean }} Your files are safe, and you can send it again.</p></div>{% endif %}
 {% if check.not_read %}<div class="notice"><p><strong>Not read:</strong> {{ check.not_read|join("; ")|clean }}.</p></div>{% endif %}
 
+{% if notices %}<details class="box"><summary><h2>Notes on the files</h2> <span class="count">{{ notices|length }}</span></summary>
+<ul>{% for x in notices %}<li>{{ x|clean }}</li>{% endfor %}</ul></details>{% endif %}
 <details class="box"{% if questions %} open{% endif %}>
 <summary><h2>Facts about this report</h2>{% if questions %} <span class="count">{{ questions|length }} open</span>{% endif %}</summary>
 {% if questions %}<p>The files don't say these, and NumberCheck doesn't guess. Without them, the figures they matter for can't be Correct.</p>
@@ -23,6 +25,8 @@
 <select id="dates" name="dates"><option value="">Not needed or not known</option><option value="day_first"{% if s.dates == "day_first" %} selected{% endif %}>day first (3 April)</option><option value="month_first"{% if s.dates == "month_first" %} selected{% endif %}>month first (4 March)</option></select></div>
 <div class="field"><label for="style">Large numbers are written</label>
 <select id="style" name="number_style"><option value="western"{% if s.style == "western" %} selected{% endif %}>12,345,678.90</option><option value="indian"{% if s.style == "indian" %} selected{% endif %}>1,23,45,678.90</option><option value="european"{% if s.style == "european" %} selected{% endif %}>12.345.678,90</option></select></div>
+<div class="field"><label for="about">“About” and “nearly” allow up to</label>
+<select id="about" name="about">{% for x in abouts %}<option value="{{ x }}"{% if s.about_within_percent == x %} selected{% endif %}>{{ x }}% difference</option>{% endfor %}</select></div>
 <div class="field"><button type="submit">Save the facts</button></div>
 </form>
 </details>

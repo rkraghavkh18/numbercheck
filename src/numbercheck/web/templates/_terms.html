@@ -8,8 +8,8 @@
 <p><strong>{{ t.name|clean }}</strong>: {{ meaning(t.meaning)|clean }}{% if many_tables %} <span class="hint">({{ t.first.table|clean }})</span>{% endif %}.
 <span class="hint">{{ t.figures|length }} figure{{ "s" if t.figures|length != 1 }}</span></p>
 {% if t.two_meanings %}<p class="flag">The same words were read in more than one way.</p>{% endif %}
-{% if t.decision %}<p class="hint">{{ "Changed" if t.decision.changed else "Confirmed" }} by {{ t.decision.meaning.confirmed_by|clean }}, {{ t.decision.meaning.confirmed_on }}.{% if t.decision.changed %} It was read as: {{ meaning(t.first)|clean }}.{% endif %}</p>
-{% elif t.from_setup %}<p class="hint">Agreed in the setup file{% if t.from_setup.confirmed_by %} by {{ t.from_setup.confirmed_by|clean }}, {{ t.from_setup.confirmed_on|clean }}{% endif %}.</p>{% endif %}
+{% if t.decision %}<p class="hint">{{ "Changed" if t.decision.changed else "Confirmed" }} by {{ t.decision.meaning.confirmed_by|clean }}, {{ t.decision.meaning.confirmed_on|when }}.{% if t.decision.changed %} It was read as: {{ meaning(t.first)|clean }}.{% endif %}</p>
+{% elif t.from_setup %}<p class="hint">Agreed in the setup file{% if t.from_setup.confirmed_by %} by {{ t.from_setup.confirmed_by|clean }}, {{ t.from_setup.confirmed_on|when }}{% endif %}.</p>{% endif %}
 <p class="row">
 {% if t.decision %}<button type="button" id="right-{{ t.key }}" hx-post="/checks/{{ job.id }}/terms/{{ t.key }}/undo" hx-target="#main" hx-select="#main" hx-swap="outerHTML">Undo<span class="vh"> for {{ t.name|clean }}</span></button>
 {% elif not t.from_setup %}<button type="button" id="right-{{ t.key }}" hx-post="/checks/{{ job.id }}/terms/{{ t.key }}/right" hx-target="#main" hx-select="#main" hx-swap="outerHTML">Right<span class="vh">: {{ t.name|clean }}</span></button>{% endif %}
@@ -19,6 +19,7 @@
 </li>
 {% endfor %}
 </ul>
+{% if terms|selectattr("decision")|list %}<p>What you confirmed can be used from the start next time: take the setup file under <a href="#export">Export</a>.</p>{% endif %}
 <form class="row" hx-post="/checks/{{ job.id }}/reviewer" hx-target="#main" hx-select="#main" hx-swap="outerHTML">
 <label for="reviewer">Decisions are signed as</label> <input id="reviewer" name="name" value="{{ reviewer|clean }}" maxlength="80" autocomplete="name"> <button type="submit" id="sign">Save the name</button></form>
 </details>

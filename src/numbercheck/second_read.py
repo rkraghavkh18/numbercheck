@@ -7,14 +7,13 @@ only take Correct away; nothing here can give it.
 from __future__ import annotations
 
 import hashlib
-import re
 import secrets
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import limits
-from .blind import Mask, definitions, escape, marker, title
+from .blind import Cover, Mask, definitions, marker, title
 from .document import Span
 from .engine import Check
 from .explain import reading_text
@@ -65,7 +64,7 @@ class SecondRequest(BaseModel):
 
 
 def second_request(
-    check: Check, mask: Mask, recipes: list[Recipe], agreed: list[str]
+    check: Check, mask: Mask, recipes: list[Recipe], agreed: list[str], cover: Cover
 ) -> SecondRequest:
     report = check.report
 
@@ -78,8 +77,8 @@ def second_request(
     def ref(id: str) -> str:
         return f"{place}{id}{place}"
 
-    def shown(m: re.Match[str]) -> str:
-        f = check.figures.get(m.group(1))
+    def shown(id: str) -> str:
+        f = check.figures.get(id)
         return mask.text(f.start, f.end) if f else "an unknown number"
 
     out = []
@@ -97,8 +96,9 @@ def second_request(
             )
         else:
             sentence = hidden(f.sentence)
-        calculation = escape(reading_text(recipe, check.setup, ref))
-        calculation = re.sub(f"{place}(.*?){place}", shown, calculation)
+        # every second piece is the id of a hidden number, between two of the placeholders
+        pieces = reading_text(recipe, check.setup, ref).split(place)
+        calculation = "".join(shown(x) if i % 2 else cover.hide(x) for i, x in enumerate(pieces))
         out.append(
             Question(
                 id=f.id,

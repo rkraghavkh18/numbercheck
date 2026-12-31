@@ -35,7 +35,7 @@ from .judge import (
     rounds_to,
 )
 from .numerals import SCALE_LABELS, same_currency
-from .recipe import Reading, Recipe, Ref
+from .recipe import Reading, Recipe, Ref, one_line
 from .setup_file import Setup
 from .store import Store
 from .worker import read_data, read_report
@@ -72,6 +72,7 @@ class FigureResult(BaseModel):
     id: str
     verdict: Verdict
     text: str  # as printed, with the unit its table gives
+    sentence: str = ""  # where it stands: the sentence, or the row and the column of its table
     headline: str
     reasons: list[str] = []  # why it is not Correct
     recalculated: str = ""
@@ -328,6 +329,16 @@ class _Evaluator:
     def printed(self, f: Figure) -> str:
         return with_unit(f, re.sub(r"[*_`]", "", f.text))
 
+    def place(self, f: Figure) -> str:
+        if f.row < 0:
+            return one_line(self.check.sentence(f), 400)
+        return one_line(" · ".join(x for x in (f.row_label, f.column_header) if x), 400)
+
+    def start(self, f: Figure) -> FigureResult:
+        return FigureResult(
+            id=f.id, verdict="unchecked", text=self.printed(f), sentence=self.place(f), headline=""
+        )
+
     def ref_text(self, ref: str) -> str:
         f = self.check.figures.get(ref)
         return self.printed(f) if f else ref
@@ -441,7 +452,7 @@ class _Evaluator:
     # one number
 
     def figure(self, f: Figure) -> FigureResult:
-        out = FigureResult(id=f.id, verdict="unchecked", text=self.printed(f), headline="")
+        out = self.start(f)
         if f.value is None:
             return self._unchecked(out, f.problem or "The number could not be read.")
         recipe = self.recipes.get(f.id)
@@ -604,9 +615,10 @@ class _Evaluator:
         results = []
         for f in self.check.findings.figures:
             if f.id in cycle:
-                out = FigureResult(id=f.id, verdict="unchecked", text=self.printed(f), headline="")
                 results.append(
-                    self._unchecked(out, "The calculations point at each other in a circle.")
+                    self._unchecked(
+                        self.start(f), "The calculations point at each other in a circle."
+                    )
                 )
                 continue
             results.append(self.figure(f))

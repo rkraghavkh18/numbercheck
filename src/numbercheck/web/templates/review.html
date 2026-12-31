@@ -6,6 +6,7 @@
 <nav aria-label="This check">
 <a href="#terms">Terms</a>
 <a href="#more">Notes</a>
+<a href="#export">Export</a>
 <button type="button" class="quiet" data-help>Keys</button>
 </nav>
 {% endblock %}
@@ -35,26 +36,8 @@
 <button type="button" data-filter="all" aria-pressed="false">All <span class="count">{{ s.total }}</span></button>
 </div>
 {% include "_terms.html" %}
-<article class="paper kind-{{ report_kind }}" aria-label="The report, with every number marked">
-{% for group in blocks %}
-{% if group[0].kind == "item" %}
-<ul>
-{% for b in group %}<li>{{ m.runs(b.runs, figures, marks) }}</li>
-{% endfor %}
-</ul>
-{% else %}{% set b = group[0] %}
-{% if b.where %}<p class="where">{{ b.where }}</p>{% endif %}
-{% if b.kind == "heading" %}<h{{ [b.level + 1, 6]|min }}>{{ m.runs(b.runs, figures, marks) }}</h{{ [b.level + 1, 6]|min }}>
-{% elif b.kind == "table" %}
-<div class="scroll" tabindex="0" role="region" aria-label="Table {{ loop.index }}"><table>
-{% for row in b.rows %}<tr>{% for c in row %}{% if c.header %}<th scope="{{ c.header }}"{% if c.number %} class="num"{% endif %}>{{ m.runs(c.runs, figures, marks) }}</th>{% else %}<td{% if c.number %} class="num"{% endif %}>{{ m.runs(c.runs, figures, marks) }}</td>{% endif %}{% endfor %}</tr>
-{% endfor %}
-</table></div>
-{% else %}<p>{{ m.runs(b.runs, figures, marks) }}</p>
-{% endif %}
-{% endif %}
-{% endfor %}
-</article>
+{% with link = False %}{% include "_paper.html" %}{% endwith %}
+{% include "_export.html" %}
 {% include "_more.html" %}
 </div>
 <aside id="panel" aria-label="Numbers">

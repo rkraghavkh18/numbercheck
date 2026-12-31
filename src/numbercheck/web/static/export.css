@@ -1,0 +1,43 @@
+/* The exported report, on top of app.css. It has no scripts, so everything is open. */
+.export main { max-width: 60rem; margin-inline: auto; }
+.export main > h2 { margin-top: 2.25rem; }
+.export .n { display: inline-block; max-width: 100%; text-decoration: none; }
+.export .num .n { max-width: none; white-space: nowrap; }
+.export .paper > *, .export .list li { content-visibility: visible; }
+.entry { border-top: 1px solid var(--line); padding: .9rem 0 .2rem; break-inside: avoid; }
+.entry h3 { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
+.entry .p { font-family: var(--serif); font-size: 1.125rem; overflow-wrap: anywhere; }
+.entry p, .entry blockquote { max-width: 46rem; margin-bottom: .5rem; overflow-wrap: anywhere; }
+.entry .tag { align-self: center; }
+.entry:target, tr:target { background: var(--tint); box-shadow: 0 0 0 .5rem var(--tint); }
+.n:target { background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.all { width: 100%; font-size: .9375rem; }
+.all th, .all td { text-align: left; vertical-align: top; font-weight: 400; padding: .4rem 1.1rem .4rem 0; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.all thead th { color: var(--soft); }
+.all td:last-child { overflow-wrap: anywhere; padding-right: 0; }
+.all .tag { white-space: nowrap; }
+@media print, (min-width: 40.01rem) { .all td:nth-child(2) { min-width: 7.5em; } }
+@media screen and (max-width: 40rem) {
+  .all thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .all tbody { display: block; }
+  .all tr { display: flex; flex-wrap: wrap; gap: .1rem .75rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+  .all th, .all td { display: block; border: 0; padding: 0; min-width: 0; max-width: 100%; }
+  .all td:last-child { flex-basis: 100%; }
+}
+@page { margin: 16mm 15mm; }
+@media print {
+  :root {
+    color-scheme: light;
+    --page: #fff; --paper: #fff; --ink: #000; --soft: #444; --line: #bbb; --edge: #888; --accent: #1b3a68; --tint: #fff;
+    --wrong: #a01a14; --check: #6b4200; --unchecked: #4a4d54; --correct: #1d5231; --limit: #33506f; --wrong-tint: #fff;
+  }
+  html { font-size: 10pt; }
+  .export main { max-width: none; padding: 0; }
+  .paper { border: 0; padding: 0; line-height: 1.8; }
+  .n .i, .tag .i { print-color-adjust: exact; }
+  .scroll { overflow: visible; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { break-after: avoid; }
+  tr, li, .about div { break-inside: avoid; }
+  thead { display: table-header-group; }
+}

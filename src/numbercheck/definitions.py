@@ -11,9 +11,9 @@ import hashlib
 import json
 import re
 from collections.abc import Callable
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from .data_model import Table
 from .recipe import Filter, Function, Operator, Part, Reading, Recipe, Ref, one_line, parse_period
@@ -27,6 +27,15 @@ class DefinitionFilter(BaseModel):
     column: str
     op: Operator
     values: list[str]
+
+    @field_validator("values", mode="before")
+    @classmethod
+    def _as_text(cls, given: Any) -> Any:
+        if not isinstance(given, list):
+            return given
+        if any(isinstance(v, bool) or v is None for v in given):  # YAML turns No into false
+            raise ValueError("put values such as Yes, No, on or null in quotes")
+        return [str(v) if isinstance(v, int) else v for v in given]
 
 
 class Definition(BaseModel):

@@ -231,6 +231,9 @@ legend { font-weight: 600; padding: 0; margin-bottom: .3rem; }
 .condition > * { flex: 1 1 9rem; min-width: 0; }
 .condition textarea { min-height: 2.25rem; }
 .columns2 { columns: 16rem 2; padding-left: 1.1rem; }
+.exports { list-style: none; padding: 0; }
+.exports li { display: grid; grid-template-columns: 8rem 1fr; gap: .25rem 1rem; align-items: center; margin-bottom: .6rem; }
+.exports .button { justify-content: center; }
 .about div { margin-bottom: .6rem; } .about dt { color: var(--soft); font-size: .875rem; } .about dd { margin: 0; overflow-wrap: anywhere; }
 .keys div { display: flex; gap: 1rem; align-items: baseline; margin-bottom: .4rem; } .keys dt { min-width: 4rem; } .keys dd { margin: 0; }
 dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--edge); border-radius: 10px; padding: 1.5rem; max-width: min(28rem, calc(100vw - 2rem)); }

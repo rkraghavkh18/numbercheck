@@ -1,0 +1,21 @@
+{% import "_macros.html" as m with context %}
+<article class="paper kind-{{ report_kind }}" aria-label="The report, with every number marked">
+{% for group in blocks %}
+{% if group[0].kind == "item" %}
+<ul>
+{% for b in group %}<li>{{ m.runs(b.runs, figures, marks, link) }}</li>
+{% endfor %}
+</ul>
+{% else %}{% set b = group[0] %}
+{% if b.where %}<p class="where">{{ b.where }}</p>{% endif %}
+{% if b.kind == "heading" %}<h{{ [b.level + 1, 6]|min }}>{{ m.runs(b.runs, figures, marks, link) }}</h{{ [b.level + 1, 6]|min }}>
+{% elif b.kind == "table" %}
+<div class="scroll" tabindex="0" role="region" aria-label="Table {{ loop.index }}"><table>
+{% for row in b.rows %}<tr>{% for c in row %}{% if c.header %}<th scope="{{ c.header }}"{% if c.number %} class="num"{% endif %}>{{ m.runs(c.runs, figures, marks, link) }}</th>{% else %}<td{% if c.number %} class="num"{% endif %}>{{ m.runs(c.runs, figures, marks, link) }}</td>{% endif %}{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% else %}<p>{{ m.runs(b.runs, figures, marks, link) }}</p>
+{% endif %}
+{% endif %}
+{% endfor %}
+</article>

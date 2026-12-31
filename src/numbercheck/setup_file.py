@@ -136,6 +136,14 @@ class _NoAliases(yaml.SafeLoader):
         return super().construct_mapping(node, deep=deep)
 
 
+def _as_written(loader: _NoAliases, node: yaml.ScalarNode) -> str:
+    return str(node.value)
+
+
+for _tag in ("float", "timestamp", "value"):  # 2.5, 2026-10-05 and a plain = stay as written
+    _NoAliases.add_constructor(f"tag:yaml.org,2002:{_tag}", _as_written)
+
+
 def read_setup(content: bytes) -> Setup:
     if len(content) > limits.SETUP_BYTES:
         raise SetupError("The setup file is too large.")
@@ -164,10 +172,22 @@ def read_setup(content: bytes) -> Setup:
         raise SetupError(f"Setup file, {name}: {message}.") from exc
 
 
+class _Dumper(yaml.SafeDumper):
+    pass
+
+
+_Dumper.add_representer(
+    Decimal, lambda dumper, v: dumper.represent_scalar("tag:yaml.org,2002:float", f"{v:f}")
+)
+
+
 def write_setup(setup: Setup) -> bytes:
     """The setup as a setup.yaml that can be read again. Only what was set is written."""
     raw = setup.model_dump(mode="json", exclude_defaults=True)
     if setup.fiscal_year_starts:
         raw["fiscal_year_starts"] = _MONTHS[setup.fiscal_year_starts - 1].capitalize()
-    text = yaml.safe_dump(raw, allow_unicode=True, sort_keys=False, width=100)
+    if (about := raw.get("about_within_percent")) is not None:
+        exact = Decimal(about)
+        raw["about_within_percent"] = int(exact) if exact == exact.to_integral() else exact
+    text = yaml.dump(raw, Dumper=_Dumper, allow_unicode=True, sort_keys=False, width=100)
     return b"# Facts and agreed meanings for NumberCheck.\n" + text.encode()

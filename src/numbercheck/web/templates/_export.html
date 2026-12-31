@@ -1,0 +1,10 @@
+<section id="export" class="box" aria-labelledby="export-title">
+<h2 id="export-title" tabindex="-1">Export</h2>
+<p>Each file says what was checked, by whom and when, what was overruled and what was not read.</p>
+<ul class="exports">
+<li><a class="button" href="/checks/{{ job.id }}/export/html" download>Report</a> <span>The marked report with every number and its reason, as one web page. It prints well.</span></li>
+<li><a class="button" href="/checks/{{ job.id }}/export/csv" download>Table</a> <span>One row for each number, as a CSV file for a spreadsheet.</span></li>
+<li><a class="button" href="/checks/{{ job.id }}/export/json" download>Full record</a> <span>Everything as JSON. With it and the same files, <code>numbercheck recheck</code> works it all out again without Claude.</span></li>
+<li><a class="button" href="/checks/{{ job.id }}/setup.yaml" download>Setup file</a> <span>{% set n = terms|selectattr("decision")|list|length %}The facts, the held-back columns and {{ "the " ~ n ~ " meaning" ~ ("s" if n != 1) ~ " you confirmed" if n else "any meanings you confirm" }}, for next month's report.</span></li>
+</ul>
+</section>

@@ -28,7 +28,7 @@ from .review import Review
 from .run import Answers, CheckResult, Prepared, finish, now, prepare
 from .setup_file import Setup
 
-KEEP_DAYS = 30
+KEEP_DAYS = 30  # unless NUMBERCHECK_KEEP_DAYS says otherwise
 KEEP_OPEN = 2
 _open: OrderedDict[tuple[str, str, str], Prepared] = OrderedDict()
 _opening = threading.Lock()  # guards the two dictionaries; reading files happens outside it
@@ -63,6 +63,15 @@ def home() -> Path:
     jobs = path / "jobs"
     jobs.mkdir(mode=0o700, exist_ok=True)
     return jobs
+
+
+def keep_days() -> int:
+    given = os.environ.get("NUMBERCHECK_KEEP_DAYS", "").strip()
+    if not given:
+        return KEEP_DAYS
+    if not re.fullmatch(r"[1-9]\d{0,3}", given):
+        raise NumberCheckError("NUMBERCHECK_KEEP_DAYS needs a whole number of days, such as 30.")
+    return int(given)
 
 
 def _write(path: Path, content: bytes) -> None:
@@ -215,9 +224,9 @@ class JobStore:
             self.delete(id)
         return len(ids)
 
-    def delete_old(self, days: int = KEEP_DAYS) -> int:
-        """Remove checks older than `days`. A check that can't be read is judged by its folder."""
-        limit = dt.datetime.now(dt.UTC) - dt.timedelta(days=days)
+    def delete_old(self) -> int:
+        """Remove checks that are too old. One that can't be read is judged by its folder."""
+        limit = dt.datetime.now(dt.UTC) - dt.timedelta(days=keep_days())
         old = []
         for id in self.ids():
             try:

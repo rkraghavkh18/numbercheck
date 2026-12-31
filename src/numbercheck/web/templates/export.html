@@ -1,0 +1,79 @@
+{% import "_macros.html" as m with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{ policy }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>{{ result.report.name|clean }}, checked {{ result.created|when }}</title>
+<style>{{ style|safe }}</style>
+</head>
+<body class="export">
+{% include "_icons.html" %}
+{% set a = result.answers %}
+{% macro row(f) %}
+{% set mark = marks.get(f.id) %}
+<section class="entry v-{{ f.verdict }}" id="d-{{ f.id }}">
+<h3>{{ m.verdict_tag(f.verdict) }} <a href="#m-{{ f.id }}">{{ f.id }}</a> <span class="p">{{ f.text|clean }}</span></h3>
+<p><strong>{{ f.headline|clean }}</strong>{% if f.cause %} Likely cause: {{ f.cause|clean }}.{% endif %}</p>
+{% for reason in f.reasons if reason not in f.headline %}<p>{{ reason|clean }}</p>{% endfor %}
+{% if f.changed_after_result %}<p class="flag">Changed after the result was shown</p>{% endif %}
+{% if mark and mark.overruled %}<p class="flag">Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}: {{ mark.overruled|clean }}</p>{% endif %}
+{% if f.sentence %}<blockquote>{{ f.sentence|clean }}</blockquote>{% endif %}
+{% if f.explanation %}<p class="how">{{ f.explanation|clean }}</p>{% endif %}
+{% for o in f.other_readings %}<p>Another way to read it: {{ o.why|clean }} {{ o.explanation|clean }} {{ "This one matches the report." if o.matches else "This one doesn't match the report." }}</p>{% endfor %}
+{% for note in f.notes %}<p>{{ note|clean }}</p>{% endfor %}
+{% if mark and mark.reviewed_by %}<p class="hint">Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at|when }}.</p>{% endif %}
+</section>
+{% endmacro %}
+<main>
+<header class="head">
+<h1>{{ result.report.name|clean }}</h1>
+<p class="summary">{{ result.summary.sentence() }}.</p>
+{% set over = marks.values()|selectattr("overruled")|list|length %}
+{% if over %}<p>{{ over }} {{ "was" if over == 1 else "were" }} overruled by a person. The verdicts below are still those of the program.</p>{% endif %}
+<p class="unreadline"><strong>Not read:</strong> {{ (result.not_read|join("; ") or "nothing; every part of the file was read")|clean }}.</p>
+{% if a.blindness != "blind" %}<p class="hint">The sentences were read by {{ a.source|clean }}. It was asked not to look at the figures, but that can't be guaranteed.</p>{% endif %}
+<p class="hint">Checked against {{ result.data|map(attribute="name")|join(", ")|clean }} on {{ result.created|when }} with NumberCheck {{ result.version|clean }}. A figure can be correct against wrong data, and claims without a number were not checked.</p>
+</header>
+{% with link = True %}{% include "_paper.html" %}{% endwith %}
+{% set problems = result.figures|selectattr("verdict", "in", PROBLEMS)|list %}
+<h2>To look at</h2>
+{% for f in problems %}{{ row(f) }}{% else %}<p>Nothing. Every figure matches the data.</p>{% endfor %}
+{% set rest = result.figures|rejectattr("verdict", "in", PROBLEMS)|list %}
+{% if rest %}
+<h2>The other numbers</h2>
+<div class="scroll"><table class="all">
+<thead><tr><th scope="col">Number</th><th scope="col">In the report</th><th scope="col">Result</th><th scope="col">How it was worked out</th></tr></thead>
+<tbody>
+{% for f in rest %}{% set mark = marks.get(f.id) %}<tr id="d-{{ f.id }}"><th scope="row"><a href="#m-{{ f.id }}">{{ f.id }}</a></th><td>{{ f.text|clean }}</td><td>{{ m.verdict_tag(f.verdict) }}</td><td>{{ (f.explanation or f.headline)|clean }}{% for note in f.notes %} {{ note|clean }}{% endfor %}{% if f.changed_after_result %} <strong>Changed after the result was shown.</strong>{% endif %}{% if mark and mark.overruled %} <strong>Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}:</strong> {{ mark.overruled|clean }}{% endif %}{% if mark and mark.reviewed_by %} Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at|when }}.{% endif %}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+<h2>How the terms were read</h2>
+{% if terms %}<ul>
+{% for t in terms %}<li><strong>{{ t.name|clean }}</strong>: {{ meaning(t.meaning)|clean }}{% if many_tables %} ({{ t.first.table|clean }}){% endif %}. {% if t.decision %}{{ "Changed" if t.decision.changed else "Confirmed" }} by {{ t.decision.meaning.confirmed_by|clean }}, {{ t.decision.meaning.confirmed_on|when }}.{% if t.decision.changed %} It was read as: {{ meaning(t.first)|clean }}.{% endif %}{% elif t.from_setup %}Agreed in the setup file{% if t.from_setup.confirmed_by %} by {{ t.from_setup.confirmed_by|clean }}, {{ t.from_setup.confirmed_on|when }}{% endif %}.{% else %}Nobody has confirmed this yet.{% endif %}</li>
+{% endfor %}</ul>{% else %}<p>None were used.</p>{% endif %}
+{% if result.questions %}<h2>Facts that were missing</h2>
+<ul>{% for q in result.questions %}<li>{{ q.text|clean }}</li>{% endfor %}</ul>{% endif %}
+{% if result.notices %}<h2>Notes on the files and the reading</h2>
+<ul>{% for x in result.notices %}<li>{{ x|clean }}</li>{% endfor %}</ul>{% endif %}
+<h2>Read as not being figures</h2>
+<p>{% for x in result.not_figures %}{{ x.text|clean }} ({{ x.reason|clean }}){{ "; " if not loop.last }}{% else %}None{% endfor %}.</p>
+<h2>About this check</h2>
+<dl class="about">
+<div><dt>Report</dt><dd>{{ result.report.name|clean }}<br>SHA-256 <code>{{ result.report.sha256|clean }}</code></dd></div>
+{% for d in result.data %}<div><dt>Data</dt><dd>{{ d.name|clean }}<br>SHA-256 <code>{{ d.sha256|clean }}</code></dd></div>{% endfor %}
+<div><dt>Checked</dt><dd>{{ result.created|when(true) }}</dd></div>
+<div><dt>Program</dt><dd>NumberCheck {{ result.version|clean }}</dd></div>
+<div><dt>Sentences read by</dt><dd>{{ a.source|clean }}, {{ a.blindness }}{% if a.created %}, {{ a.created|when(true) }}{% endif %}</dd></div>
+<div><dt>Model</dt><dd>{{ (a.models|join(", ") or "not recorded")|clean }}</dd></div>
+<div><dt>Second read</dt><dd>{{ "yes" if a.second is not none else "no" }}</dd></div>
+{% if result.withheld %}<div><dt>Values held back</dt><dd>{{ result.withheld|join(", ")|clean }}</dd></div>{% endif %}
+</dl>
+<p>To work it all out again from the same files: <code>numbercheck recheck {{ json_name }} REPORT DATA</code>, with the full record from the same check.</p>
+</main>
+</body>
+</html>

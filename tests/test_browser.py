@@ -3,6 +3,8 @@ the happy one, and an accessibility check of every screen in both themes."""
 
 from __future__ import annotations
 
+import json
+import re
 import threading
 from collections.abc import Iterator
 from pathlib import Path
@@ -10,11 +12,11 @@ from typing import Any
 
 import httpx2
 import pytest
-from playwright.sync_api import Browser, Page, expect, sync_playwright
+from playwright.sync_api import Browser, Dialog, FilePayload, Page, expect, sync_playwright
 
 from numbercheck.web.server import App
 
-from .fake_claude import Reply, answering, asked, is_second
+from .fake_claude import Reply, answering, asked, is_second, message
 from .golden import FOLDER
 from .long_report import long_report
 from .web_tools import running
@@ -403,6 +405,126 @@ def test_links_work_once_and_pages_say_when_a_check_is_gone(start: Any) -> None:
     s.page.goto(s.app.address)
     expect(s.page.get_by_text("only opens from the link")).to_be_visible()
     s.accessible("no session")
+
+
+# Exports and hostile files --------------------------------------------------------------------------
+
+
+def saved_as(s: Screen, name: str, folder: Path) -> Path:
+    with s.page.expect_download() as waiting:
+        s.page.get_by_role("link", name=name, exact=True).click()
+    path = folder / waiting.value.suggested_filename
+    waiting.value.save_as(path)
+    return path
+
+
+def test_a_confirmed_term_is_agreed_in_next_months_check(start: Any, tmp_path: Path) -> None:
+    s: Screen = start()
+    s.golden()
+    s.page.get_by_role("button", name="Send to Claude").click()
+    s.review()
+    s.page.get_by_role("link", name="Terms").click()
+    s.page.locator("#terms li").first.get_by_role("button", name="Right").click()
+    expect(s.page.locator("#terms li").first).to_contain_text("Confirmed by")
+    s.page.get_by_role("link", name="Export", exact=True).first.click()
+    expect(s.page.get_by_text("the 1 meaning you confirmed")).to_be_in_viewport()
+    setup = saved_as(s, "Setup file", tmp_path)
+    assert "confirmed_by" in setup.read_text()
+    s.page.get_by_role("link", name="NumberCheck").click()
+    s.files(FOLDER / "report.md", FOLDER / "sales.csv", setup=setup)
+    s.page.get_by_role("button", name="Send to Claude").click()
+    s.review()
+    s.page.get_by_role("link", name="Terms").click()
+    expect(s.page.locator("#terms")).to_contain_text("Agreed in the setup file by")
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_the_exported_report_stands_on_its_own(start: Any, tmp_path: Path, theme: str) -> None:
+    s: Screen = start(theme=theme)
+    s.example()
+    s.page.locator("#m-n8").click()
+    s.page.get_by_text("Overrule this verdict").click()
+    s.page.get_by_label("Why doesn't it hold?").fill("Checked by hand.")
+    s.page.get_by_role("button", name="Overrule", exact=True).click()
+    expect(s.page.get_by_text("Take the overruling back")).to_be_visible()
+    path = saved_as(s, "Report", tmp_path)
+    saved_as(s, "Table", tmp_path)
+    saved_as(s, "Full record", tmp_path)
+    asked: list[str] = []
+    s.page.on("request", lambda r: asked.append(r.url))
+    s.page.goto(path.as_uri())
+    assert asked == [path.as_uri()]  # nothing else was loaded, not even from this computer
+    expect(s.page.locator("#d-n8")).to_contain_text("Checked by hand.")
+    s.page.locator("#m-n5").click()
+    expect(s.page.locator("#d-n5")).to_be_in_viewport()
+    s.page.locator("#d-n5").get_by_role("link", name="n5").click()
+    expect(s.page.locator("#m-n5")).to_be_in_viewport()
+    for size in SIZES.values():
+        s.page.set_viewport_size({"width": size[0], "height": size[1]})
+        s.accessible(f"export {size}")
+    s.page.set_viewport_size({"width": 320, "height": 600})
+    assert s.page.evaluate("document.documentElement.scrollWidth") <= 320
+
+
+def test_hostile_files_do_nothing_in_a_real_browser(start: Any, tmp_path: Path) -> None:
+    from .hostile import CASES
+
+    s: Screen = start(reply=lambda body: message(json.dumps({"recipes": []})))
+    dialogs: list[str] = []
+
+    def dialog(d: Dialog) -> None:
+        dialogs.append(d.message)
+        d.dismiss()
+
+    s.page.on("dialog", dialog)
+    for name in (
+        "markup in the report",
+        "category values with instructions",
+        "file and sheet names",
+    ):
+        case = CASES[name]
+        s.page.goto(s.app.address)
+        s.page.get_by_label("The report").set_input_files(
+            FilePayload(name=case.name, mimeType="text/plain", buffer=case.content)
+        )
+        s.page.get_by_label("The data behind it").set_input_files(
+            [FilePayload(name=n, mimeType="text/plain", buffer=c) for n, c in case.data]
+        )
+        s.page.get_by_role("button", name="Read the files").click()
+        expect(s.page.get_by_role("heading", name="Before anything is sent")).to_be_visible()
+        s.page.get_by_role("button", name="Send to Claude").click()
+        s.review()
+        s.page.locator(".paper .n").first.click()
+        expect(s.page.locator("#detail-title")).to_be_visible()
+        quiet = """() => window.hacked === undefined && !document.querySelector('main img, main iframe,'
+            + ' main script, .paper [hx-post], .paper [onerror], .paper a[href^="javascript"]')"""
+        assert s.page.evaluate(quiet), name
+        path = saved_as(s, "Report", tmp_path)
+        s.page.goto(path.as_uri())
+        assert s.page.evaluate(quiet), name
+    assert dialogs == []
+    assert len(s.app.store.ids()) == 3  # and nothing was deleted
+
+
+def test_nothing_of_a_report_stays_in_the_browser(start: Any) -> None:
+    s: Screen = start()
+    s.example()
+    s.page.locator("#m-n5").click()
+    expect(s.page.locator("#detail-title")).to_be_visible()
+    s.page.go_back()
+    s.page.go_forward()
+    s.review()
+    kept = s.page.evaluate(
+        """async () => JSON.stringify([{...localStorage}, {...sessionStorage}, document.cookie,
+            await caches.keys(), (await indexedDB.databases()).length])"""
+    )
+    local, session, *rest = json.loads(kept)
+    assert (local, rest) == ({}, ["", [], 0])
+    # htmx notes where it is: an address with an id that opens nothing without the session
+    where = session.pop("htmx-current-path-for-history", "/")
+    assert session == {} and re.fullmatch(r"/(checks/[\w-]{16})?", where)
+    (cookie,) = s.context.cookies()
+    assert cookie["httpOnly"] and cookie["sameSite"] == "Strict"
 
 
 # Every screen, both themes, three sizes --------------------------------------------------------------
