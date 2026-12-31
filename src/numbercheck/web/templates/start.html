@@ -52,6 +52,9 @@
 <button type="button" class="quiet" hx-post="/checks/{{ job.id }}/delete" hx-confirm="Delete this check and its copies of the files? Your own files stay.">Delete<span class="vh"> {{ job.report_name|clean }}</span></button></li>
 {% endfor %}
 </ul>
+{% endif %}
+{% if broken %}<p>{{ broken }} earlier check{{ "s" if broken != 1 }} can't be opened any more. “Delete everything” also removes {{ "them" if broken != 1 else "it" }}.</p>{% endif %}
+{% if checks or broken %}
 <p><button type="button" class="quiet danger" hx-post="/delete-everything" hx-confirm="Delete all checks and their copies of the files? Your own files stay.">Delete everything</button></p>
 {% else %}
 <p class="hint">None yet.</p>

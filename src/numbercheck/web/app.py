@@ -26,9 +26,9 @@ from ..claude import Cancelled, Reader, credentials_found, estimate, model_name
 from ..definitions import Definition, normal, term_key
 from ..engine import FigureResult
 from ..errors import NumberCheckError
-from ..jobs import Job, JobStore, NoSuchCheck, keep_days
+from ..jobs import Job, JobStore, NoSuchCheck, finished, keep_days
 from ..recipe import one_line
-from ..review import Mark, Term, TermDecision, decide
+from ..review import Mark, Seen, Standing, Term, TermDecision, decide, seen, standing
 from ..run import CheckResult, Prepared
 from ..setup_file import SCALES, Setup, read_setup, write_setup
 from .guard import Access, Guard, opening_key
@@ -117,7 +117,7 @@ class Web:
         with self._lock:
             known = self._results.get(job.id)
         if known is None or known[0] != key:
-            known = (key, run.finish(prepared, answers, job.review))
+            known = (key, finished(prepared, job, answers))
             with self._lock:
                 self._results[job.id] = known
                 self._results.move_to_end(job.id)
@@ -175,6 +175,11 @@ def create_app(
 
     @app.exception_handler(HTTPException)
     def not_found(request: Request, exc: HTTPException) -> Response:
+        if (
+            exc.status_code == 400
+        ):  # a form that was refused, with a reason such as "Too many files"
+            text = f"{exc.detail} Nothing was kept, and your files are safe."
+            return web.message(request, "This can't be taken", text, 400)
         return web.message(
             request, "There is nothing here", "This address does not exist.", exc.status_code
         )
@@ -204,14 +209,15 @@ def create_app(
         store = web.store
         store.delete_old()  # the app may stay open for weeks
         checks = []
-        for id in store.ids():
+        ids = store.ids()
+        for id in ids:
             try:
                 checks.append(store.get(id))
             except NumberCheckError:
                 continue
         checks.sort(key=lambda j: j.created, reverse=True)
         return web.html(
-            request, "start.html", checks=checks, signed_in=credentials_found(),
+            request, "start.html", checks=checks, broken=len(ids) - len(checks), signed_in=credentials_found(),
             report_types=REPORT_TYPES, data_types=DATA_TYPES, keep_days=keep_days(),
         )  # fmt: skip
 
@@ -325,7 +331,7 @@ def create_app(
         about: Annotated[str, Form()] = "5",
     ) -> Response:
         with web.store.edit(id) as job:
-            _not_answered(job)
+            _may_change(job)
             raw = job.setup.model_dump()
             raw["fiscal_year_starts"] = fiscal_year_starts or None
             raw["dates"] = dates
@@ -351,7 +357,7 @@ def create_app(
         send: Annotated[bool, Form()] = False,
     ) -> Response:
         with web.store.edit(id) as job:
-            _not_answered(job)
+            _may_change(job)
             held = {(t, c) for t, c in job.withheld if (t, c) != (table, column)}
             job.withheld = sorted(held if send else held | {(table, column)})
         return before(request, job, web.store.open(job))
@@ -362,9 +368,15 @@ def create_app(
         id: str,
         max_cost: Annotated[str, Form()],
         second: Annotated[bool, Form()] = False,
+        basis: Annotated[str, Form()] = "",
     ) -> Response:
         job = web.store.get(id)
         _not_answered(job)
+        if basis and basis != job.basis():
+            raise NumberCheckError(
+                "This page is out of date: a fact or a held-back column was changed in another tab. "
+                "Nothing was sent. Load the page again to see what Claude would get now."
+            )
         try:
             limit = Decimal(max_cost.strip().lstrip("$"))
         except InvalidOperation:
@@ -381,6 +393,11 @@ def create_app(
                 answers = run.ask(prepared, claude, second=second)
                 if task.cancel.is_set():
                     raise Cancelled("The check was stopped.")
+                if not claude.usage.requests:
+                    raise NumberCheckError(
+                        f"A limit of ${limit} is too low to read this report, so nothing was sent. "
+                        "Set a higher one."
+                    )
             except (NumberCheckError, OSError) as exc:
                 spent = claude.usage.dollars
                 cost = f" About ${spent:.2f} was used." if spent else " Nothing was charged."
@@ -390,6 +407,8 @@ def create_app(
                         now.problem = f"{why}{cost}"
                 raise
             with web.store.edit(id) as now:
+                # the record has to say what was sent, whatever another tab did in the meantime
+                now.setup, now.withheld = job.setup, job.withheld
                 now.answers, now.problem = answers, ""
 
         with web.store.edit(id) as now:
@@ -401,7 +420,7 @@ def create_app(
     def recorded(request: Request, id: str) -> Response:
         """The example with the answers that were recorded for it. Nothing is sent."""
         with web.store.edit(id) as job:
-            _not_answered(job)
+            _may_change(job)
             if not job.example:
                 raise NumberCheckError("There are recorded answers for the example only.")
             answers = run.read_answers((EXAMPLE / "answers.json").read_bytes())
@@ -413,6 +432,20 @@ def create_app(
         if job.answers is not None:
             raise NumberCheckError(
                 "This check has its results already. To change what it is based on, start a new one."
+            )
+        if job.source == "Claude Code":
+            raise NumberCheckError(
+                "Claude Code is reading this report. To change what it is based on, start a new check."
+            )
+
+    def _may_change(job: Job) -> None:
+        """What Claude is reading right now can't be taken back, and it costs money."""
+        _not_answered(job)
+        task = web.tasks.get(job.id)
+        if task and task.kind == "ask" and task.state == "running":
+            raise NumberCheckError(
+                "Claude is reading this report right now, so this can't be changed. Wait for the "
+                "results, or stop the check first."
             )
 
     @app.get("/checks/{id}/progress")
@@ -441,12 +474,18 @@ def create_app(
             missing = set(prepared.check.figures) - {r.id for r in answers.recipes}
             if missing:
                 raise NumberCheckError("Claude Code has not read every number yet.")
+        job = _now_shown(job)
         return job, prepared, web.result(job, prepared)
 
-    def review(request: Request, job: Job, prepared: Prepared) -> Response:
+    def _now_shown(job: Job) -> Job:
+        """From here on, a new recipe from Claude Code gets the label."""
         if job.source == "Claude Code" and not job.shown:
             with web.store.edit(job.id) as job:
                 job.shown = True
+        return job
+
+    def review(request: Request, job: Job, prepared: Prepared) -> Response:
+        job = _now_shown(job)
         result = web.result(job, prepared)
         return web.html(
             request,
@@ -461,7 +500,7 @@ def create_app(
             "job": job,
             "result": result,
             "figures": {f.id: f for f in result.figures},
-            "marks": job.review.marks,
+            "marks": standing(job.review.marks, result.figures),
             "reviewer": job.review.reviewer or _user(),
             "terms": prepared.terms(answers_of(job), job.review),
             "meaning": lambda d: meaning_text(d, prepared.check.setup),
@@ -490,7 +529,8 @@ def create_app(
         return {
             "f": f,
             "figure_text": printed(check, figure),
-            "mark": job.review.marks.get(f.id, Mark()),
+            "mark": standing(job.review.marks, [f]).get(f.id, Standing()),
+            "seen": seen(f).key(),
             "parts": [(p.name, one_line(p.term, 80)) for p in parts],
             "reason": recipe.reason if recipe else "",
         }
@@ -529,22 +569,33 @@ def create_app(
     def _sign(job: Job) -> tuple[str, str]:
         return job.review.reviewer or _user(), run.now()
 
+    def _still_shown(f: FigureResult, page: str) -> Seen:
+        """The result that is being decided on, if it is the one that the page shows."""
+        if page and page != seen(f).key():
+            raise NumberCheckError(
+                f"The result of {f.id} has changed since this page was opened. Load the page again "
+                "and look at the new one."
+            )
+        return seen(f)
+
     @app.post("/checks/{id}/numbers/{number}/reviewed")
     def reviewed(
-        request: Request, id: str, number: str, done: Annotated[bool, Form()] = False
-    ) -> Response:
-        _figure(id, number)
+        request: Request, id: str, number: str, done: Annotated[bool, Form()] = False,
+        page: Annotated[str, Form(alias="seen")] = "",
+    ) -> Response:  # fmt: skip
+        result = _still_shown(_figure(id, number)[3], page)
         with web.store.edit(id) as job:
             mark = job.review.marks.setdefault(number, Mark())
             mark.reviewed_by, mark.reviewed_at = _sign(job) if done else ("", "")
+            mark.reviewed_result = result if done else None
         return _changed(request, id, number)
 
     @app.post("/checks/{id}/numbers/{number}/overrule")
     def overrule(
         request: Request, id: str, number: str, note: Annotated[str, Form()] = "",
-        undo: Annotated[bool, Form()] = False,
+        undo: Annotated[bool, Form()] = False, page: Annotated[str, Form(alias="seen")] = "",
     ) -> Response:  # fmt: skip
-        _figure(id, number)
+        result = _still_shown(_figure(id, number)[3], page)
         note = one_line(note, 1000)
         if not note and not undo:
             raise NumberCheckError("Write a note that says why the verdict does not hold.")
@@ -552,6 +603,7 @@ def create_app(
             mark = job.review.marks.setdefault(number, Mark())
             mark.overruled = "" if undo else note
             mark.overruled_by, mark.overruled_at = ("", "") if undo else _sign(job)
+            mark.overruled_result = None if undo else result
         return _changed(request, id, number)
 
     @app.post("/checks/{id}/reviewer")
@@ -608,6 +660,12 @@ def create_app(
     @app.post("/checks/{id}/terms/{key}/right")
     def right(request: Request, id: str, key: str) -> Response:
         _, _, term = _term(id, key)
+        if (
+            term.decision and term.decision.changed
+        ):  # the button only stands next to the first meaning
+            raise NumberCheckError(
+                "This term was changed in another tab. Load the page again to see its meaning."
+            )
         _decide(id, term, term.meaning)
         return _changed(request, id)
 
@@ -621,7 +679,12 @@ def create_app(
     @app.get("/checks/{id}/terms/{key}/change")
     def change_form(request: Request, id: str, key: str) -> Response:
         job, prepared, term = _term(id, key)
-        table = prepared.check.tables[term.first.table]
+        table = prepared.check.tables.get(term.first.table)
+        if table is None:
+            raise NumberCheckError(
+                f"This term was read from a table “{one_line(term.first.table, 60)}”, which the data "
+                "does not have, so there is nothing to choose from."
+            )
         return web.html(
             request, "_term_form.html", job=job, term=term, table=table,
             functions=FUNCTION_WORDS, operators=OPERATOR_WORDS, rows=range(4),

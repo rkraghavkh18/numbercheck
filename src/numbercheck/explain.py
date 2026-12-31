@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from decimal import Decimal
 
 from .calc import PartValue, Result
+from .data_model import Table
 from .errors import NumberCheckError
 from .finder import Figure
 from .judge import round_to
@@ -78,21 +79,25 @@ def plain_value(part: PartValue, style: NumberStyle) -> str:
 def corrected(f: Figure, x: Decimal, style: NumberStyle, stated: bool) -> str:
     """The right figure written the way the report writes this one. `stated` means a word such
     as "fell" already gives the direction, so no minus sign is needed."""
+    if stated:
+        x = abs(x)
     if f.kind == "claim":
-        return grouped(x, style, 2) + ("x" if f.claim != "share" else "")
+        if f.claim == "share":
+            return grouped(x * 100, style, 1) + "%"
+        return grouped(x, style, 2) + "x"
     if f.kind == "fraction":
         return grouped(x * f.denominator, style, 1) + f"/{f.denominator}"
     digits = grouped(abs(x), style, f.decimals)
     if "," not in f.text and abs(f.value or Decimal(0)) >= 1000 and style != "european":
         digits = digits.replace(",", "")
-    core = re.sub(r"[-−–‐‑()]", "", f.text) if f.kind == "number" else f.text
+    core = f.plain or (re.sub(r"[-−–‐‑()]|\bminus\s", "", f.text) if f.kind == "number" else f.text)
     pattern = r"\d[\d.,'’\u00a0\u202f\u2009]*\d|\d|\.\d+"
     if f.kind == "words":
         pattern = r"[A-Za-z]+(?:[\s-]+(?:and\s+)?[A-Za-z]+)*?(?=\s+(?:thousand|lakh|million|crore|billion|trillion|per\s?cent|percent)\b|$)"
     text = re.sub(pattern, lambda _: digits, core, count=1)
     text = re.sub(r"[*_`]", "", text).strip()
-    if x < 0 and not stated and round_to(x, f.decimals) != 0:
-        text = "−" + text
+    if x < 0 and round_to(x, f.decimals) != 0:
+        text = "−" + text.lstrip("+")
     return text
 
 
@@ -111,6 +116,8 @@ def with_unit(f: Figure, text: str) -> str:
         text += "%"
     elif f.unit == "points":
         text += " percentage points"
+    elif f.unit == "bps":
+        text += " bps"
     return sign + text
 
 
@@ -120,6 +127,8 @@ def precise(f: Figure, x: Decimal, result: Result, style: NumberStyle) -> str:
         return grouped(x, style, 4) + " percentage points"
     if f.unit == "percent":
         return grouped(x, style, 4) + "%"
+    if f.unit in ("points", "bps") and result.formula == "change":
+        return grouped(result.value * 100, style, 4) + "%"
     if f.unit == "points":
         return grouped(x, style, 4) + " percentage points"
     if f.unit == "bps":
@@ -171,7 +180,26 @@ def filter_text(f: Filter, setup: Setup, ref: Callable[[str], str]) -> str:
     return f"{f.column} {_OPS[f.op]} {joined}"
 
 
-def part_text(part: Part, setup: Setup, ref: Callable[[str], str]) -> str:
+Tables = Mapping[str, Table]
+
+
+def _in_table(part: Part, tables: Tables, brief: bool) -> str:
+    """The table, where the check has more than one. `brief` leaves out one that the name of the
+    measured column already tells."""
+    others = [t for name, t in tables.items() if name != part.table]
+    if brief:
+        others = [t for t in others if t.column(part.column or "")]
+    return f" in {part.table}" if others else ""
+
+
+def part_text(
+    part: Part,
+    setup: Setup,
+    ref: Callable[[str], str],
+    tables: Tables | None = None,
+    brief: bool = False,
+) -> str:
+    table = (tables or {}).get(part.table)
     if part.function == "count_rows":
         what = "Number of rows" + (f" in {part.table}" if part.table else "")
     else:
@@ -179,15 +207,16 @@ def part_text(part: Part, setup: Setup, ref: Callable[[str], str]) -> str:
         if part.combine != "none":
             sign = "minus" if part.combine == "minus" else "times"
             column = f"({column} {sign} {part.other_column})"
-        what = f"{FUNCTIONS[part.function]} {column}"
+        what = f"{FUNCTIONS[part.function]} {column}{_in_table(part, tables or {}, brief)}"
     try:
-        conditions = [filter_text(f, setup, ref) for f in part.filters]
+        conditions = [_condition(f, setup, ref, table) for f in part.filters]
     except NumberCheckError:
         conditions = [
             f"{f.column} {_OPS[f.op]} {', '.join(str(v) for v in f.values)}" for f in part.filters
         ]
-    dates = [c for c, f in zip(conditions, part.filters, strict=True) if _is_period(f)]
-    others = [c for c, f in zip(conditions, part.filters, strict=True) if not _is_period(f)]
+    periods = [_is_period(f) and not _named(f, table) for f in part.filters]
+    dates = [c for c, period in zip(conditions, periods, strict=True) if period]
+    others = [c for c, period in zip(conditions, periods, strict=True) if not period]
     if others:
         what += " where " + ", ".join(others)
     if dates:
@@ -199,13 +228,39 @@ def _is_period(f: Filter) -> bool:
     return bool(f.values) and all(isinstance(v, str) and parse_period(v) for v in f.values)
 
 
-def reading_text(reading: Reading | Recipe, setup: Setup, ref: Callable[[str], str]) -> str:
+def _named(f: Filter, table: Table | None) -> bool:
+    """Whether dates need the name of their column, because the table has several, or because the
+    column holds text such as "2026-08"."""
+    column = table.column(f.column) if table else None
+    if table is None or column is None:
+        return False
+    return column.kind != "date" or sum(c.kind == "date" for c in table.columns) > 1
+
+
+def _condition(f: Filter, setup: Setup, ref: Callable[[str], str], table: Table | None) -> str:
+    if not _is_period(f) or not _named(f, table):
+        return filter_text(f, setup, ref)
+    column = table.column(f.column) if table else None
+    if column and column.kind == "date":
+        text = filter_text(f, setup, ref)
+        return f"{f.column} is {text}" if f.op in ("=", "in", "!=") else text
+    joined = " or ".join(str(v) for v in f.values)
+    return f"{f.column} {_OPS[f.op]} {joined}"
+
+
+def reading_text(
+    reading: Reading | Recipe,
+    setup: Setup,
+    ref: Callable[[str], str],
+    tables: Tables | None = None,
+    brief: bool = False,
+) -> str:
     """How the figure is worked out, without any result."""
     if reading.formula is None:
         return ""
     if reading.formula == "value" and reading.parts:
-        return part_text(reading.parts[0], setup, ref) + "."
-    texts = [f"{p.name} = {part_text(p, setup, ref)}" for p in reading.parts]
+        return part_text(reading.parts[0], setup, ref, tables, brief) + "."
+    texts = [f"{p.name} = {part_text(p, setup, ref, tables, brief)}" for p in reading.parts]
     return f"{FORMULAS[reading.formula]}, where " + "; ".join(texts) + "."
 
 
@@ -216,17 +271,18 @@ def result_text(
     x: Decimal,
     setup: Setup,
     ref: Callable[[str], str],
+    tables: Tables | None = None,
 ) -> str:
     """The full explanation: the calculation, each part's value and the rows it used."""
     style = setup.style
     final = precise(f, x, result, style)
     if result.formula == "value":
-        text = f"{part_text(reading.parts[0], setup, ref)}: {final}"
+        text = f"{part_text(reading.parts[0], setup, ref, tables)}: {final}"
         if result.dimension == "money" and f.scale != 1:
             text += f" = {with_unit(f, corrected(f, x, style, False))}"
         return f"{text}. {_rows(result.parts[0].rows)}."
     parts = "; ".join(
-        f"{p.name} = {part_text(p, setup, ref)}: {plain_value(v, style)} ({_rows(v.rows)})"
+        f"{p.name} = {part_text(p, setup, ref, tables)}: {plain_value(v, style)} ({_rows(v.rows)})"
         for p, v in zip(reading.parts, result.parts, strict=True)
     )
     return f"{FORMULAS[result.formula]} = {final}, where {parts}."

@@ -14,7 +14,6 @@ import sys
 import threading
 import time
 import traceback
-from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 from urllib.parse import parse_qs
 
@@ -173,12 +172,13 @@ class Guard:
         return None
 
     def _session(self, cookies: list[str]) -> str | None:
-        try:
-            jar = SimpleCookie("; ".join(cookies))
-        except CookieError:
-            return None
-        found = jar.get(self.cookie)
-        return self.access.csrf(found.value) if found else None
+        """Other programs on this computer can set cookies for this address too, in any form and
+        even with our name. So every cookie is looked at on its own."""
+        for pair in ";".join(cookies).split(";"):
+            name, _, value = pair.strip().partition("=")
+            if name == self.cookie and (token := self.access.csrf(value)):
+                return token
+        return None
 
 
 NO_SESSION = (

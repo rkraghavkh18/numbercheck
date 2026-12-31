@@ -4,6 +4,7 @@
 <h2 tabindex="-1" id="detail-title">{{ f.headline|clean }}</h2>
 {% if f.changed_after_result %}<p class="flag">Changed after the result was shown</p>{% endif %}
 {% if mark.overruled %}<p class="flag">Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}: {{ mark.overruled|clean }}</p>{% endif %}
+{{ m.earlier(mark) }}
 <dl class="pair">
 <div><dt>In the report</dt><dd>{{ f.text|clean }}</dd></div>
 <div><dt>From the data</dt><dd>{% if f.right %}{{ f.right|clean }}{% if f.recalculated and f.recalculated != f.right %}<small>exactly {{ f.recalculated|clean }}</small>{% endif %}{% else %}<span class="hint">no figure</span>{% endif %}</dd></div>
@@ -23,14 +24,14 @@
 {% if f.notes %}<h3>Notes</h3><ul>{% for note in f.notes %}<li>{{ note|clean }}</li>{% endfor %}</ul>{% endif %}
 <div class="actions">
 {% if f.verdict in ("wrong", "check") and f.fix %}<button type="button" class="primary" data-copy="{{ f.fix|clean }}">Copy {{ f.fix|clean }}</button>{% endif %}
-<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/reviewed" hx-target="#detail"><input type="hidden" name="done" value="{{ "false" if mark.reviewed_by else "true" }}"><button type="submit" id="reviewed" aria-pressed="{{ "true" if mark.reviewed_by else "false" }}">{{ "Reviewed" if mark.reviewed_by else "Mark as reviewed" }}</button></form>
+<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/reviewed" hx-target="#detail"><input type="hidden" name="seen" value="{{ seen }}"><input type="hidden" name="done" value="{{ "false" if mark.reviewed_by else "true" }}"><button type="submit" id="reviewed" aria-pressed="{{ "true" if mark.reviewed_by else "false" }}">{{ "Reviewed" if mark.reviewed_by else "Mark as reviewed" }}</button></form>
 </div>
 {% if mark.reviewed_by %}<p class="hint">Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at|when }}.</p>{% endif %}
 {% if mark.overruled %}
-<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail"><input type="hidden" name="undo" value="true"><button type="submit" id="overrule">Take the overruling back</button></form>
+<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail"><input type="hidden" name="seen" value="{{ seen }}"><input type="hidden" name="undo" value="true"><button type="submit" id="overrule">Take the overruling back</button></form>
 {% else %}
 <details class="overrule"><summary>Overrule this verdict</summary>
-<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail">
+<form hx-post="/checks/{{ job.id }}/numbers/{{ f.id }}/overrule" hx-target="#detail"><input type="hidden" name="seen" value="{{ seen }}">
 <label for="note">Why doesn't it hold? This note is required and goes into every export.</label>
 <textarea id="note" name="note" rows="3" required maxlength="1000"></textarea>
 <p class="row"><button type="submit" id="overrule">Overrule</button><span class="hint">as {{ reviewer|clean }}</span></p>

@@ -13,7 +13,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -22,6 +21,8 @@ from . import limits
 from .data_model import DataFile, DateOrder
 from .document import Report
 from .errors import FileRefused
+from .finder import Findings, find_numbers
+from .home import reading_folder
 from .numerals import NumberStyle
 
 _CRASH = "This file could not be read. It may be damaged."
@@ -61,12 +62,24 @@ def _call(job: dict[str, Any], content: bytes, folder: Path, seconds: float) -> 
     return out
 
 
-def read_report(name: str, content: bytes, seconds: float = limits.PARSE_SECONDS) -> Report:
-    with tempfile.TemporaryDirectory(prefix="numbercheck-") as folder:
-        out = _call({"role": "report", "name": name}, content, Path(folder), seconds)
+def read_figures(
+    name: str,
+    content: bytes,
+    style: NumberStyle = "western",
+    seconds: float = limits.PARSE_SECONDS,
+) -> tuple[Report, Findings]:
+    """A report and every number in it. The numbers are looked for in the same process, because a
+    text can be made so that this takes long too."""
+    with reading_folder() as folder:
+        job = {"role": "report", "name": name, "style": style}
+        out = _call(job, content, folder, seconds)
     report = Report.model_validate(out["report"])
     report.sha256 = hashlib.sha256(content).hexdigest()
-    return report
+    return report, Findings.model_validate(out["findings"])
+
+
+def read_report(name: str, content: bytes, seconds: float = limits.PARSE_SECONDS) -> Report:
+    return read_figures(name, content, seconds=seconds)[0]
 
 
 @contextlib.contextmanager
@@ -78,9 +91,9 @@ def read_data(
     seconds: float = limits.PARSE_SECONDS,
 ) -> Iterator[DataFile]:
     """The tables of a data file. Their normalised copies exist only inside the `with`."""
-    with tempfile.TemporaryDirectory(prefix="numbercheck-") as folder:
+    with reading_folder() as folder:
         job = {"role": "data", "name": name, "style": style, "dates": dates}
-        out = _call(job, content, Path(folder), seconds)
+        out = _call(job, content, folder, seconds)
         file = DataFile.model_validate(out["data"])
         file.sha256 = hashlib.sha256(content).hexdigest()
         yield file
@@ -122,7 +135,11 @@ def _work(job: dict[str, Any], content: bytes, folder: Path) -> dict[str, Any]:
             raise FileRefused("This report has more text than NumberCheck can handle.")
         if not report.text.strip():
             raise FileRefused("This report has no text in it.")
-        return {"report": report.model_dump(mode="json")}
+        findings = find_numbers(report, job.get("style", "western"))
+        return {
+            "report": report.model_dump(mode="json"),
+            "findings": findings.model_dump(mode="json"),
+        }
     from . import data_reader
 
     options = data_reader.Options(job.get("style", "western"), job.get("dates", ""))

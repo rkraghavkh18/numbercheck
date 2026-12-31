@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from collections.abc import Callable
 from decimal import Decimal, localcontext
 from pathlib import PurePath
 from typing import Literal
@@ -22,23 +23,32 @@ from .causes import likely_cause
 from .data_model import DataFile, Table
 from .document import Report
 from .errors import FileRefused, NumberCheckError
-from .explain import corrected, precise, reading_text, result_text, with_unit
-from .finder import Figure, Findings, find_numbers
+from .explain import amount, corrected, grouped, precise, reading_text, result_text, with_unit
+from .finder import Figure, Findings
 from .inside import check_totals, contradictions
 from .judge import (
+    ALL_ARROWS,
+    POSITIVE_LOSS,
     Outcome,
+    Place,
+    Way,
+    below_zero,
+    beside,
     compare,
     compare_range,
-    direction_doubt,
-    direction_words,
+    denied,
+    holds_losses,
     in_printed_unit,
-    rounds_to,
+    is_loss_word,
+    mentions,
+    names_loss,
+    which_way,
 )
 from .numerals import SCALE_LABELS, same_currency
-from .recipe import Reading, Recipe, Ref, one_line
+from .recipe import Direction, Reading, Recipe, Ref, one_line
 from .setup_file import Setup
 from .store import Store
-from .worker import read_data, read_report
+from .worker import read_data, read_figures
 
 Verdict = Literal["correct", "wrong", "check", "unchecked", "limit", "not_a_figure"]
 SecondRead = Literal["same", "different", "unsure", "missing"]
@@ -137,6 +147,14 @@ class Check:
     def sentence(self, f: Figure) -> str:
         return self.report.text[f.sentence.start : f.sentence.end]
 
+    def said(self, f: Figure) -> str:
+        """The words that say what a figure is. In a table these are its row, its column and the
+        table's first cell."""
+        if f.row < 0:
+            return self.sentence(f)
+        corner = "".join(self.report.part(x) for x in self.report.blocks[f.block].rows[0][:1])
+        return " · ".join(x for x in (f.row_label, f.column_header, corner) if x)
+
     def with_setup(self, setup: Setup) -> Check:
         """The same files under other agreed facts. The data is not read again, so this works
         only for facts that do not change how the files are read."""
@@ -158,7 +176,8 @@ class Check:
         out = [*self.report.notices, *self.findings.notices]
         for f in self.files:
             for t in f.tables:
-                out += [f"{t.name}: {n}" for n in [*t.notices, *t.doubts]]
+                doubts = [*t.doubts, *(d for c in t.columns for d in c.doubts)]
+                out += [f"{t.name}: {n}" for n in dict.fromkeys([*t.notices, *doubts])]
         return out
 
     def questions(self) -> list[Question]:
@@ -178,7 +197,7 @@ class Check:
                 )
             )
         money = [
-            m
+            (c, m)
             for t in self.tables.values()
             for c in t.columns
             if c.kind == "number" and (m := self.calculator.money(t, c)) is not None
@@ -186,7 +205,7 @@ class Check:
         priced = any(f.currency for f in self.findings.figures)
         if (
             priced
-            and any(not m.currency for m in money)
+            and any(not m.currency and not c.currencies for c, m in money)
             and not any(t.currency_column for t in self.tables.values())
         ):
             out.append(
@@ -196,7 +215,7 @@ class Check:
                     option="--currency INR",
                 )
             )
-        if any(m.scale is None for m in money):
+        if any(m.scale is None for _, m in money):
             out.append(
                 Question(
                     id="scale",
@@ -228,10 +247,9 @@ def open_check(
     if sum(len(content) for _, content in data) > limits.DATA_BYTES:
         raise FileRefused(f"The data files together are over {limits.DATA_BYTES // limits.MB} MB.")
     try:
-        source = read_report(PurePath(report[0]).name, report[1])
+        source, findings = read_figures(PurePath(report[0]).name, report[1], setup.style)
     except FileRefused as exc:
         raise FileRefused(f"{PurePath(report[0]).name}: {exc}") from exc
-    findings = find_numbers(source, setup.style)
     if len(findings.figures) > limits.NUMBERS:
         raise NumberCheckError(
             f"This report has {len(findings.figures):,} numbers. The limit is {limits.NUMBERS:,}. "
@@ -304,9 +322,25 @@ class _Judged(BaseModel):
     p: Decimal
     explanation: str
     doubts: list[str]
+    stated: Direction  # which way the report says it went, in words or with an arrow
+    turned: bool  # x is the change of a loss, so its sign is not the one of the result
 
 
 _SIGNED = ("change", "difference", "ratio_change")
+MOST_DECIMALS = 30  # results are worked out with twice as many digits
+
+
+def _counts_losses(reading: Reading | Recipe) -> bool:
+    """Whether a loss is a positive number in this calculation: a count, or a column of losses."""
+    names = [
+        str(name)
+        for p in reading.parts
+        for name in (p.column, p.other_column, *(v for x in p.filters for v in x.values))
+        if name
+    ]
+    return any(p.function.startswith("count") for p in reading.parts) or any(
+        holds_losses(name) for name in names
+    )
 
 
 class _Evaluator:
@@ -345,90 +379,225 @@ class _Evaluator:
 
     # one reading of one number
 
-    def judge(self, f: Figure, reading: Reading | Recipe, direction: str, word: str) -> _Judged:
-        setup = self.check.setup
+    def judge(
+        self, f: Figure, reading: Reading | Recipe, direction: Direction, word: str
+    ) -> _Judged:
+        if f.decimals > MOST_DECIMALS:
+            raise CannotCheck("It has more decimals than can be compared.")
         result = self.calc.compute(reading)
         doubts = [*f.doubts, *result.doubts]
         self._fits(f, result, doubts)
-        x = in_printed_unit(f, result.value, result.formula, result.dimension)
-        p = f.value or Decimal(0)
-        sentence = self.check.sentence(f)
-        start, end = f.start - f.sentence.start, f.end - f.sentence.start
-        signed = result.formula in _SIGNED and f.kind != "claim" and f.unit != "multiple"
-
-        if direction != "none" and (
-            not word or not re.search(rf"\b{re.escape(word)}\b", sentence, re.I)
-        ):
-            doubts.append("The word that gives the direction is not in the sentence.")
+        at = self._spot(f)
+        signed = (
+            result.formula in _SIGNED
+            and f.claim not in ("change", "times")
+            and f.unit != "multiple"
+        )
+        turned = False
         if signed:
-            in_table = f.row >= 0
-            if direction != "none":
-                if p < 0:
-                    doubts.append("The figure has a minus sign and a word for its direction.")
-                p = abs(p) if direction == "up" else -abs(p)
-            if not in_table and (doubt := direction_doubt(sentence, start, end, direction)):  # type: ignore[arg-type]
-                doubts.append(doubt)
-            if direction == "none" and (p < 0) != (x < 0) and rounds_to(f, abs(p), abs(x)):
-                if not (in_table and result.formula != "difference"):
-                    doubts.append(
-                        "The size is right, but the sentence does not say which way it went."
-                    )
-                    x = abs(x) if p > 0 else -abs(x)
+            way, turned = self._way(f, at, reading, result, direction, word)
         else:
-            if (p < 0) != (x < 0) and p and x and rounds_to(f, abs(p), abs(x)):
-                doubts.append("The size is right, but the sign is not.")
-                x = -x
-            before = sentence[max(0, start - 24) : start]
-            near = direction_words(before)
-            if near and re.fullmatch(
-                r"\s*(?:by\s*)?", before[near[-1].start + len(near[-1].word) :]
-            ):
-                if f.kind != "claim" and f.unit != "multiple" and not f.hedge:
-                    doubts.append(
-                        f"The sentence says “{near[-1].word}” right before this number, but the "
-                        "calculation is not a change."
-                    )
+            way = self._sign(f, at, reading, result, direction, word)
+        doubts += way.doubts
+        down = way.direction == "down"
+        # "0-5%" is one figure, so its sign is the one of both ends
+        p = f.value or (f.range_with and self.check.figures[f.range_with].value) or Decimal(0)
+        if way.direction != "none":
+            p = -abs(p) if down else abs(p)
 
-        if f.range_with:
-            other = self.check.figures[f.range_with]
-            low, high = (f, other) if f.range_end == "low" else (other, f)
-            outcome = compare_range(low, high, x)
-        else:
-            outcome = compare(f, p, x, setup.about)
-        if f.unit == "percent" and result.percentages:
-            cause = "percent written for percentage points" if outcome.level != "fail" else ""
-            outcome = Outcome(
-                "fail",
-                "The change between two percentages is in percentage points, not in percent.",
-                cause,
-            )
-        elif f.unit in ("points", "bps") and result.formula == "change":
-            cause = "percentage points written for percent" if outcome.level != "fail" else ""
-            outcome = Outcome(
-                "fail", "A relative change is in percent, not in percentage points.", cause
-            )
-        if f.currency and result.currency and not same_currency(f.currency, result.currency):
-            outcome = Outcome(
-                "fail", f"The data is in {result.currency}, not {f.currency}.", "the wrong currency"
-            )
+        def seen(other: Result) -> Decimal:
+            """A result the way the report would write it."""
+            value = in_printed_unit(f, other.value, other.formula, other.dimension)
+            if not way.clear and not signed and 0 < value < 1 < p:
+                return 1 / value  # "fell threefold"
+            return -value if turned else value
+
+        x = seen(result)
+        sizes = not way.clear  # compare only the sizes
+        right_size = self._outcome(f, result, abs(p), abs(x)).level != "fail"
+
+        if way.clear and right_size and p and x and (p < 0) != (x < 0):
+            table = at.labels is not None
+            if not signed:
+                sizes = True
+                doubts.append("The size is right, but the sign is not.")
+            elif not way.own_sign and (
+                result.formula == "difference" if table else way.direction == "none"
+            ):
+                # in a table, what is taken from what is Claude's choice
+                sizes = True
+                doubts.append("The size is right, but the report does not say which way it went.")
+        if sizes and right_size and signed and x:
+            doubts.append(f"In the data it went {'down' if x < 0 else 'up'}.")
+        if sizes and right_size:
+            x = abs(x) if p >= 0 else -abs(x)
+
+        def against(other: Result) -> Outcome:
+            if sizes:
+                return self._outcome(f, other, abs(p), abs(seen(other)))
+            return self._outcome(f, other, p, seen(other), down)
+
+        outcome = against(result)
         if result.unknown_scale:
             doubts.append(
                 "The data does not say whether amounts are in single units or thousands or more."
             )
-            if outcome.level == "fail":
-                for scale, label in SCALE_LABELS.items():
-                    if compare(f, p, x * scale, setup.about).level == "pass":
-                        outcome = Outcome(
-                            "check", f"It matches if the amounts in the data are in {label}s."
-                        )
-                        break
+        if outcome.level == "fail":
+            outcome = self._in_doubt(f, reading, result, against) or outcome
         if f.currency and result.dimension == "money" and not result.currency:
             doubts.append("The data does not say its currency.")
-        explanation = result_text(reading, result, f, x, setup, self.ref_text)
+        if no := denied(at, f.hedge_word):
+            doubts.append(f"“{no}” stands before this number, so the sentence may deny it.")
+        explanation = result_text(
+            reading, result, f, x, self.check.setup, self.ref_text, self.check.tables
+        )
         return _Judged(
             outcome=outcome, result=result, x=x, p=p, explanation=explanation,
-            doubts=list(dict.fromkeys(doubts)),
+            doubts=list(dict.fromkeys(doubts)), stated="none" if way.own_sign else way.direction,
+            turned=turned,
         )  # fmt: skip
+
+    def _spot(self, f: Figure) -> Place:
+        """The sentence or the table cell of a figure. Both ends of a range are one spot."""
+        report = self.check.report
+        ends = [f, self.check.figures[f.range_with]] if f.range_with else [f]
+        span, labels = f.sentence, None
+        if f.row >= 0:
+            span = report.blocks[f.block].rows[f.row][f.column]
+            labels = (f.row_label, f.column_header) if f.row else ()
+        return Place(
+            report.part(span),
+            min(e.start for e in ends) - span.start,
+            max(e.end for e in ends) - span.start,
+            labels,
+        )
+
+    def _way(
+        self,
+        f: Figure,
+        at: Place,
+        reading: Reading | Recipe,
+        result: Result,
+        direction: Direction,
+        word: str,
+    ) -> tuple[Way, bool]:
+        """Which way the report says a change went, and whether the result has to be turned round
+        because it is the change of a loss."""
+        way = which_way(f, at, direction, word)
+        values = [p.value for p in result.parts]
+        if result.formula == "ratio_change":
+            values = [values[0] / values[1], values[2] / values[3]]
+        if is_loss_word(word):  # "a loss of 5": the word gives the direction
+            if result.value <= 0 or _counts_losses(reading):
+                return way, False
+            return way._replace(doubts=(*way.doubts, POSITIVE_LOSS), clear=False), False
+        turned, why = below_zero(at, values[0], values[1])
+        if why and not _counts_losses(reading):
+            unclear = why != POSITIVE_LOSS
+            way = way._replace(doubts=(*way.doubts, why), clear=way.clear and not unclear)
+        return way, turned
+
+    def _sign(
+        self,
+        f: Figure,
+        at: Place,
+        reading: Reading | Recipe,
+        result: Result,
+        direction: Direction,
+        word: str,
+    ) -> Way:
+        """The same for a figure that is not a change: a loss is negative, and anything else has the
+        sign that is printed."""
+        doubts: list[str] = []
+        clear = True
+        if direction != "none" and not mentions(at, word):
+            doubts.append("The word that gives the direction is not in the sentence.")
+        near = beside(at, f.hedge_word)
+        if near and (f.unit == "multiple" or f.claim in ("change", "times")):
+            if near.direction == "down":
+                clear = False  # "fell threefold" can be written for a third of it
+                doubts.append(f"The report says “{near.word}” beside a multiple.")
+        elif near:
+            doubts.append(
+                f"The sentence says “{near.word}” right beside this number, but the calculation is "
+                "not a change."
+            )
+        if names_loss(at) and not _counts_losses(reading) and (f.value or 0) > 0:
+            if result.value > 0:
+                doubts.append(POSITIVE_LOSS)
+            elif all(p.combine == "none" for p in reading.parts):
+                return Way("down", tuple(doubts), clear)
+        return Way(doubts=tuple(doubts), clear=clear)
+
+    def _outcome(
+        self, f: Figure, result: Result, p: Decimal, x: Decimal, down: bool = False
+    ) -> Outcome:
+        """The printed figure, or the range it belongs to, against one result."""
+        if f.range_with:
+            other = self.check.figures[f.range_with]
+            low, high = (f, other) if f.range_end == "low" else (other, f)
+            outcome = compare_range(low, high, x, down)
+        else:
+            outcome = compare(f, p, x, self.check.setup.about)
+        if f.unit == "percent" and result.percentages:
+            cause = "percent written for percentage points" if outcome.level != "fail" else ""
+            return Outcome(
+                "fail",
+                "The change between two percentages is in percentage points, not in percent.",
+                cause,
+            )
+        if f.unit in ("points", "bps") and result.formula == "change":
+            cause = "percentage points written for percent" if outcome.level != "fail" else ""
+            return Outcome(
+                "fail", "A relative change is in percent, not in percentage points.", cause
+            )
+        if f.currency and result.currency and not same_currency(f.currency, result.currency):
+            return Outcome(
+                "fail", f"The data is in {result.currency}, not {f.currency}.", "the wrong currency"
+            )
+        return outcome
+
+    def _in_doubt(
+        self,
+        f: Figure,
+        reading: Reading | Recipe,
+        result: Result,
+        against: Callable[[Result], Outcome],
+    ) -> Outcome | None:
+        """What is not known about the data can make a right figure look wrong. Then it is not
+        called wrong, but the user is told what it depends on."""
+        if result.unknown_scale:
+            for scale, label in SCALE_LABELS.items():
+                if (
+                    against(result.model_copy(update={"value": result.value * scale})).level
+                    == "pass"
+                ):
+                    return Outcome(
+                        "check", f"It matches if the amounts in the data are in {label}s."
+                    )
+        if f.unit in ("percent", "points", "bps"):
+            if result.dimension == "number":
+                if against(result.model_copy(update={"dimension": "percent"})).level != "fail":
+                    return Outcome(
+                        "check", "It matches if the data holds shares, such as 0.13 for 13%."
+                    )
+            elif result.dimension == "percent" and self._small_percentages(reading):
+                if against(result.model_copy(update={"dimension": "number"})).level != "fail":
+                    return Outcome("check", "It matches if 0.4 in the data means 0.4%, not 40%.")
+        for other, words in self.calc.alternatives(reading):
+            if against(other).level != "fail":
+                return Outcome("check", f"It matches {words}.")
+        return None
+
+    def _small_percentages(self, reading: Reading | Recipe) -> bool:
+        """Whether a column with "%" in its header holds nothing above 1: then 0.4 can be 40%."""
+        columns = [
+            c for p in reading.parts if (c := self.check.tables[p.table].column(p.column or ""))
+        ]
+        return any(
+            c.header_percent and not c.percent and abs(Decimal(c.largest or 0)) <= 1
+            for c in columns
+        )
 
     def _fits(self, f: Figure, result: Result, doubts: list[str]) -> None:
         """Whether the calculation gives the kind of value the figure is."""
@@ -472,19 +641,30 @@ class _Evaluator:
             if f.range_end == "high" and other is not None:
                 recipe = other
         if recipe.status == "condition":
+            if f.id in self.limits and doubts:
+                out.verdict = "check"
+                out.headline = "Check the meaning: it was read as a limit, but it may be a figure of its own."  # fmt: skip
+                out.reasons = doubts
+                return out
             if f.id in self.limits:
                 out.verdict = "limit"
                 out.headline = "Used as a limit by another figure."
                 return out
             return self._unchecked(out, "It was read as a limit, but no other figure uses it.")
         if recipe.status == "not_a_figure":
-            if f.unit or f.currency or f.scale != 1 or f.decimals or f.kind == "claim":
+            if (
+                f.unit or f.currency or f.scale != 1 or f.decimals or f.kind == "claim" or f.hedge
+                or re.search(r"\d\D\d", f.text)
+            ):  # fmt: skip
                 out.verdict = "check"
                 out.headline = "Claude read this as not a figure, but it is written like one."
-                out.reasons = [recipe.reason]
+                out.reasons = [recipe.reason] if recipe.reason else []
                 return out
             out.verdict = "not_a_figure"
-            out.headline = recipe.reason or "Not a figure."
+            # a result has this place too, so it always says whose words these are
+            out.headline = "Not a figure, according to Claude" + (
+                f": {recipe.reason}" if recipe.reason else "."
+            )
             return out
         if recipe.status in ("not_in_data", "not_supported"):
             fallback = {
@@ -494,7 +674,7 @@ class _Evaluator:
             return self._unchecked(out, recipe.reason or fallback)
 
         out.reading_key = reading_key(recipe)
-        out.calculation = reading_text(recipe, self.check.setup, self.ref_text)
+        out.calculation = reading_text(recipe, self.check.setup, self.ref_text, self.check.tables)
         try:
             main = self.judge(f, recipe, recipe.direction, recipe.direction_word)
         except CannotCheck as exc:
@@ -506,13 +686,8 @@ class _Evaluator:
         out.rows = max(p.rows for p in main.result.parts)
         out.sql = [p.sql for p in main.result.parts]
         out.explanation = main.explanation
-        shown = (
-            main.result.value * 100
-            if main.result.formula in _SIGNED and f.kind == "claim"
-            else main.x
-        )
-        out.recalculated = precise(f, shown if f.kind != "claim" else main.x, main.result, style)
-        stated = recipe.direction != "none" and (main.p < 0) == (main.x < 0)
+        out.recalculated = precise(f, main.x, main.result, style)
+        stated = main.stated != "none" and (main.p < 0) == (main.x < 0)
         out.corrected = corrected(f, main.x, style, stated)
 
         others: list[OtherReading] = []
@@ -523,7 +698,7 @@ class _Evaluator:
                 second = self.judge(f, reading, recipe.direction, recipe.direction_word)
             except CannotCheck as exc:
                 others.append(
-                    OtherReading(why=reading.why, explanation=reading_text(reading, self.check.setup, self.ref_text),
+                    OtherReading(why=reading.why, explanation=reading_text(reading, self.check.setup, self.ref_text, self.check.tables),
                                  recalculated=str(exc), matches=False)
                 )  # fmt: skip
                 continue
@@ -559,18 +734,19 @@ class _Evaluator:
         elif level != "fail":
             out.verdict = "check"
             out.headline = "Check the meaning: the figure matches, with a reservation."
+        elif denied(self._spot(f), f.hedge_word):
+            out.verdict = "check"
+            out.headline = (
+                f"Check the meaning: the data gives {out.recalculated}, and the sentence says that "
+                "it is not this figure."
+            )
         elif any(o.matches for o in others):
             out.verdict = "check"
             out.headline = "Check the meaning: it matches only when read another way."
         else:
             out.verdict = "wrong"
-            if main.outcome.cause == "percent written for percentage points":
-                right = shown_right = f"{out.corrected.rstrip('%').rstrip()} percentage points"
-            elif (main.p < 0) != (main.x < 0) and recipe.direction != "none":
-                right = shown_right = (
-                    f"{'up' if main.x > 0 else 'down'} {corrected(f, abs(main.x), style, True)}"
-                )
-            if not cause and not f.range_with:
+            right = shown_right = self._right(f, main, stated)
+            if not cause and not f.range_with and not main.turned:
                 reading = Reading(why="", formula=main.result.formula, parts=recipe.parts)
                 cause = likely_cause(self.calc, f, main.p, main.x, reading, main.result)
             out.cause = cause
@@ -581,6 +757,7 @@ class _Evaluator:
                         update={
                             "scale": scale,
                             "text": f.text.replace(f.scale_word, label),
+                            "plain": f.plain.replace(f.scale_word, label),
                             "scale_word": label,
                         }
                     )
@@ -588,11 +765,31 @@ class _Evaluator:
                         renamed, corrected(renamed, main.x * f.scale / scale, style, stated)
                     )
                     shown_right += f", which is {right}"
+            if right == out.text or f.range_with:  # rounded like the report, it can look right
+                right = shown_right = out.recalculated
             out.headline = f"Wrong: the data gives {shown_right}."
         out.right = right
         # where a table header gives the unit, the bare figure is what belongs in the cell
         out.fix = out.corrected if right == with_unit(f, out.corrected) else right
         return out
+
+    def _right(self, f: Figure, main: _Judged, stated: bool) -> str:
+        """The right figure for a wrong one, with the unit, the currency and the direction that it
+        should have had."""
+        style, result = self.check.setup.style, main.result
+        turned = main.stated != "none" and (main.p < 0) != (main.x < 0)
+        x = abs(main.x) if turned or stated else main.x
+        if f.unit == "percent" and result.percentages:
+            text = f"{grouped(x, style, f.decimals)} percentage points"
+        elif f.unit in ("points", "bps") and result.formula == "change":
+            text = grouped(x / 100 if f.unit == "bps" else x, style, max(f.decimals, 1)) + "%"
+        elif f.currency and result.currency and not same_currency(f.currency, result.currency):
+            text = f"{amount(x, result.currency, style, f.decimals)} {f.scale_word}".rstrip()
+        else:
+            text = with_unit(f, corrected(f, x, style, stated))
+        return (
+            f"{'up' if main.x > 0 else 'down'} {text.lstrip(ALL_ARROWS + ' ')}" if turned else text
+        )
 
     def _unchecked(self, out: FigureResult, reason: str, no_answer: bool = False) -> FigureResult:
         out.verdict = "unchecked"
@@ -609,7 +806,7 @@ class _Evaluator:
                 if used:
                     try:  # a limit counts as used only when the calculation that uses it works
                         self.calc.compute(recipe)
-                    except CannotCheck:
+                    except (CannotCheck, ArithmeticError):
                         continue
                     self.limits |= used
         results = []
@@ -621,7 +818,12 @@ class _Evaluator:
                     )
                 )
                 continue
-            results.append(self.figure(f))
+            try:
+                results.append(self.figure(f))
+            except ArithmeticError:  # one odd figure must not take the other results away
+                results.append(
+                    self._unchecked(self.start(f), "The calculation can't be done exactly.")
+                )
         self._inside(results)
         return results
 

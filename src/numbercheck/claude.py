@@ -333,21 +333,25 @@ class Reader:
             if response.stop_reason is None:
                 raise _Interrupted  # the connection ended before the answer did
         except anthropic.APIStatusError as exc:
+            if started:  # it broke off in the middle, and what was written so far is billed
+                used.dollars = self._begun(job, message, text)
             raise _explained(exc, self.model) from exc
         except anthropic.APIConnectionError as exc:
             if started:
                 raise _Interrupted from exc
             raise CannotAsk("Claude could not be reached. Check the internet connection.") from exc
         except Cancelled:
-            # the connection was closed before the final count came, so this is an estimate
-            used.dollars = cost(
-                self._price, 0, tokens(text) * 2 + 500, cache_write=tokens(job.system + message)
-            )
+            used.dollars = self._begun(job, message, text)
             raise
         except (anthropic.AnthropicError, ValueError, OSError) as exc:
             raise _Interrupted from exc  # a stream that broke off or was not valid
         _count(response, used)
         return self._usable(job, ids, response)
+
+    def _begun[Item: _Answer](self, job: _Job[Item], message: str, text: str) -> Decimal:
+        """What an answer without its final count may have cost."""
+        sent = tokens(job.system) + tokens(job.shared) + tokens(message) + FORMAT_TOKENS
+        return cost(self._price, 0, tokens(text) * 2 + 500, cache_write=sent)
 
     def _usable[Item: _Answer](
         self, job: _Job[Item], ids: list[str], response: Any
@@ -413,19 +417,20 @@ def _count(response: Any, used: Usage) -> None:
 def _explained(exc: anthropic.APIStatusError, model: str) -> CannotAsk:
     """Plain words for the user. The API's own message could repeat what was sent, so it is not
     shown."""
-    if isinstance(exc, anthropic.AuthenticationError):
+    # an error in the middle of an answer comes with the status 200, so its type counts as well
+    if isinstance(exc, anthropic.AuthenticationError) or exc.type == "authentication_error":
         return CannotAsk("Claude did not accept the sign-in or API key.")
-    if isinstance(exc, anthropic.PermissionDeniedError):
+    if isinstance(exc, anthropic.PermissionDeniedError) or exc.type == "permission_error":
         return CannotAsk(f"This account may not use {model}.")
     if isinstance(exc, anthropic.NotFoundError):
         return CannotAsk(f"There is no model called {model}.")
-    if isinstance(exc, anthropic.RateLimitError):
+    if isinstance(exc, anthropic.RateLimitError) or exc.type == "rate_limit_error":
         return CannotAsk(
             "Claude is receiving too many requests from this account. Try again later."
         )
-    if exc.status_code >= 500:
+    if exc.status_code >= 500 or exc.type in ("overloaded_error", "api_error", "timeout_error"):
         return CannotAsk("Claude is not available right now. Try again later.")
-    if exc.status_code == 402 or "credit balance" in str(exc):
+    if exc.status_code == 402 or exc.type == "billing_error" or "credit balance" in str(exc):
         return CannotAsk("This Claude account has no credit left.")
     return CannotAsk(
         f"Claude did not accept the request (error {exc.status_code}). If this account keeps no data "

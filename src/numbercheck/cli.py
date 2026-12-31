@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import codecs
+import io
+import os
 import sys
 import textwrap
 import threading
+from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -33,6 +37,18 @@ No Claude sign-in or API key was found, so the report can't be read. Nothing was
   Sign in:       ant auth login   (the ant command: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
   or use a key:  set ANTHROPIC_API_KEY in your terminal
   or try:        numbercheck demo   (needs neither)"""
+
+
+def _plainer(problem: UnicodeError) -> tuple[str, int]:
+    """What to write where the output can't hold a character. A lost minus would change a figure."""
+    if not isinstance(problem, UnicodeEncodeError):
+        raise problem
+    plain = {"✓": "+", "✗": "x", "−": "-", "₹": "Rs "}
+    piece = problem.object[problem.start : problem.end]
+    return "".join(plain.get(c, "?") for c in piece), problem.end
+
+
+codecs.register_error("numbercheck", _plainer)
 
 
 def shown(text: str, longest: int = 2_000) -> str:
@@ -104,12 +120,11 @@ def _exports(parser: argparse.ArgumentParser) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # files on Windows often can't hold “✗” or “₹”
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(errors="numbercheck")
     args = _parser().parse_args(argv)
     try:
-        if args.command == "demo":
-            return _demo(args)
-        if args.command == "recheck":
-            return _recheck(args)
         if args.command == "serve":
             from .web.server import everywhere, serve
 
@@ -123,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
 
             server.run("stdio")
             return OK
-        return _check(args)
+        return {"check": _check, "demo": _demo, "recheck": _recheck}[args.command](args)
     except (NumberCheckError, OSError) as exc:
         message = f"{exc.strerror}: {exc.filename}" if isinstance(exc, OSError) else str(exc)
         print(f"NumberCheck could not finish. {shown(message)}", file=sys.stderr)
@@ -134,7 +149,58 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _load(path: Path) -> tuple[str, bytes]:
-    return path.name, path.read_bytes()
+    name = path.name.encode("utf-8", "replace").decode()  # Linux allows names that are not text
+    return name, path.read_bytes()
+
+
+# Files to write ---------------------------------------------------------------------------------------
+
+
+def _outputs(args: argparse.Namespace, inputs: list[Path | None]) -> None:
+    """Refuse a place that can't be written, before Claude is paid, and a file that is needed."""
+    seen: list[Path] = []
+    for option in ("json", "html", "csv", "save_answers"):
+        path: Path | None = getattr(args, option, None)
+        if path is None:
+            continue
+        name = f"--{option.replace('_', '-')} {path}"
+        if any(i is not None and _same_file(path, i) for i in inputs):
+            raise NumberCheckError(
+                f"{name} would replace a file that this check reads. Choose another name."
+            )
+        if any(_same_file(path, other) for other in seen):
+            raise NumberCheckError(f"{name} is given for two files. Choose another name for one.")
+        if path.is_dir():
+            raise NumberCheckError(f"{name} is a folder. Add a file name.")
+        if not path.parent.is_dir():
+            raise NumberCheckError(f"{name} can't be written: there is no folder {path.parent}.")
+        if not os.access(path if path.exists() else path.parent, os.W_OK):
+            raise NumberCheckError(f"{name} can't be written: this place is protected.")
+        seen.append(path)
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    if a.exists() and b.exists():
+        return a.samefile(b)  # also through a link, or in capitals where those don't matter
+    return a.resolve() == b.resolve()
+
+
+class _Files:
+    """Writes the files that were asked for. One that fails must not take the result with it."""
+
+    def __init__(self) -> None:
+        self.told: list[str] = []
+        self.failed: list[str] = []
+
+    def write(self, path: Path | None, what: str, content: Callable[[], bytes]) -> None:
+        if path is None:
+            return
+        try:
+            path.write_bytes(content())
+            self.told.append(f"{what}: {shown(str(path))}")
+        except Exception as exc:  # whatever it is, the result was paid for and has to be shown
+            why = exc.strerror if isinstance(exc, OSError) else type(exc).__name__
+            self.failed.append(f"{what} was not written. {why}: {shown(str(path))}")
 
 
 def _setup(args: argparse.Namespace) -> Setup:
@@ -166,6 +232,7 @@ def _held_back(names: list[str], prepared_tables: list[str]) -> list[tuple[str, 
 
 def _demo(args: argparse.Namespace) -> int:
     folder = EXAMPLES / "meridian"
+    _outputs(args, list(folder.iterdir()))
     prepared = run.prepare(
         _load(folder / "report.md"),
         [_load(folder / "sales.csv")],
@@ -173,7 +240,7 @@ def _demo(args: argparse.Namespace) -> int:
     )
     try:
         answers = run.read_answers((folder / "answers.json").read_bytes())
-        return _report(run.finish(prepared, answers), prepared, args)
+        return _report(run.finish(prepared, answers), prepared, args, _Files())
     finally:
         prepared.close()
 
@@ -191,7 +258,9 @@ def _recheck(args: argparse.Namespace) -> int:
         "every result came out as saved. Claude was not asked."
     )
     print(
-        "This does not show who made the file. Names and notes in it can be edited, and so can "
+        "This does not show who made the file. Nobody can work out from the files who read the "
+        "sentences, with which model and when, whether that was blind, or whether a label “changed "
+        "after the result was shown” was taken out. These, names and notes can be edited, and so can "
         "results together with their calculations."
     )
     return OK
@@ -204,6 +273,7 @@ def _check(args: argparse.Namespace) -> int:
         limit = Decimal(0)
     if not limit.is_finite() or limit <= 0:
         raise NumberCheckError("--max-cost needs an amount in dollars, such as 1.00.")
+    _outputs(args, [args.report, *args.data, args.setup, args.replay])
     prepared = run.prepare(_load(args.report), [_load(p) for p in args.data], _setup(args))
     try:
         if args.hold_back:
@@ -219,6 +289,11 @@ def _check(args: argparse.Namespace) -> int:
             return FAILED
         if args.replay:
             answers = run.read_answers(args.replay.read_bytes())
+            told = (
+                f"The answers come from the file {shown(args.replay.name, 100)}. Who read the "
+                "sentences, and whether that was blind, is only what this file says."
+            )
+            answers.notes = list(dict.fromkeys([*answers.notes, told]))
         else:
             if not credentials_found():
                 print(HOW_TO_SIGN_IN, file=sys.stderr)
@@ -227,9 +302,11 @@ def _check(args: argparse.Namespace) -> int:
                 print("Nothing was sent.", file=sys.stderr)
                 return FAILED
             answers = _ask(prepared, limit, args.second_read)
-        if args.save_answers:
-            args.save_answers.write_text(answers.model_dump_json(indent=1), encoding="utf-8")
-        return _report(run.finish(prepared, answers), prepared, args)
+        files = _Files()
+        files.write(
+            args.save_answers, "Answers", lambda: answers.model_dump_json(indent=1).encode()
+        )
+        return _report(run.finish(prepared, answers), prepared, args, files)
     finally:
         prepared.close()
 
@@ -289,7 +366,12 @@ def _ask(prepared: Prepared, limit: Decimal, second: bool) -> run.Answers:
 # Printing -----------------------------------------------------------------------------------------
 
 
-def _report(result: CheckResult, prepared: Prepared, args: argparse.Namespace) -> int:
+def _report(
+    result: CheckResult, prepared: Prepared, args: argparse.Namespace, files: _Files
+) -> int:
+    files.write(args.json, "Full record", lambda: export.as_json(result))
+    files.write(args.html, "Report to read or print", lambda: export.as_html(result, prepared))
+    files.write(args.csv, "Table", lambda: export.as_csv(result))
     check = prepared.check
     print(f"NumberCheck {result.version} · {shown(result.report.name)}\n")
     print(result.summary.sentence() + "\n")
@@ -311,6 +393,8 @@ def _report(result: CheckResult, prepared: Prepared, args: argparse.Namespace) -
     print()
     _footer(prepared)
     a = result.answers
+    for note in a.notes:
+        print(f"Note: {shown(note)}")
     model = f" ({', '.join(shown(m) for m in a.models)})" if a.models else ""
     print(f"Sentences read by {a.source}{model}, {a.blindness}. Second read: "
           f"{'yes' if a.second is not None else 'no'}.")  # fmt: skip
@@ -321,15 +405,11 @@ def _report(result: CheckResult, prepared: Prepared, args: argparse.Namespace) -
         )
         for problem in a.usage.problems:
             print(f"Problem: {shown(problem)}")
-    if args.json:
-        args.json.write_bytes(export.as_json(result))
-        print(f"Full record: {args.json}")
-    if args.html:
-        args.html.write_bytes(export.as_html(result, prepared))
-        print(f"Report to read or print: {args.html}")
-    if args.csv:
-        args.csv.write_bytes(export.as_csv(result))
-        print(f"Table: {args.csv}")
+    for line in files.told:
+        print(line)
+    if files.failed:
+        print("\n".join(files.failed), file=sys.stderr)
+        return FAILED
     return exit_code(result)
 
 

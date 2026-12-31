@@ -9,10 +9,9 @@ from typing import Any
 import duckdb
 
 from . import limits
+from .data_model import ROW_NUMBER as ROW_NUMBER
 from .data_model import Table
 from .errors import NumberCheckError
-
-ROW_NUMBER = "row in the file"
 
 
 class QueryFailed(NumberCheckError):
@@ -39,6 +38,7 @@ class Store:
         self._lock = threading.Lock()
         for setting in (
             f"memory_limit = '{limits.QUERY_MEMORY}'",
+            "temp_directory = ''",  # else rows could end up on disk in the current folder
             "threads = 2",
             "TimeZone = 'UTC'",
             "preserve_insertion_order = true",
@@ -59,13 +59,22 @@ class Store:
             names.append(f"c{i} AS {qi(column.name)}")
         kinds.append("'r': 'BIGINT'")
         names.append(f"r AS {qi(ROW_NUMBER)}")
-        self._con.execute(
+        # without new_line, a line break inside the first cell would be taken for the usual one
+        sql = (
             f"CREATE TABLE {qi(table.name)} AS SELECT {', '.join(names)} FROM read_csv(?, "  # noqa: S608 - quoted names
             f"columns = {{{', '.join(kinds)}}}, header = false, auto_detect = false, delim = ',', "
-            "quote = '\"', escape = '\"', nullstr = '', max_line_size = 20000000)",
-            [table.path],
+            "quote = '\"', escape = '\"', nullstr = '', new_line = '\\n', max_line_size = 20000000)"
         )
-        loaded = self.rows(f"SELECT count(*) FROM {qi(table.name)}")[0][0]  # noqa: S608
+        try:
+            self._con.execute(sql, [table.path])
+            loaded = self.rows(f"SELECT count(*) FROM {qi(table.name)}")[0][0]  # noqa: S608
+        except duckdb.OutOfMemoryException as exc:
+            raise NumberCheckError("The data needs too much memory to be checked.") from exc
+        except (duckdb.Error, QueryFailed) as exc:
+            raise NumberCheckError(
+                "The data could not be loaded, so nothing was checked. Save the data file again "
+                "in the program it comes from, and try once more."
+            ) from exc
         if loaded != table.rows:
             raise NumberCheckError(
                 "The data could not be loaded completely, so nothing was checked."

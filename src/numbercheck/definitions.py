@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Any, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
@@ -192,6 +192,12 @@ def _same_values(name: str, read: list[Filter], used: list[Filter], table: Table
     return one is not None and one == other
 
 
+def same_condition(name: str, one: list[Filter], other: list[Filter], table: Table) -> bool:
+    """Whether two lists of conditions ask the same of a column, perhaps in different words."""
+    a, b = ({k for f in x if f.column == name for k in _filter_keys(f)} for x in (one, other))
+    return a == b or _same_values(name, one, other, table)
+
+
 # Meanings agreed before, from setup.yaml ---------------------------------------------------------
 
 
@@ -201,27 +207,113 @@ class Agreed(NamedTuple):
     keys: dict[str, Definition]  # the terms that now have an agreed meaning
 
 
+# words that say when, or how much of it, and never what is measured
+_EMPTY = re.compile(
+    r"the|our|its|of|in|for|during|total|overall|all|combined|reported|this|last|"
+    r"(?:quarter|month|year|annual)(?:ly)?|period|q[1-4]|[1-4]q|h[12]|[12]h|(?:fy|cy)?\d{2}(?:\d{2})?|"
+    r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|"
+    r"oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+)
+
+
+def _has(text: str, words: str) -> bool:
+    return bool(words) and f" {words} " in f" {text} "
+
+
+def _values_of(part: Part, but: set[str]) -> set[str]:
+    """The words of the values that a part picks, except in some columns."""
+    picked = [v for f in part.filters if f.column not in but and f.op != "!=" for v in f.values]
+    return {w for v in picked if isinstance(v, str) for w in normal(v).split()}
+
+
 def find(definitions: list[Definition], part: Part) -> Definition | None:
-    word = normal(part.term)
-    fits = [d for d in definitions if word in d.names and d.table in ("", part.table)]
-    return max(fits, key=lambda d: bool(d.table), default=None)
+    """The agreed meaning of a part's term. "Net sales in Q2" is still net sales, and so is "South
+    net sales" when the part picks the South. "Gross sales" is not "sales"."""
+    fits = [d for d in definitions if d.table in ("", part.table)]
+    whole = normal(part.term)
+    core = " ".join(w for w in whole.split() if not _EMPTY.fullmatch(w))
+
+    def known(d: Definition) -> bool:
+        if whole in d.names or core in d.names:
+            return True
+        picked = _values_of(part, {f.column for f in d.filters})
+        return any(
+            _has(core, name) and set(core.split()) - set(name.split()) <= picked for name in d.names
+        )
+
+    exact = [d for d in fits if whole in d.names] or [d for d in fits if known(d)]
+    return max(exact, key=lambda d: bool(d.table), default=None)
 
 
-def agree(recipes: list[Recipe], definitions: list[Definition], tables: dict[str, Table]) -> Agreed:
-    """Use the agreed meaning wherever its term is used. A conflict with the sentence becomes a
-    doubt, so nothing that was dropped or not used can end up Correct without a word."""
+def _measures(d: Definition, part: Part) -> bool:
+    """Whether a part works out the same thing as a definition, apart from its conditions."""
+    same = part.function == d.function or {part.function, d.function} <= set(AGGREGATES)
+    other = part.other_column if part.combine != "none" else None
+    return same and (part.column, part.combine, other) == (d.column, d.combine, d.other_column)
+
+
+def _meant(definitions: list[Definition], part: Part, said: str, table: Table) -> tuple[Definition | None, str]:  # fmt: skip
+    """The agreed meaning that the report's own words ask for, when the part measures the same
+    but calls it something else. Where that is not certain, the name that should have been used."""
+    text, term = normal(said), normal(part.term)
+    nameless = term in ("", normal(part.column or ""))  # then the report's own words must do
+    for d in definitions:
+        agreed = d.part(part.table).filters
+        columns = {f.column for f in agreed}
+        if d.table not in ("", part.table) or not _measures(d, part):
+            continue
+        if all(same_condition(c, part.filters, agreed, table) for c in columns):
+            continue  # it is used, whatever it is called
+        for name in sorted(d.names, key=len, reverse=True):
+            if not _has(text, name) or (_has(text, term) and _has(term, name)):
+                continue  # the report says something longer here, such as "gross sales"
+            if nameless or _has(name, term):
+                if not any(_has(text.replace(name, "|"), x) for x in (term, name.split()[-1])):
+                    return d, ""
+            elif not _has(text, term) and not any(_apart(c, part.filters, agreed, table) for c in columns):  # fmt: skip
+                return None, d.name
+    return None, ""
+
+
+def _apart(name: str, one: list[Filter], other: list[Filter], table: Table) -> bool:
+    """Whether two lists of conditions have no row in common, as "is Cancelled" and "is not
+    Cancelled"."""
+    column = table.column(name)
+    if column is None:
+        return False
+    a, b = (_left([f for f in x if f.column == name], column) for x in (one, other))
+    return a is not None and b is not None and not a & b
+
+
+def agree(
+    recipes: list[Recipe],
+    definitions: list[Definition],
+    tables: dict[str, Table],
+    said: Mapping[str, str],
+) -> Agreed:
+    """Use the agreed meaning wherever its term is used. `said` holds the report's own words for
+    each number. A conflict with them becomes a doubt, so nothing that was dropped or not used can
+    end up Correct without a word."""
     if not definitions:
         return Agreed(recipes, {}, {})
     doubts: dict[str, list[str]] = {}
     keys: dict[str, Definition] = {}
 
     def apply(id: str, part: Part) -> Part:
-        meaning, table = find(definitions, part), tables.get(part.table)
-        if meaning is None or table is None:
+        table = tables.get(part.table)
+        if table is None:
             return part
 
         def doubt(text: str) -> None:
             doubts.setdefault(id, []).append(text)
+
+        meaning = find(definitions, part)
+        if meaning is None:
+            meaning, missed = _meant(definitions, part, said.get(id, ""), table)
+            if missed:
+                doubt(f"The report says “{one_line(missed, 60)}”, but its agreed meaning was not used, because the calculation calls it “{part.term}”.")  # fmt: skip
+            if meaning is None:
+                return part
 
         name = one_line(meaning.name, 60)
         if column := missing_column(meaning, table):

@@ -8,6 +8,7 @@ from typing import Annotated, Any, Literal
 
 import yaml
 from pydantic import BaseModel, BeforeValidator, ConfigDict, ValidationError, model_validator
+from pydantic_core import PydanticSerializationError
 
 from . import limits
 from .data_model import DateOrder
@@ -40,7 +41,14 @@ SCALES: dict[ScaleName, Decimal] = {
 }
 
 
+def plain_name(column: str) -> str:
+    """A column's name as people mean it: "net  sales" is the column "Net Sales"."""
+    return " ".join(column.split()).casefold()
+
+
 def _month(value: Any) -> Any:
+    if isinstance(value, str) and re.fullmatch(r"0?[1-9]|1[0-2]", value):
+        return int(value)
     if isinstance(value, str):
         matches = [
             i for i, m in enumerate(_MONTHS, 1) if len(value) >= 3 and m.startswith(value.lower())
@@ -87,6 +95,12 @@ class Amounts(_Strict):
     scale: ScaleName | None = None
     columns: dict[str, ColumnAmount] = {}  # only for columns that differ from the rest
 
+    def of(self, column: str) -> ColumnAmount | None:
+        """What was set for a column. Capitals and spaces don't matter."""
+        wanted = plain_name(column)
+        same = [amount for name, amount in self.columns.items() if plain_name(name) == wanted]
+        return self.columns.get(column) or next(iter(same), None)
+
 
 class Setup(_Strict):
     company: str = ""
@@ -128,12 +142,13 @@ class _NoAliases(yaml.SafeLoader):
         return super().compose_node(parent, index)
 
     def construct_mapping(self, node: Any, deep: bool = False) -> Any:
-        keys = [self.construct_object(k, deep=True) for k, _ in node.value]
-        for key in keys:
+        seen: set[str] = set()
+        for key in (self.construct_object(k, deep=True) for k, _ in node.value):
             if not isinstance(key, str):
                 raise SetupError("Every name in the setup file must be text.")
-            if keys.count(key) > 1:
+            if key in seen:
                 raise SetupError(f"The setup file sets {key!r} twice.")
+            seen.add(key)
         return super().construct_mapping(node, deep=deep)
 
 
@@ -141,8 +156,15 @@ def _as_written(loader: _NoAliases, node: yaml.ScalarNode) -> str:
     return str(node.value)
 
 
+def _whole_number(loader: _NoAliases, node: yaml.ScalarNode) -> int | str:
+    """YAML reads 0123 as 83 and 12:30 as 750. Only what everybody reads as a number is one."""
+    text = str(node.value)
+    return int(text) if re.fullmatch(r"-?(?:0|[1-9]\d{0,17})", text) else text
+
+
 for _tag in ("float", "timestamp", "value"):  # 2.5, 2026-10-05 and a plain = stay as written
     _NoAliases.add_constructor(f"tag:yaml.org,2002:{_tag}", _as_written)
+_NoAliases.add_constructor("tag:yaml.org,2002:int", _whole_number)
 
 
 def read_setup(content: bytes) -> Setup:
@@ -158,12 +180,18 @@ def read_setup(content: bytes) -> Setup:
         raise SetupError(f"The setup file is not valid YAML{where}.") from exc
     except RecursionError as exc:
         raise SetupError("The setup file is nested too deeply.") from exc
+    except (ValueError, LookupError, TypeError, AttributeError) as exc:  # such as !!bool maybe
+        raise SetupError("The setup file holds a value that does not fit its YAML tag.") from exc
     if raw is None:
         return Setup()
     if not isinstance(raw, dict):
         raise SetupError("The setup file must be a list of names and values.")
     try:
-        return Setup.model_validate(raw)
+        setup = Setup.model_validate(raw)
+        setup.model_dump_json()  # an escape such as "\ud83d" is half a character, and can't be saved
+        return setup
+    except PydanticSerializationError as exc:
+        raise SetupError("The setup file holds a character that is not complete.") from exc
     except ValidationError as exc:
         first = exc.errors()[0]
         name = ".".join(str(x) for x in first["loc"]) or "the file"

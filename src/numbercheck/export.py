@@ -23,6 +23,7 @@ from .document import visible
 from .engine import LABELS
 from .errors import NumberCheckError
 from .recipe import one_line
+from .review import Earlier, standing
 from .run import VERSION, CheckResult, Prepared, finish, prepare, sha256
 
 _PLAIN = re.compile(r"[-+−]?[\d.,\s]+%?")
@@ -64,8 +65,14 @@ def _signed(who: str, when: str) -> str:
     return f"{who}, {when[:10]}" if who else ""
 
 
+def _before(e: Earlier) -> str:
+    """A decision that was about another result."""
+    then = f" (it was “{e.result}”)" if e.result else ", as far as is known"
+    return f"{e.what} by {_signed(e.who, e.at)}, before the result changed{then}"
+
+
 def _rows(result: CheckResult, meaning: dict[str, str]) -> list[list[str]]:
-    marks = result.review.marks
+    marks = standing(result.review.marks, result.figures)
     rows = []
     for f in result.figures:
         mark = marks.get(f.id)
@@ -81,6 +88,10 @@ def _rows(result: CheckResult, meaning: dict[str, str]) -> list[list[str]]:
             decided.append("overruled by " + _signed(mark.overruled_by, mark.overruled_at))
         if mark and mark.reviewed_by:
             decided.append("reviewed by " + _signed(mark.reviewed_by, mark.reviewed_at))
+        for e in mark.earlier if mark else []:
+            decided.append(_before(e))
+            if e.note:
+                notes.append(f"Overruled before the result changed: {e.note}")
         rows.append(
             ["number", f.id, f.text, LABELS[f.verdict], f.recalculated,
              f.right if f.verdict == "wrong" else "", f.cause, " ".join(notes), f.explanation,
@@ -154,7 +165,7 @@ def as_html(result: CheckResult, prepared: Prepared) -> bytes:
             blocks=grouped(pages(prepared.check)),
             report_kind=prepared.check.report.kind,
             figures={f.id: f for f in result.figures},
-            marks=review.marks,
+            marks=standing(review.marks, result.figures),
             terms=prepared.terms(result.answers, review),
             meaning=lambda d: meaning_text(d, result.setup),
             many_tables=len(prepared.check.tables) > 1,

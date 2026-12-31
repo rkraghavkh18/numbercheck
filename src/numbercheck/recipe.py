@@ -8,9 +8,9 @@ The only values Claude can write are filter values, and those are always shown t
 from __future__ import annotations
 
 import re
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 Status = Literal["calculate", "condition", "not_in_data", "not_supported", "not_a_figure"]
 Formula = Literal["value", "difference", "change", "ratio", "ratio_change"]
@@ -26,10 +26,21 @@ PARTS_NEEDED: dict[Formula, int] = {
     "ratio": 2,
     "ratio_change": 4,
 }
+# A sentence never asks for as many conditions in one part, or values in one condition
+MOST_FILTERS = 12
+MOST_VALUES = 500
 
 
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _whole_characters(cls, given: Any) -> Any:
+        """JSON can hold half a character, which can't be written to any file or page."""
+        if isinstance(given, list):
+            return [cls._whole_characters(x) for x in given]
+        return given.encode("utf-8", "replace").decode() if isinstance(given, str) else given
 
 
 class Ref(_Strict):

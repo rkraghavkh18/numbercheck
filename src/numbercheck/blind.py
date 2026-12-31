@@ -20,13 +20,16 @@ from .data_model import Column, Table
 from .document import Block, Report, Span, visible
 from .explain import part_text
 from .finder import Figure, Findings, NotFigure, sentences
+from .numerals import CURRENCY_SYMBOLS, SCALE_NAMES
 from .periods import read_period, show
-from .recipe import Filter, Part, Reading, Recipe, one_line
+from .recipe import Filter, Part, Reading, Recipe, Ref, one_line
 from .setup_file import SCALES, Setup
 
 HIDDEN = "[[?]]"
+NOT_SHOWN = "(a value that is not shown)"
+_WHEN = ("a date", "a month", "a period", "a year", "a time")
 _TAG = re.compile(r"<(?=\s*/?\s*untrusted)", re.IGNORECASE)
-_DEFINITION = re.compile(
+DEFINES = re.compile(
     r"\b(?:exclud\w*|includ\w*|defin\w*|means?|refers?\s+to|calculated\s+(?:as|from|on)|"
     r"counted\s+(?:as|when|only)|net\s+of|unless|do(?:es)?\s+not\s+count)\b|"
     r"\ball\s+(?:figures|amounts|numbers|values)\b",
@@ -48,9 +51,16 @@ class Cover:
     45652500 is covered when the report says 4.57 crore."""
 
     _NUMBER = re.compile(r"\d(?:[\d.,'’\u00a0\u202f]*\d)?")
-    _SIGN = re.compile(r"[₹$€£¥]\s*$|\b(?:Rs|INR|USD|EUR|GBP)\.?\s*$", re.IGNORECASE)
+    _SIGN = re.compile(
+        r"[₹$€£¥₩₺₪฿₫₱₦]\s*$|(?<![^\W\d])(?:"
+        + "|".join(sorted(re.escape(x) for x in CURRENCY_SYMBOLS if x.isalpha()))
+        + r")\.?\s*$",
+        re.IGNORECASE,
+    )
     _UNIT = re.compile(
-        r"\s*(?:%|per\s?cent|percent|crores?\b|lakhs?\b|[mb]illion\b|thousand\b|cr\b|points\b|bps\b)",
+        r"[\s_-]*(?:%|(?:per\s?cent|percent|pct|percentage|points?|pts|bps?|ppts?|pps?|x|times|"
+        + "|".join(sorted(map(re.escape, SCALE_NAMES), key=len, reverse=True))
+        + r")(?![^\W\d_]))",
         re.IGNORECASE,
     )
 
@@ -71,7 +81,11 @@ class Cover:
     def _known(self, text: str, start: int, end: int) -> bool:
         number = text[start:end]
         digits = self._digits(number)
-        if digits in self.all and (self._SIGN.search(text[:start]) or self._UNIT.match(text, end)):
+        if digits in self.all and (
+            self._SIGN.search(text[:start])
+            or self._UNIT.match(text, end)
+            or re.search(r"\d\.\d", number)
+        ):
             return True
         if self._length(number) < 3:
             return False  # as in "Q2" or "size 10"
@@ -85,15 +99,20 @@ class Cover:
                 return True
         return False
 
+    def find(self, text: str) -> list[Span]:
+        """The places where a figure of the report stands."""
+        return [
+            Span(*m.span()) for m in self._NUMBER.finditer(text) if self._known(text, *m.span())
+        ]
+
     def hide(self, text: str) -> str:
         """Text from the data as Claude may see it."""
         text = visible(text)
         out, at = "", 0
-        for m in self._NUMBER.finditer(text):
-            if self._known(text, m.start(), m.end()):
-                out += escape(text[at : m.start()])
-                out += (" " if out.endswith("[") else "") + HIDDEN
-                at = m.end()
+        for start, end in self.find(text):
+            out += escape(text[at:start])
+            out += (" " if out.endswith("[") else "") + HIDDEN
+            at = end
         return out + _spaced(out, escape(text[at:]))
 
     def quoted(self, text: str) -> str:
@@ -139,6 +158,11 @@ class Mask:
         cuts += [_Cut(x.start, x.end, HIDDEN) for x in findings.unread]
         self.stray = _stray(report.text, cuts, findings.not_figures)
         cuts += [_Cut(x.start, x.end, HIDDEN) for x in self.stray]
+        # a file name or a code can hold a figure: "sales-4.57cr.pdf"
+        cover = Cover(findings.figures)
+        for x in findings.not_figures:
+            if x.reason not in _WHEN:
+                cuts += [_Cut(x.start + a, x.start + b, HIDDEN) for a, b in cover.find(x.text)]
         self.cuts = sorted(cuts)
         for one, two in zip(self.cuts, self.cuts[1:], strict=False):
             if two.start < one.end:
@@ -234,7 +258,7 @@ def definitions(mask: Mask, findings: Findings) -> list[str]:
         if block.kind in ("paragraph", "item"):
             for s in sentences(mask.report.text, block.start, block.end):
                 text = mask.report.text[s.start : s.end]
-                if len(text) < 400 and _DEFINITION.search(text):
+                if len(text) < 400 and DEFINES.search(text):
                     out.append(mask.text(s.start, s.end).strip())
     return out[:20]
 
@@ -381,23 +405,47 @@ def describe_data(
     return "\n".join(lines).strip()
 
 
+def values_sent(calc: Calculator, columns: list[ColumnView]) -> dict[tuple[str, str], set[str]]:
+    """The values that Claude is given, by table and column."""
+    listed = {(v.table, v.name) for v in columns if v.values_sent}
+    return {
+        (t.name, c.name): set(c.values)
+        for t in calc.tables.values()
+        for c in t.columns
+        if (t.name, c.name) in listed
+    }
+
+
+def without_values(
+    part: Part, sent: dict[tuple[str, str], set[str]], own: Iterable[str] = ()
+) -> Part:
+    """The part with only the values in its filters that Claude is given, or wrote itself."""
+    known = set(own)
+
+    def shown(column: str, v: str | Ref) -> str | Ref:
+        given = any(
+            v in values
+            for (table, name), values in sent.items()
+            if name == column and part.table in ("", table)
+        )
+        return v if isinstance(v, Ref) or v in known or given else NOT_SHOWN
+
+    filters = [
+        f.model_copy(update={"values": [shown(f.column, v) for v in f.values]})
+        for f in part.filters
+    ]
+    return part.model_copy(update={"filters": filters})
+
+
 def agreed_terms(
     calc: Calculator, setup: Setup, withheld: set[tuple[str, str]], cover: Cover
 ) -> list[str]:
     """The meanings from setup.yaml. A value is only written out when that column's values are
     sent anyway, so neither a withheld value nor a limit can get out this way."""
-    sent = {v.name for v in column_views(calc, withheld, cover) if v.values_sent}
-    listed = {
-        c.name: set(c.values) for t in calc.tables.values() for c in t.columns if c.name in sent
-    }
+    sent = values_sent(calc, column_views(calc, withheld, cover))
     out = []
     for d in setup.definitions:
-        part = d.part()
-        for f in part.filters:
-            f.values = [
-                v if v in listed.get(f.column, set()) else "(a value that is not shown)"
-                for v in f.values
-            ]
+        part = without_values(d.part(), sent)
         words = f" (also {', '.join(cover.quoted(s) for s in d.synonyms)})" if d.synonyms else ""
         where = f" in table {cover.quoted(d.table)}" if d.table else ""
         part.table = ""

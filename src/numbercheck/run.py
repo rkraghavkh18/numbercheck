@@ -6,6 +6,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import re
 from collections.abc import Iterable
 from importlib.metadata import version
 from typing import Literal
@@ -22,6 +23,7 @@ from .blind import (
     column_views,
     describe_data,
     split,
+    values_sent,
 )
 from .claude import Reader, Usage
 from .definitions import AGGREGATES, Agreed, Definition, agree, normal
@@ -42,7 +44,8 @@ from .prompts import FIRST_READ
 from .recipe import Recipe, one_line, tidy
 from .review import Review, Term, decide, terms
 from .second_read import Opinion, SecondRequest, second_request
-from .setup_file import Setup
+from .setup_file import Setup, plain_name
+from .store import qi
 
 VERSION = version("numbercheck")
 Blindness = Literal["blind", "blindness requested, not guaranteed"]
@@ -68,6 +71,7 @@ class Answers(BaseModel):
     recipes: list[Recipe]
     second: list[SavedOpinion] | None = None  # None when there was no second read
     changed: list[str] = []  # numbers whose calculation was changed after a result was shown
+    notes: list[str] = []  # what a reader has to know about how the answers came about
     usage: Usage | None = None
 
 
@@ -113,13 +117,20 @@ class Prepared:
             if not any(column == c and table in ("", t) for t, c in columns):
                 raise NumberCheckError(f"There is no column “{column}” to hold back.")
         for name in check.setup.withhold:  # a slip here would send what should stay
-            found = {(t, c) for t, c in columns if c.casefold() == name.strip().casefold()}
+            found = {(t, c) for t, c in columns if plain_name(c) == plain_name(name)}
             if not found:
                 raise NumberCheckError(
                     f"The setup holds back the column “{name}”, but the data has no such column. "
                     "Correct the name in the setup, or take it out."
                 )
             self.withheld |= found
+        names = {plain_name(c) for _, c in columns}
+        for name in check.setup.amounts.columns:  # a slip here would read amounts in a wrong scale
+            if plain_name(name) not in names:
+                raise NumberCheckError(
+                    f"The setup says what the amounts in the column “{name}” are in, but the data "
+                    "has no such column. Correct the name in the setup, or take it out."
+                )
 
     @property
     def request(self) -> Request:
@@ -157,26 +168,54 @@ class Prepared:
             for v in c.values
         }
         # what a column is called is no reason to pick single rows, so only the report counts
-        return Origin("\n".join(p.text for p in self.request.parts), listed, agreed)
+        return Origin(self.check, self.mask, listed, agreed)
 
     def read(self, recipes: list[Recipe]) -> Agreed:
         """Claude's recipes with the real names, and with the meanings from setup.yaml."""
         real = [tidy(self.names.restore(r)) for r in recipes]
-        return agree(real, self.check.setup.definitions, self.check.tables)
+        said = {id: self.check.said(f) for id, f in self.check.figures.items()}
+        return agree(real, self.check.setup.definitions, self.check.tables, said)
 
     def second_request(self, recipes: list[Recipe]) -> SecondRequest:
         check = self.check
         known = agreed_terms(check.calculator, check.setup, self.withheld, self.cover)
+        own = {r.id: _written(self.names.restore(r)) for r in recipes}
         read = self.read(recipes).recipes
-        return second_request(check, self.mask, read, known, self.cover, self.columns)
+        return second_request(check, self.mask, read, known, self.cover, self.columns, own)
 
     def terms(self, answers: Answers, review: Review) -> list[Term]:
         """How the report's terms were read, for the person to confirm or change."""
         read = self.read(answers.recipes)
         return terms(read.recipes, review, read.keys)
 
+    def not_given(self, text: str, recipes: list[Recipe]) -> list[str]:
+        """The values from the data in a text that Claude was not given and did not write itself,
+        the longest first. They come from an agreed meaning or from a likely cause."""
+        calc = self.check.calculator
+        sent = values_sent(calc, self.columns)
+        given = {v for values in sent.values() for v in values}
+        for r in recipes:
+            given |= _written(self.names.restore(r))
+        found = {v for r in self.read(recipes).recipes for v in _written(r)}
+        for t in calc.tables.values():
+            for c in t.columns:
+                if c.kind == "text" and (t.name, c.name) not in sent:
+                    name = qi(c.name)
+                    rows = calc.store.rows(
+                        f"SELECT DISTINCT {name} FROM {qi(t.name)} WHERE contains(?, {name})",  # noqa: S608 - quoted names
+                        [text],
+                    )
+                    # "5" would be found in every other result
+                    found |= {v for (v,) in rows if re.search(r"[^\W\d_]", v) or len(v) >= 4}
+        return sorted(found - given, key=lambda v: (-len(v), v))
+
     def close(self) -> None:
         self.check.close()
+
+
+def _written(recipe: Recipe) -> set[str]:
+    """The filter values that Claude wrote itself."""
+    return {v for p in recipe.parts for f in p.filters for v in f.values if isinstance(v, str)}
 
 
 def prepare(
@@ -236,7 +275,8 @@ def finish(prepared: Prepared, answers: Answers, review: Review | None = None) -
             "they can't be used here."
         )
     read = prepared.read(answers.recipes)
-    recipes, changed = decide(read.recipes, review, set(read.keys))
+    decided = decide(read.recipes, review, set(read.keys))
+    recipes = decided.recipes
     second: dict[str, tuple[SecondRead, str]] | None = None
     if answers.second is not None:
         given = {(o.id, o.key): o for o in answers.second}
@@ -244,15 +284,18 @@ def finish(prepared: Prepared, answers: Answers, review: Review | None = None) -
         for q in prepared.second_request(answers.recipes).questions:
             o = given.get((q.id, q.key()))
             second[q.id] = (o.answer, o.reason) if o else ("missing", "")
-        for id in changed:  # the second read was about the calculation before the person's change
+        for id in decided.main:  # the second read was about the calculation before the change
             second[id] = ("same", "")
     doubts = dict(read.doubts)
     confirmed = [*check.setup.definitions, *(t.meaning for t in review.terms)]
-    for id, found in prepared.origin(confirmed).doubts(recipes, check.tables).items():
+    for id, found in prepared.origin(confirmed).doubts(recipes).items():
         doubts[id] = [*doubts.get(id, []), *found]
     results = evaluate(check, recipes, second, doubts)
+    changed = {*decided.changed, *answers.changed}
+    # the two ends of a range are one claim, with one calculation
+    changed |= {f.range_with for f in check.findings.figures if f.id in changed and f.range_with}
     for result in results:
-        result.changed_after_result = result.id in changed or result.id in answers.changed
+        result.changed_after_result = result.id in changed
     return CheckResult(
         created=now(),
         report=FileUsed(name=check.report.name, sha256=check.report.sha256),
@@ -263,7 +306,11 @@ def finish(prepared: Prepared, answers: Answers, review: Review | None = None) -
         figures=results,
         not_figures=check.findings.not_figures,
         not_read=check.not_read,
-        notices=prepared.notices + (answers.usage.problems if answers.usage else []),
+        notices=[
+            *prepared.notices,
+            *(answers.usage.problems if answers.usage else []),
+            *answers.notes,
+        ],
         questions=check.questions(),
         answers=answers,
         review=review,

@@ -8,6 +8,7 @@ a check: only a person can, on the review page.
 from __future__ import annotations
 
 import functools
+import re
 import threading
 from collections.abc import Callable
 from pathlib import Path
@@ -19,9 +20,11 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 from . import jobs
+from .blind import HIDDEN, NOT_SHOWN
 from .engine import LABELS, FigureResult
 from .errors import NumberCheckError
 from .recipe import Recipe
+from .run import Prepared
 from .setup_file import ScaleName, Setup, read_setup
 from .web.server import App
 
@@ -164,10 +167,20 @@ def start_check(
         check_id=job.id,
         numbers=len(check.figures),
         parts=len(prepared.request.parts),
-        please_ask_the_user=[q.text for q in check.questions()],
-        not_read=check.not_read,
-        notices=prepared.notices,
+        please_ask_the_user=_covered(prepared, [q.text for q in check.questions()]),
+        not_read=_covered(prepared, check.not_read),
+        notices=_covered(prepared, prepared.notices),
     )
+
+
+def _covered(prepared: Prepared, lines: list[str]) -> list[str]:
+    """What the program says about the files, with the report's figures hidden: they can stand in
+    the name of a column too, or in a piece of text that could not be read."""
+    lines = [prepared.cover.hide(x) for x in lines]
+    if unread := [re.escape(x.text) for x in prepared.check.findings.unread]:
+        piece = re.compile(rf"(?<!\w)(?:{'|'.join(unread)})(?!\w)")
+        lines = [piece.sub(HIDDEN, x) for x in lines]
+    return lines
 
 
 @server.tool(annotations=READS)
@@ -193,11 +206,37 @@ def get_hidden_report(
 def submit_recipes(check_id: CheckId, recipes: list[Recipe]) -> jobs.Submitted:
     """Hand in recipes, all at once or in groups. An accepted recipe is locked. A refused one can
     be corrected and sent again. After get_results, a new recipe is still accepted, but the user
-    sees that it was changed after the result was shown."""
+    sees that it was changed after the result was shown. Starting the same report again does not
+    take that away."""
     store = jobs.JobStore()
     prepared = store.open(store.get(check_id))
     with store.edit(check_id) as job:
-        return jobs.submit(prepared, job, recipes)
+        return jobs.submit(prepared, job, recipes, store.shown_before(job))
+
+
+def _without(values: list[str], found: list[Found]) -> list[Found]:
+    """The results without values from the data that this conversation was not given."""
+    if not values:
+        return found
+    pattern = re.compile(
+        rf"(?<!\w)(?:{'|'.join(re.escape(v) for v in values)})(?!\w)", re.IGNORECASE
+    )
+
+    def cover(text: str) -> str:
+        return pattern.sub(NOT_SHOWN, text)
+
+    return [
+        f.model_copy(
+            update={
+                "headline": cover(f.headline),
+                "likely_cause": cover(f.likely_cause),
+                "how": cover(f.how),
+                "reasons": [cover(x) for x in f.reasons],
+                "notes": [cover(x) for x in f.notes],
+            }
+        )
+        for f in found
+    ]
 
 
 def _found(f: FigureResult) -> Found:
@@ -222,7 +261,7 @@ def get_results(
     skip: Annotated[int, Field(description="For the next page", ge=0)] = 0,
 ) -> Results:
     """The verdicts, once every number has a recipe. Report them as they are; you can't change
-    them. Tell the user that this reading was not guaranteed blind."""
+    them. Tell the user what `blindness` says: a reading by you is not guaranteed blind."""
     store = jobs.JobStore()
     prepared = store.open(store.get(check_id))
     with store.edit(check_id) as job:
@@ -235,10 +274,15 @@ def get_results(
         if not only_problems or f.verdict not in fine or f.changed_after_result
     ]
     page = chosen[skip : skip + 40]
+    numbers = [_found(f) for f in page]
+    told = "\n".join(
+        x for f in numbers for x in (f.headline, f.likely_cause, f.how, *f.reasons, *f.notes)
+    )
+    numbers = _without(prepared.not_given(told, result.answers.recipes), numbers)
     return Results(
         summary=result.summary.sentence(),
-        blindness="not guaranteed blind",
-        numbers=[_found(f) for f in page],
+        blindness="blind" if result.answers.blindness == "blind" else "not guaranteed blind",
+        numbers=numbers,
         more=max(0, len(chosen) - skip - len(page)),
         not_read=result.not_read,
     )

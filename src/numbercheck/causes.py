@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from decimal import Decimal
 
-from .calc import Calculator, CannotCheck, Result
+from .calc import Calculator, Result, exact
 from .errors import NumberCheckError
 from .explain import filter_text
 from .finder import Figure
 from .judge import digits_swapped, in_printed_unit, rounds_to
 from .numerals import SCALE_LABELS
-from .recipe import Filter, Part, Reading, Ref, parse_period
+from .recipe import Filter, Formula, Part, Reading, Ref, parse_period
 from .store import qi
 
 MOST_SIBLINGS = 40
@@ -23,8 +23,8 @@ def _digits(f: Figure) -> int:
 
 def _scale_slip(f: Figure, p: Decimal, x: Decimal) -> str:
     """The right digits with the wrong scale word."""
-    if f.unit or f.kind == "claim":
-        return ""
+    if f.unit or f.kind == "claim" or _digits(f) < 2:
+        return ""  # nearly any count is "0 thousand" or "1 thousand"
     base = x * f.scale
     for scale, label in SCALE_LABELS.items():
         if scale != f.scale and rounds_to(f, abs(p), abs(base / scale)):
@@ -75,7 +75,72 @@ def _replace(parts: list[Part], old: Filter, new: Filter | None) -> list[Part]:
     return out
 
 
-def _variations(calc: Calculator, reading: Reading, f: Figure) -> Iterator[tuple[str, Reading]]:
+_FORMULAS: dict[Formula, Callable[[list[Decimal]], Decimal]] = {
+    "value": lambda v: v[0],
+    "difference": lambda v: v[0] - v[1],
+    "change": lambda v: (v[0] - v[1]) / v[1],
+    "ratio": lambda v: v[0] / v[1],
+    "ratio_change": lambda v: v[0] / v[1] - v[2] / v[3],
+}
+
+
+def _by_value(calc: Calculator, part: Part, x: Filter) -> dict[str, Decimal]:
+    """One part for every value of the column in one of its filters, read in one go."""
+    (rest,) = _replace([part], x, None)
+    whole = calc.part(rest)
+    measure = qi(part.column or "")
+    if part.combine != "none":
+        measure += f" {'-' if part.combine == 'minus' else '*'} {qi(part.other_column or '')}"
+    wanted = {
+        "sum": f"sum({measure}), 1",
+        "avg": f"sum({measure}), count({measure})",
+        "min": f"min({measure}), 1",
+        "max": f"max({measure}), 1",
+        "count_rows": "count(*), 1",
+        "count_distinct": f"count(DISTINCT {measure}), 1",
+    }.get(part.function)
+    if not wanted:
+        return {}  # DuckDB's median is not exact
+    name = qi(x.column)
+    rows = calc.store.rows(
+        f"SELECT {name}, grouping({name}), {wanted} FROM {qi(whole.table)} "  # noqa: S608 - quoted names
+        f"WHERE {whole.where} GROUP BY GROUPING SETS (({name}), ())",
+        list(whole.params),
+    )
+    raw = {(value, all_rows): exact(a) / b for value, all_rows, a, b in rows if a is not None and b}
+    total = raw.pop((None, 1), Decimal(0))
+    if not total:
+        return {}
+    scale = whole.value / total  # the amounts can be in lakhs
+    return {value: a * scale for (value, _), a in raw.items() if value is not None}
+
+
+def _siblings(
+    calc: Calculator, reading: Reading, x: Filter, fits: Callable[[Decimal], bool]
+) -> list[str]:
+    """The other values of the column in one filter that would give the printed figure."""
+    try:
+        parts = [
+            _by_value(calc, p, x) if x in p.filters else calc.part(p).value for p in reading.parts
+        ]
+    except NumberCheckError:
+        return []
+    out = []
+    names = {v for p in parts if isinstance(p, dict) for v in p} - set(x.values)
+    for name in sorted(names):
+        values = [p.get(name) if isinstance(p, dict) else p for p in parts]
+        known = [v for v in values if v is not None]
+        try:
+            if len(known) == len(values) and fits(_FORMULAS[reading.formula](known)):
+                out.append(name)
+        except ArithmeticError:
+            continue
+    return out
+
+
+def _variations(
+    calc: Calculator, reading: Reading, fits: Callable[[Decimal], bool]
+) -> Iterator[tuple[str, Reading]]:
     parts = reading.parts
     codes = [
         str(v)
@@ -114,20 +179,12 @@ def _variations(calc: Calculator, reading: Reading, f: Figure) -> Iterator[tuple
             single = x.op == "=" or (x.op == "in" and len(x.values) == 1)
             if column and column.kind == "text" and single and isinstance(x.values[0], str):
                 if column.distinct <= MOST_SIBLINGS:
-                    name = qi(column.name)
-                    values = calc.store.rows(
-                        f"SELECT DISTINCT {name} FROM {qi(table.name)} "  # noqa: S608 - quoted names
-                        f"WHERE {name} IS NOT NULL ORDER BY 1"
-                    )
-                    for (value,) in values:
-                        if value != x.values[0]:
-                            new_filter = x.model_copy(update={"values": [value]})
-                            yield (
-                                f"the figure for {value}",
-                                reading.model_copy(
-                                    update={"parts": _replace(parts, x, new_filter)}
-                                ),
-                            )
+                    for value in _siblings(calc, reading, x, fits):
+                        new_filter = x.model_copy(update={"values": [value]})
+                        yield (
+                            f"the figure for {value}",
+                            reading.model_copy(update={"parts": _replace(parts, x, new_filter)}),
+                        )
             described = filter_text(
                 x, calc.setup, lambda r: calc.figures[r].text if r in calc.figures else r
             )
@@ -151,17 +208,18 @@ def likely_cause(
             return slip
     if _digits(f) < 3:
         return ""
-    fits: list[str] = []
-    for label, other in _variations(calc, reading, f):
+
+    def matches(value: Decimal) -> bool:
+        return rounds_to(f, p, in_printed_unit(f, value, result.formula, result.dimension))
+
+    found: list[str] = []
+    for label, other in _variations(calc, reading, matches):
         try:
-            found = calc.compute(other)
-        except (CannotCheck, NumberCheckError):
+            again = calc.compute(other)
+        except NumberCheckError:
             continue
-        if found.dimension != result.dimension:
-            continue
-        value = in_printed_unit(f, found.value, found.formula, found.dimension)
-        if rounds_to(f, p, value):
-            fits.append(label)
-            if len(fits) > 1:
+        if again.dimension == result.dimension and matches(again.value):
+            found.append(label)
+            if len(found) > 1:
                 return ""  # two explanations fit, so neither is likely enough
-    return fits[0] if fits else ""
+    return found[0] if found else ""

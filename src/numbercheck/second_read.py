@@ -13,7 +13,17 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import limits
-from .blind import ColumnView, Cover, Mask, definitions, marker, title
+from .blind import (
+    ColumnView,
+    Cover,
+    Mask,
+    definitions,
+    marker,
+    title,
+    values_sent,
+    without_values,
+)
+from .definitions import each_part
 from .document import Span
 from .engine import Check
 from .explain import reading_text
@@ -65,8 +75,10 @@ class SecondRequest(BaseModel):
 
 def second_request(
     check: Check, mask: Mask, recipes: list[Recipe], agreed: list[str], cover: Cover,
-    columns: list[ColumnView],
+    columns: list[ColumnView], own: dict[str, set[str]],
 ) -> SecondRequest:  # fmt: skip
+    """`own` holds the filter values that Claude wrote for each number. Any other comes from an
+    agreed meaning, and is only written out when its column's values are sent."""
     report = check.report
 
     def hidden(span: Span) -> str:
@@ -82,6 +94,7 @@ def second_request(
         f = check.figures.get(id)
         return mask.text(f.start, f.end) if f else "an unknown number"
 
+    sent = values_sent(check.calculator, columns)
     out = []
     for recipe in recipes:
         f = check.figures.get(recipe.id)
@@ -98,7 +111,8 @@ def second_request(
         else:
             sentence = hidden(f.sentence)
         # every second piece is the id of a hidden number, between two of the placeholders
-        pieces = reading_text(recipe, check.setup, ref).split(place)
+        known = each_part(recipe, lambda p, id=f.id: without_values(p, sent, own.get(id, ())))  # type: ignore[misc]
+        pieces = reading_text(known, check.setup, ref, check.tables, brief=True).split(place)
         calculation = "".join(shown(x) if i % 2 else cover.hide(x) for i, x in enumerate(pieces))
         out.append(
             Question(
@@ -108,8 +122,8 @@ def second_request(
         )
     heading = title(mask)
     context = [f"Title: {heading}"] if heading else []
-    if known := definitions(mask, check.findings):
-        context += ["What the report says about its terms:", *[f"- {d}" for d in known]]
+    if terms := definitions(mask, check.findings):
+        context += ["What the report says about its terms:", *[f"- {d}" for d in terms]]
     if agreed:
         context += ["Meanings that were agreed before; take them as right:", *agreed]
     # without these, "delivered" and "is not Returned" can't be told to be the same or not

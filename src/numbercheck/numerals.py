@@ -21,6 +21,9 @@ TRILLION = Decimal(1_000_000_000_000)
 SCALE_NAMES: dict[str, Decimal] = {
     "lakh crore": TRILLION,
     "lakhs crore": TRILLION,
+    "thousand crore": THOUSAND * CRORE,
+    "k crore": THOUSAND * CRORE,
+    "k cr": THOUSAND * CRORE,
     "thousand": THOUSAND,
     "thousands": THOUSAND,
     "k": THOUSAND,
@@ -254,14 +257,16 @@ BIG_WORDS: dict[str, Decimal] = {
 _unit = "|".join(sorted(_UNITS, key=len, reverse=True))
 _ten = "|".join(_TENS)
 _small = rf"(?:(?:{_ten})(?:[\s-]+(?:{'|'.join(_UNITS[1:10])}))?|{_unit})"
-_hundred = rf"(?:(?:{_small}|an?)\s+hundred(?:\s+(?:and\s+)?{_small})?|{_small})"
-_big = "|".join(BIG_WORDS)
-# "one hundred and ten", "two lakh forty thousand", "a million"
+_hundred = rf"(?:(?:{_small}|an?)\s+hundred(?:\s+(?:and\s+)?{_small})?|hundred(?:\s+and\s+{_small})?|{_small})"
+_big = rf"(?:(?:thousand|lakh)\s+crore|{'|'.join(BIG_WORDS)})"
+BIG_NUMBER = _big
+# "one hundred and ten", "two lakh forty thousand", "a million", "hundred crore"
 NUMBER_WORDS = re.compile(
-    rf"\b(?:{_hundred}|an?(?=\s+(?:{_big})\b))(?:\s+(?:{_big})\b"
-    rf"(?:\s+(?:and\s+)?{_hundred}(?:\s+(?:{_big})\b)?)*)?(?![\w])",
+    rf"\b(?:{_hundred}|an?(?=\s+{_big}\b))(?:\s+{_big}\b"
+    rf"(?:\s+(?:and\s+)?{_hundred}(?:\s+{_big}\b)?){{0,6}})?(?![\w])",
     re.IGNORECASE,
 )
+SMALL_NUMBER = _small
 
 
 class WordNumber(NamedTuple):
@@ -274,21 +279,40 @@ class WordNumber(NamedTuple):
 def read_words(text: str) -> WordNumber:
     """Read a match of NUMBER_WORDS. "five lakh" is 5 with a scale, as "5 lakh" would be;
     "two lakh forty thousand" is one plain number, 240000."""
-    words = [(m.group().lower(), m.start(), m.end()) for m in re.finditer(r"[A-Za-z]+", text)]
-    bigs = [i for i, (w, _, _) in enumerate(words) if w in BIG_WORDS]
-    if len(bigs) == 1 and bigs[0] == len(words) - 1:
-        head = [w for w, _, _ in words[:-1]]
-        scale_word = words[-1][0]
-        return WordNumber(_small_value(head), BIG_WORDS[scale_word], scale_word, words[-2][2])
-    total = Decimal(0)
+    words = [(m.group().lower(), m.end()) for m in re.finditer(r"[A-Za-z]+", text)]
+    head = [w for w, _ in words]
+    scale = Decimal(1)
+    while head and head[-1] in BIG_WORDS:
+        scale *= BIG_WORDS[head.pop()]
+    if head and scale != 1 and not any(w in BIG_WORDS for w in head):
+        scale_word = " ".join(w for w, _ in words[len(head) :])
+        return WordNumber(_small_value(head), scale, scale_word, words[len(head) - 1][1])
+    total = chunk = Decimal(0)
     group: list[str] = []
-    for word, _, _ in words:
-        if word in BIG_WORDS:
-            total += _small_value(group) * BIG_WORDS[word]
-            group = []
-        else:
+    for word, _ in words:
+        if word not in BIG_WORDS:
             group.append(word)
-    return WordNumber(total + (_small_value(group) if group else 0), Decimal(1), "", len(text))
+        elif group:
+            total, chunk, group = total + chunk, _small_value(group) * BIG_WORDS[word], []
+        else:
+            chunk = (chunk or 1) * BIG_WORDS[word]  # "five thousand crore", "lakh crore"
+    return WordNumber(total + chunk + _small_value(group), Decimal(1), "", len(text))
+
+
+def one_number(text: str) -> int:
+    """Where the first number in a match of NUMBER_WORDS ends. "Two lakh and three thousand" is one
+    number, "two lakh and five crore" are two."""
+    below = Decimal(0)
+    for m in re.finditer(
+        rf"(?P<gap>\s+(?:and\s+)?)?{_hundred}(?:\s+(?P<big>{_big}))?\b", text, re.I
+    ):
+        scale = Decimal(1)
+        for word in (m.group("big") or "").lower().split():
+            scale *= BIG_WORDS[word]
+        if below and scale >= below:
+            return m.start()
+        below = scale
+    return len(text)
 
 
 def _small_value(words: list[str]) -> Decimal:
@@ -331,7 +355,7 @@ class HeaderUnit(NamedTuple):
     currency: str = ""
     scale: Decimal = Decimal(1)
     scale_word: str = ""
-    unit: Literal["", "percent", "points"] = ""
+    unit: Literal["", "percent", "points", "bps"] = ""
 
     @property
     def empty(self) -> bool:
@@ -354,7 +378,13 @@ _HEADER_SCALE = re.compile(
 
 def header_unit(text: str) -> HeaderUnit:
     """The unit a header gives to the cells under it: "(₹ lakh)", "USD m", "in crores", "%"."""
-    if re.search(r"percentage points|\bpp\b|\bppts?\b", text, re.IGNORECASE):
+    if re.search(r"\bbps\b|\bbasis\s+points?\b", text, re.IGNORECASE):
+        return HeaderUnit(unit="bps")
+    if re.search(
+        r"(?:%|\bpercentage|\bper\s?cent|\bpct)[\s-]*(?:points?|pts?)\b|\bpp\b|\bppts?\b|\bp\.p\.",
+        text,
+        re.IGNORECASE,
+    ):
         return HeaderUnit(unit="points")
     if re.search(r"%|\bper\s?cent\b|\bpct\b|\bpercentage\b", text, re.IGNORECASE):
         return HeaderUnit(unit="percent")

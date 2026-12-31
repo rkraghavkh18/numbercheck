@@ -6,6 +6,7 @@ hidden or shown in place without searching for it again.
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from typing import Literal, NamedTuple
 
@@ -28,6 +29,27 @@ def visible(text: str) -> str:
     )
 
 
+_HIGH = str.maketrans(
+    "0123456789+-()abcdefghijklmnoprstuvwxyzABDEGHIJKLMNOPRTUVW",
+    "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻᴬᴮᴰᴱᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁⱽᵂ",
+)
+_LOW = str.maketrans("0123456789+-()", "₀₁₂₃₄₅₆₇₈₉₊₋₍₎")
+_MARK = re.compile(r"[\s,()\[\]*+-]*(?:(?:\d{1,3}|[A-Za-z])(?:[\s,()\[\]*+-]+|$))+")
+
+
+def set_off(text: str, low: bool = False) -> str:
+    """Raised text, such as a footnote mark, or lowered text, written so that it doesn't join
+    what stands before it: 12 with a raised 1 is not 121, and a raised "a" after "crore" or
+    139 doesn't make another word of them. An ordinal such as 1st stays one word."""
+    if not any(c.isalnum() for c in text) or re.fullmatch(r"(?:st|nd|rd|th)\s*", text, re.I):
+        return text
+    if _MARK.fullmatch(text):
+        text = text.translate(_LOW if low else _HIGH).translate(_HIGH)
+        if not any(c.isalpha() for c in text):
+            return text
+    return " " + text
+
+
 BlockKind = Literal["heading", "paragraph", "item", "table"]
 
 
@@ -45,6 +67,7 @@ class Block(BaseModel):
     level: int = 0
     where: str = ""  # such as "footnote", "header" or "page 3"; empty for the main text
     rows: list[list[Span]] = []  # tables only: the cells, row by row
+    wide: list[list[int]] = []  # how many columns each cell covers; empty when all cover one
 
 
 class Report(BaseModel):
@@ -83,10 +106,16 @@ class ReportBuilder:
         )
         self._add("\n\n")
 
-    def table(self, rows: list[list[str]], where: str = "") -> None:
-        rows = [row for row in rows if any(cell.strip() for cell in row)]
-        if not rows:
+    def table(
+        self, rows: list[list[str]], where: str = "", wide: list[list[int]] | None = None
+    ) -> None:
+        """`wide` has the shape of `rows`. A cell over three columns has 3 there, followed by two
+        empty cells."""
+        kept = [i for i, row in enumerate(rows) if any(cell.strip() for cell in row)]
+        if not kept:
             return
+        wide = [wide[i] for i in kept] if wide else []
+        rows = [rows[i] for i in kept]
         start = self._length
         spans: list[list[Span]] = []
         for row in rows:
@@ -97,7 +126,7 @@ class ReportBuilder:
             self._add(" |\n")
             spans.append(cells)
         self.blocks.append(
-            Block(kind="table", start=start, end=self._length, where=where, rows=spans)
+            Block(kind="table", start=start, end=self._length, where=where, rows=spans, wide=wide)
         )
         self._add("\n")
 

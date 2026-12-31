@@ -528,6 +528,55 @@ def test_nothing_of_a_report_stays_in_the_browser(start: Any) -> None:
     assert cookie["httpOnly"] and cookie["sameSite"] == "Strict"
 
 
+# Two tabs, and results that change --------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+def test_a_decision_about_an_earlier_result_is_shown_as_that(
+    start: Any, tmp_path: Path, theme: str
+) -> None:
+    s: Screen = start(signed_in=False, theme=theme)
+    page = s.page
+    s.example()
+    page.locator("#m-n8").click()
+    page.get_by_role("button", name="Mark as reviewed").click()
+    page.get_by_text("Overrule this verdict").click()
+    page.get_by_label("Why doesn't it hold?").fill("Checked by hand.")
+    page.get_by_role("button", name="Overrule", exact=True).click()
+    expect(page.locator("#summary")).to_contain_text("You overruled 1.")
+    page.get_by_role("link", name="Terms").click()
+    page.locator("#terms li").first.get_by_role("button", name="Change").click()
+    page.get_by_label("Column of condition 1").select_option("")
+    page.get_by_role("button", name="Use this meaning").click()
+    expect(page.locator("#summary")).to_contain_text("changed after the result was shown")
+    expect(page.locator("#summary")).not_to_contain_text("You overruled")
+    page.locator("#m-n8").click()
+    flags = page.locator("#detail .flag", has_text="doesn't count for this one")
+    expect(flags).to_have_count(2)
+    expect(flags.last).to_contain_text("Checked by hand.")
+    s.accessible("an earlier decision")
+    page.goto(saved_as(s, "Report", tmp_path).as_uri())
+    expect(page.locator("#d-n8")).to_contain_text("Checked by hand.")
+    s.accessible("an earlier decision in the export")
+
+
+def test_an_old_tab_sends_nothing_it_does_not_show(start: Any) -> None:
+    s: Screen = start()
+    s.expected = ["422"]
+    s.golden()
+    other = s.context.new_page()
+    other.goto(s.page.url)
+    other.get_by_role("switch", name="Send the values of product").click()
+    expect(other.get_by_role("cell", name="its values are withheld")).to_be_visible()
+    s.page.get_by_role("button", name="Send to Claude").click()
+    expect(s.page.get_by_role("alert")).to_contain_text("This page is out of date")
+    s.accessible("out of date")
+    s.page.reload()
+    s.page.get_by_role("button", name="Send to Claude").click()
+    s.review()
+    expect(s.page.locator("#more")).to_contain_text("sales.product")
+
+
 # Every screen, both themes, three sizes --------------------------------------------------------------
 
 

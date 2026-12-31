@@ -21,6 +21,7 @@
 {% for reason in f.reasons if reason not in f.headline %}<p>{{ reason|clean }}</p>{% endfor %}
 {% if f.changed_after_result %}<p class="flag">Changed after the result was shown</p>{% endif %}
 {% if mark and mark.overruled %}<p class="flag">Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}: {{ mark.overruled|clean }}</p>{% endif %}
+{% if mark %}{{ m.earlier(mark) }}{% endif %}
 {% if f.sentence %}<blockquote>{{ f.sentence|clean }}</blockquote>{% endif %}
 {% if f.explanation %}<p class="how">{{ f.explanation|clean }}</p>{% endif %}
 {% for o in f.other_readings %}<p>Another way to read it: {{ o.why|clean }} {{ o.explanation|clean }} {{ "This one matches the report." if o.matches else "This one doesn't match the report." }}</p>{% endfor %}
@@ -48,7 +49,7 @@
 <div class="scroll"><table class="all">
 <thead><tr><th scope="col">Number</th><th scope="col">In the report</th><th scope="col">Result</th><th scope="col">How it was worked out</th></tr></thead>
 <tbody>
-{% for f in rest %}{% set mark = marks.get(f.id) %}<tr id="d-{{ f.id }}"><th scope="row"><a href="#m-{{ f.id }}">{{ f.id }}</a></th><td>{{ f.text|clean }}</td><td>{{ m.verdict_tag(f.verdict) }}</td><td>{{ (f.explanation or f.headline)|clean }}{% for note in f.notes %} {{ note|clean }}{% endfor %}{% if f.changed_after_result %} <strong>Changed after the result was shown.</strong>{% endif %}{% if mark and mark.overruled %} <strong>Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}:</strong> {{ mark.overruled|clean }}{% endif %}{% if mark and mark.reviewed_by %} Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at|when }}.{% endif %}</td></tr>
+{% for f in rest %}{% set mark = marks.get(f.id) %}<tr id="d-{{ f.id }}"><th scope="row"><a href="#m-{{ f.id }}">{{ f.id }}</a></th><td>{{ f.text|clean }}</td><td>{{ m.verdict_tag(f.verdict) }}</td><td>{{ (f.explanation or f.headline)|clean }}{% for note in f.notes %} {{ note|clean }}{% endfor %}{% if f.changed_after_result %} <strong>Changed after the result was shown.</strong>{% endif %}{% if mark and mark.overruled %} <strong>Overruled by {{ mark.overruled_by|clean }}, {{ mark.overruled_at|when }}:</strong> {{ mark.overruled|clean }}{% endif %}{% if mark and mark.reviewed_by %} Reviewed by {{ mark.reviewed_by|clean }}, {{ mark.reviewed_at|when }}.{% endif %}{% if mark %}{{ m.earlier(mark) }}{% endif %}</td></tr>
 {% endfor %}
 </tbody></table></div>
 {% endif %}

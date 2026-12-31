@@ -59,4 +59,8 @@ def cost(
 
 
 def tokens(text: str) -> int:
-    return int(len(text) / CHARS_PER_TOKEN) + 1
+    """A careful guess. Letters of other scripts can take a token each or more, and emoji take
+    several, so they are counted by the bytes they need."""
+    plain = sum(c.isascii() for c in text)
+    other = len(text.encode("utf-8", "replace")) - plain
+    return int(plain / CHARS_PER_TOKEN) + (other + 1) // 2 + 1
