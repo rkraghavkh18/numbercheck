@@ -940,8 +940,8 @@ def find_numbers(report: Report, style: NumberStyle = "western") -> Findings:
                 numbering = _HEADING_NUMBER
             elif plain and int(plain.group("n")) == last_heading + 1:
                 numbering = _HEADING_PLAIN
-            if numbering and (first := re.match(r"\s*(\d{1,2})", body)):
-                last_heading = int(first.group(1))
+            if numbering and (leading := re.match(r"\s*(\d{1,2})", body)):
+                last_heading = int(leading.group(1))
         elif _LIST_NUMBER.match(body):
             numbering = _LIST_NUMBER
         lead = block.end - block.start - len(body)

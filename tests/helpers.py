@@ -6,8 +6,11 @@ import io
 import zipfile
 
 from numbercheck.document import Report, ReportBuilder
+from numbercheck.engine import FigureResult, SecondRead, evaluate, open_check
 from numbercheck.finder import Figure, Findings, find_numbers, pieces
 from numbercheck.numerals import NumberStyle
+from numbercheck.recipe import Recipe
+from numbercheck.setup_file import read_setup
 
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 OTHER = (
@@ -97,3 +100,27 @@ def p(text: str) -> str:
 def r(text: str, properties: str = "") -> str:
     props = f"<w:rPr>{properties}</w:rPr>" if properties else ""
     return f'<w:r>{props}<w:t xml:space="preserve">{text}</w:t></w:r>'
+
+
+INR = "fiscal_year_starts: April\namounts: {currency: INR, scale: units}\nnumber_style: indian\n"
+
+
+def check(
+    text: str,
+    data: str | dict[str, str],
+    recipes: list[Recipe],
+    setup: str = INR,
+    second: dict[str, SecondRead] | None = None,
+) -> dict[str, FigureResult]:
+    """Run the whole engine over a small report. `data` is the CSV of a table called "sales",
+    or several tables by name."""
+    tables = {"sales": data} if isinstance(data, str) else data
+    opened = open_check(
+        ("report.md", text.encode()),
+        [(f"{name}.csv", content.encode()) for name, content in tables.items()],
+        read_setup(setup.encode()),
+    )
+    try:
+        return {r.id: r for r in evaluate(opened, recipes, second)}
+    finally:
+        opened.close()
