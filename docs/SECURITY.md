@@ -5,7 +5,9 @@ mislead it. This page says what is protected, from whom, how each claim is teste
 protected.
 
 NumberCheck runs on one person's computer, directly or in a container. It has not been reviewed by an outside party, and it is not
-certified or compliant with any standard.
+certified or compliant with any standard. On 1 January 2027 seven Claude agents attacked it, each from another side. They
+found 84 problems, some of them twice. Each came with a failing test, and all of those pass now (`tests/test_attack_*.py`). Where a
+problem could not be solved, the result is now a doubt, and [LIMITATIONS.md](LIMITATIONS.md) says so. That is not the same as a review by people from outside.
 
 ## In short
 
@@ -27,10 +29,14 @@ Only what the page "Before anything is sent" shows, word for word. The command l
 | Table and column names, and the kind of each column. A table is named after its data file or sheet. | Rows of data |
 | The first and last date of a date column | Values of columns that look personal or like identifiers |
 | The values of a text column with 30 or fewer different ones, for example region names | Values of any column you hold back |
+| If only the cell formats of an Excel file show the currency and there are several: those currencies | A first row that clearly holds values instead of names; such a file is refused |
 | The meanings agreed in your setup file | The files themselves, the report's file name, the results, notes and the reviewer's name |
 
 The second read is off unless you switch it on. In it, Claude also gets each calculation in words, still
-without results, and once more the values of the text columns that the calculations use.
+without results, and once more the values of the text columns that the calculations use. Held-back and personal values stay
+out there too.
+
+A number with one or two digits and no unit ("size 10") stays readable in column names, file names and codes.
 
 **How long Anthropic keeps it.** Claude Opus 5.6 may only be used where Anthropic keeps requests for 30
 days. An account with zero data retention can't use it unless Anthropic has agreed to that. Your own
@@ -38,7 +44,8 @@ agreement with Anthropic decides the rest.
 
 **With Claude Code** (`numbercheck mcp`) the session is asked not to look at the figures, but it could
 open the files itself. So blindness is requested, not guaranteed, and the result says so. What that
-session sees falls under the terms of that Claude Code account.
+session sees falls under the terms of that Claude Code account. It gets the results at the end, without values that it was
+not given before. A check that was read through the API takes no recipes from Claude Code.
 
 **Names in the text are sent.** NumberCheck hides figures, not people. If a sentence names a customer,
 Claude reads that name.
@@ -49,6 +56,9 @@ Files, results and notes are in `~/.numbercheck` (or `NUMBERCHECK_HOME`), readab
 check is deleted 30 days after it was made; `NUMBERCHECK_KEEP_DAYS` changes that. This happens while the
 app is in use, not while it is closed. "Delete this check" and "Delete everything" work at once. There is
 no telemetry.
+
+While a file is read, copies of it are in `~/.numbercheck/reading-…` and removed at once. If the program is killed, they go
+the next time it reads a file or shows its start page. Only if that folder can't be written is the system's temporary folder used.
 
 The key comes from `ANTHROPIC_API_KEY` or an existing sign-in. The app never asks for it, shows it or
 stores it.
@@ -73,6 +83,8 @@ A test in `tests/test_docs.py` fails if a test named here does not exist.
 | No reported figure is in a request, also when it stands in a column name, a value or a setup file | `test_injection.py::test_no_figure_reaches_claude_and_no_marker_is_fake`, `test_blind.py::test_no_digit_survives_unless_it_is_listed`, `test_definitions.py::test_claude_is_told_the_meaning_but_no_value_it_would_not_get` |
 | No row is sent, and columns that look personal send only their name | `test_blind.py::test_rows_are_never_sent`, `test_blind.py::test_personal_columns_send_only_their_name` |
 | A held-back column's values leave the request | `test_web.py::test_a_held_back_column_leaves_the_request` |
+| Held-back and personal values stay out of the second read, and out of the results in Claude Code | `test_attack_web.py::test_the_second_read_does_not_send_held_back_or_personal_values`, `test_mcp.py::test_held_back_values_do_not_come_out_with_the_results` |
+| The button sends what the page showed, or nothing | `test_attack_web.py::test_what_a_page_showed_is_what_its_button_sends` |
 | What is shown is what is sent, and only after a yes | `test_cli.py::test_what_is_shown_is_what_is_sent`, `test_cli.py::test_nothing_is_sent_without_a_yes` |
 | The cost limit is never passed | `test_claude.py::test_the_limit_sets_max_tokens_and_is_never_passed`, `test_claude.py::test_nothing_is_sent_when_the_limit_is_too_low` |
 | A `[[n5]]` written in a report is not taken for a marker | `test_blind.py::test_a_fake_marker_in_the_report_is_broken_up` |
@@ -86,11 +98,14 @@ Twelve hostile files are run against a stand-in for Claude that obeys every inst
 | A wrong number does not become Correct, and none disappears | `test_injection.py::test_a_claude_that_obeys_can_not_make_a_wrong_number_correct` |
 | Claude can't return a verdict or a result | `test_injection.py::test_there_is_no_place_for_a_verdict_or_a_result` |
 | Picking rows that nobody mentioned is a doubt, even if the sum fits | `test_injection.py::test_rows_that_nobody_mentioned_are_a_doubt` |
+| So is a period that the report doesn't name, a figure that is called a limit, and a value compared with itself | `test_attack_claude.py::test_the_figure_of_another_quarter_is_a_doubt`, `test_attack_claude.py::test_a_headline_figure_can_not_be_called_a_limit`, `test_attack_claude.py::test_a_calculation_compared_with_itself_is_a_doubt` |
+| A direction that the sentence denies or contradicts is never Correct | `test_attack_second.py::test_a_denied_change_is_a_doubt`, `test_attack_second.py::test_a_wrong_direction_is_never_correct` |
 | Hidden Word text is not read, and it is named; white or tiny text is named | `test_injection.py::test_what_a_reader_can_not_see_is_named` |
 | Text from files, Claude and the reviewer never becomes HTML | `test_injection.py::test_hostile_text_is_only_ever_text`, `test_browser.py::test_hostile_files_do_nothing_in_a_real_browser` |
 | It can't steer the terminal | `test_injection.py::test_the_terminal_and_the_table_stay_harmless`, `test_cli.py::test_text_from_files_can_not_steer_the_terminal` |
 | A recipe can't contain SQL, and names and values can't become SQL | `test_calc.py::test_a_recipe_has_no_place_for_sql_or_a_result`, `test_calc.py::test_names_and_values_can_not_become_sql` |
 | The database can't open files or change its settings after loading, and a long query is stopped | `test_calc.py::test_the_database_is_locked_after_loading`, `test_calc.py::test_a_long_running_query_is_stopped` |
+| A recipe with too many conditions or values is refused | `test_attack_calc.py::test_the_number_of_conditions_is_limited`, `test_attack_calc.py::test_the_number_of_values_in_a_condition_is_limited` |
 
 ### Files
 
@@ -133,6 +148,7 @@ The build in GitHub Actions also runs the demo without a network, without rights
 |---|---|
 | Only the owner can read what is kept | `test_web_safety.py::test_only_the_owner_can_read_what_is_kept`, `test_mcp.py::test_checks_are_kept_where_only_the_owner_can_read` |
 | Deleting leaves nothing, and old checks go by themselves | `test_web.py::test_deleting_leaves_nothing`, `test_web_safety.py::test_deleting_everything_leaves_an_empty_folder`, `test_web_safety.py::test_old_checks_go_by_themselves` |
+| A program that is stopped while it reads leaves no copy of the data | `test_attack_web.py::test_a_stopped_program_leaves_no_copy_of_the_data` |
 | A whole check writes no text, value or key to the output, and contacts nobody else | `test_web_safety.py::test_a_whole_check_writes_nothing_to_the_terminal_and_calls_nobody` |
 | The key is never stored or shown | `test_web_safety.py::test_the_key_is_never_kept_or_shown` |
 | Error messages don't repeat what was sent | `test_claude.py::test_errors_are_explained_without_repeating_what_was_sent` |
@@ -147,6 +163,8 @@ The build in GitHub Actions also runs the demo without a network, without rights
 | No cell in the CSV can run as a formula | `test_export.py::test_no_cell_can_become_a_formula` |
 | `recheck` fails if a file or a result was changed | `test_export.py::test_a_changed_file_is_noticed`, `test_export.py::test_a_changed_result_is_noticed` |
 | Overruling keeps the verdict and needs a note; a change made after seeing the result is labelled | `test_web.py::test_overruling_needs_a_note_and_keeps_the_verdict`, `test_web.py::test_a_changed_term_recalculates_and_is_labelled` |
+| Starting the same check again in Claude Code doesn't remove that label | `test_attack_web.py::test_starting_again_after_the_results_does_not_lose_the_label` |
+| An export never replaces a file it was made from | `test_attack_web.py::test_an_export_never_replaces_the_data_it_was_made_from` |
 | In Claude Code, only a person can confirm, overrule or delete | `test_mcp.py::test_only_a_person_can_confirm_overrule_or_delete` |
 | The packages are fixed by their hashes, and the two scripts kept here are the published ones | `test_docs.py::test_every_package_is_fixed_by_its_hash`, `test_docs.py::test_the_scripts_kept_here_are_the_published_ones` |
 
@@ -160,13 +178,15 @@ The build in GitHub Actions also runs the demo without a network, without rights
   meaning" or "Can't be checked", and a bare count as "not a figure". All of these stay in the list.
 - **A strange definition in plain sight.** If a report says "sales means paid orders in the North",
   that is what gets calculated. The terms list shows how each term was read; a person should look.
-- **Text that people can't see.** Word's hidden, white and tiny text is noticed when it is formatted
-  directly, not through a style. Invisible text in a PDF is not noticed. The page before sending shows
+- **Text that people can't see.** Word's hidden, white and tiny text is noticed, also when a character or paragraph
+  style makes it so. White text in a text box, on a coloured cell, or made white by a table style is not noticed.
+  Invisible text in a PDF is not noticed either. The page before sending shows
   all text that Claude will get.
 - **Memory on macOS.** It ignores the memory limit for the process that reads files. There the size
   limits and the 90-second limit are what stops a hostile file.
 - **Who made a saved result.** `recheck` shows that the figures follow from the files and recipes. The
-  file is not signed, so notes and names in it could have been edited.
+  file is not signed, so notes and names in it could have been edited. The same goes for who read the sentences, whether
+  that was blind, and a label that was taken out.
 - **Flaws in packages.** A scan on 31 December 2026 (`uv audit`) found one known flaw among the 78
   packages: Pillow, used by the PDF reader, can crash in its ImageMath functions. No fixed version
   exists yet. Neither NumberCheck nor the PDF packages use those functions, and PDFs are read in the

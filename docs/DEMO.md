@@ -58,7 +58,7 @@ Press **Export** and download the marked report.
 
 ## Questions that come up
 - **How well does it do?** On 16 made-up test reports it found all 80 planted mistakes, with no false alarm among 344
-  right numbers. Real reports are messier. See [RESULTS.md](RESULTS.md).
+  right numbers. The rules are stricter now; today's version calls one of the 80 "Check the meaning". Real reports are messier. See [RESULTS.md](RESULTS.md).
 - **What does it cost?** About $0.18 for a report with 30 numbers, estimated at list prices.
 - **Can I use my own report?** Yes, with a Claude sign-in: **Start** takes a report and its data. Only use files that you are allowed to
   send to Anthropic; the page shows exactly what goes there.

@@ -93,6 +93,16 @@ Correct. They are fixed, and the published score is still the one from before.
 The first version of that comparison also accepted a real conflict. An older test failed and showed it. Conditions now
 count as the same only when they pick the same values.
 
+**All tests passed, and there were still 84 ways to trick it.** At the end, seven agents attacked the program, each from
+another side: the finder, the comparison, the data, the files, the request, the web app, the calculator. Each had to prove a
+problem with a failing test. "Sales fell 9–11%" was Correct when sales had risen. `₹(55,800)` lost its minus. "No fewer than
+46" was read as "fewer than 46". A "Total" row in the data was added to its own parts. The tests written during the build had missed these,
+because the same author had the same blind spots. A last look after the fixes found "sales did not rise 10%" marked Correct. So a
+review like this belongs before a roll-out, and there will be more to find.
+
+**One reviewer's helper saw the test.** The agent that rewrote the rules for directions opened a file that also held the final
+test's sentence patterns, and said so. The published score is older than that, so it stands. A new score needs new sentences.
+
 **There was no API key.** So the answers came from fresh Claude Code agents without tools. That gave a full
 measurement for no API cost, but the real API calls have only been tested against a stand-in. This is said wherever
 results are shown.

@@ -40,8 +40,9 @@ The example uses recorded answers. It needs no key, sends nothing and costs noth
 Reports can be Word, PDF with real text, Markdown or plain text; data can be CSV or Excel. A report with 30 numbers
 costs about $0.18 and takes about a minute (estimates, see below). You set a limit that it can't pass.
 
-It asks for facts it can't know, such as the month your fiscal year starts. Keep them, with the meanings you agreed on, in a
-`setup.yaml` ([example](examples/meridian/setup.yaml)) for next month.
+It asks for facts it can't know, such as the month your fiscal year starts, or whether amounts are in rupees or lakhs.
+Keep them, with the meanings you agreed on, in a `setup.yaml` ([example](examples/meridian/setup.yaml)) for next month.
+Before you start, take rows such as "Total" out of the data: sums over them can't be Correct.
 
 **With Claude Code instead of a key.** From this folder:
 
@@ -72,6 +73,9 @@ Measured on 16 made-up reports with 470 numbers, 80 of them wrong on purpose:
 | NumberCheck | 80 of 80 | 0 of 344 | $0.18 |
 | Claude alone, with all the data | 80 of 80 | 0 of 344 | $0.14 |
 | Claude with Python and the files | 80 of 80 | 0 of 344 | about $0.07 |
+
+This is the version that was tested. The rules are stricter now: with the same answers, today's version marks 79 of the 80
+as Wrong and 1 as Check the meaning ([why](docs/RESULTS.md#the-program-today)).
 
 **Claude with Python found just as much, for less.** NumberCheck is for when it also matters that figures and rows stay
 private, that the rules are fixed, and that someone else can check the result. With about 6,000 rows, Claude without Python missed 2 of 20

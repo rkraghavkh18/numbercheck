@@ -11,6 +11,9 @@ Measured on 31 December 2026 with made-up reports. In short:
 So accuracy is not the reason to choose NumberCheck over Claude with Python. The reasons are listed
 [further down](#what-this-means).
 
+**The program has changed since.** With the same saved answers, the version in this folder marks 79 of the 80 mistakes as
+Wrong and 1 as Check. [Why, and why that is no second test](#the-program-today).
+
 ## The final test
 
 16 reports with 470 numbers. Each has 112 to 222 rows of data. NumberCheck was frozen first, at commit
@@ -41,6 +44,25 @@ Both are fixed now, each with a test. The table still shows the measured result:
 after seeing the test can't be scored on it again.
 
 With two reads, there was one more: the second read found "added a further ₹40.08 lakh" unclear.
+
+### The program today
+
+After the test, a review tried to trick the program into calling wrong numbers Correct ([what it
+found](FDE_NOTES.md#what-went-wrong-during-the-build)). The rules became stricter. This is the same count with the saved
+answers and today's program:
+
+| | Mistakes marked Wrong | Marked Check | Missed | Right numbers marked Wrong | Right numbers marked Correct |
+|---|---|---|---|---|---|
+| One read, as measured | 80 of 80 | 0 | 0 | 0 of 344 | 342 of 344 |
+| One read, today | 79 of 80 | 1 | 0 | 0 of 344 | 342 of 344 |
+| Two reads, today | 79 of 80 | 1 | 0 | 0 of 344 | 341 of 344 |
+
+- The three numbers that one read leaves at Check come from "better" and "worse". The program now accepts these words as a
+  direction only if it knows whether more is good for the thing described. That could be made cleverer, but not because of
+  these 16 reports: improving a program on its own test makes the test worthless.
+- **This count is information, not a second test.** The two mistakes above were fixed after seeing them here. And the
+  agent that rewrote the rules for direction words had opened the file with the final test's sentence patterns by mistake,
+  so those rules are not independent of the test. A fair new score needs new sentences.
 
 ## More data
 
