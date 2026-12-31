@@ -24,3 +24,9 @@ PARSE_SECONDS = 90
 PARSE_MEMORY_BYTES = 2048 * MB
 QUERY_SECONDS = 20
 QUERY_MEMORY = "1GB"
+
+# What is sent to Claude
+NUMBERS_PER_PART = 50
+VALUES_SENT = 30  # a text column with more different values than this sends none of them
+VALUE_LENGTH_SENT = 80
+QUESTIONS_PER_PART = 100

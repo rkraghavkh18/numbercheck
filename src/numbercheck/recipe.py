@@ -33,7 +33,7 @@ class _Strict(BaseModel):
 
 
 class Ref(_Strict):
-    ref: str = Field(description="The id of a hidden number in the report, such as n16.")
+    ref: str = Field(description="The id of a hidden number in the report, such as n3.")
 
 
 class Filter(_Strict):
@@ -46,7 +46,7 @@ class Filter(_Strict):
     )
     role: Literal["definition", "slice"] = Field(
         description="definition: part of what the measured term always means, such as leaving out "
-        "cancelled rows. slice: what this sentence asks for, such as a region or a period."
+        "returned items. slice: what this sentence asks for, such as a region or a period."
     )
 
 
@@ -98,3 +98,31 @@ _PERIOD = re.compile(
 
 def parse_period(code: str) -> re.Match[str] | None:
     return _PERIOD.fullmatch(code.strip().upper())
+
+
+# Tidying ---------------------------------------------------------------------------------------
+
+
+def one_line(text: str, longest: int) -> str:
+    """Text from Claude or a file on one line, without control characters."""
+    clean = " ".join("".join(c if c.isprintable() else " " for c in text).split())
+    return clean if len(clean) <= longest else clean[: longest - 1] + "…"
+
+
+def tidy(recipe: Recipe) -> Recipe:
+    """Keep what is only shown short. What is calculated with is left alone."""
+
+    def parts(given: list[Part]) -> list[Part]:
+        return [p.model_copy(update={"term": one_line(p.term, 80)}) for p in given]
+
+    return recipe.model_copy(
+        update={
+            "reason": one_line(recipe.reason, 300),
+            "direction_word": one_line(recipe.direction_word, 40),
+            "parts": parts(recipe.parts),
+            "other_readings": [
+                r.model_copy(update={"why": one_line(r.why, 300), "parts": parts(r.parts)})
+                for r in recipe.other_readings[:2]
+            ],
+        }
+    )

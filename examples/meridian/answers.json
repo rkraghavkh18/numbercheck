@@ -1,0 +1,1959 @@
+{
+ "format": 1,
+ "version": "0.1.0",
+ "created": "2026-12-31T14:28:32+00:00",
+ "source": "a separate Claude Code agent without tools",
+ "blindness": "blindness requested, not guaranteed",
+ "models": [
+  "claude-opus-5-6"
+ ],
+ "fingerprint": "701606128e041ab30e333a58b9db1da33acdf2b4d0c493b8cf3927cdc7a3e5ab",
+ "recipes": [
+  {
+   "id": "n1",
+   "status": "calculate",
+   "reason": "Net sales in Q2 FY27, leaving out cancelled invoices as the report defines.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n2",
+   "status": "calculate",
+   "reason": "Growth of net sales in Q2 FY27 against Q1 FY27.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "up",
+   "other_readings": []
+  },
+  {
+   "id": "n3",
+   "status": "calculate",
+   "reason": "Net sales in Q1 FY27, leaving out cancelled invoices.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n4",
+   "status": "calculate",
+   "reason": "Net sales of the South region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "South"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n5",
+   "status": "calculate",
+   "reason": "South's net sales as a share of all net sales in Q2 FY27.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "South"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n6",
+   "status": "calculate",
+   "reason": "Fall in the North region's net sales in Q2 FY27 against Q1 FY27.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "North"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "North"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "fell",
+   "other_readings": []
+  },
+  {
+   "id": "n7",
+   "status": "calculate",
+   "reason": "Net sales of the North region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "North"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n8",
+   "status": "calculate",
+   "reason": "Net sales of the East region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "East"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n9",
+   "status": "calculate",
+   "reason": "Growth of net sales of Chairs in Q2 FY27 against Q1 FY27.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "product",
+       "op": "=",
+       "values": [
+        "Chairs"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "product",
+       "op": "=",
+       "values": [
+        "Chairs"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "grew",
+   "other_readings": []
+  },
+  {
+   "id": "n10",
+   "status": "calculate",
+   "reason": "Net sales of Chairs in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "product",
+       "op": "=",
+       "values": [
+        "Chairs"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n11",
+   "status": "calculate",
+   "reason": "Gross margin rate (net sales minus cost, over net sales) in Q2 FY27 less the same rate in Q1 FY27.",
+   "formula": "ratio_change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "gross margin",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "c",
+     "term": "gross margin",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "d",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "up",
+   "direction_word": "improved",
+   "other_readings": []
+  },
+  {
+   "id": "n12",
+   "status": "calculate",
+   "reason": "Gross margin rate in Q2 FY27: net sales minus cost, as a share of net sales.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "gross margin",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "minus",
+     "other_column": "cost_amount",
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n13",
+   "status": "calculate",
+   "reason": "Units sold in Q2 FY27, leaving out cancelled invoices because those units were not sold.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "units sold",
+     "table": "sales",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": [
+    {
+     "why": "The report excludes cancelled invoices only for net sales and does not say whether units on cancelled invoices count.",
+     "formula": "value",
+     "parts": [
+      {
+       "name": "a",
+       "term": "units sold",
+       "table": "sales",
+       "function": "sum",
+       "column": "units",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "invoice_date",
+         "op": "=",
+         "values": [
+          "FY2027-Q2"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n14",
+   "status": "calculate",
+   "reason": "Fall in units sold in Q2 FY27 against Q1 FY27, leaving out cancelled invoices.",
+   "formula": "change",
+   "parts": [
+    {
+     "name": "a",
+     "term": "units sold",
+     "table": "sales",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "units sold",
+     "table": "sales",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "down",
+   "direction_word": "down",
+   "other_readings": [
+    {
+     "why": "The report excludes cancelled invoices only for net sales and does not say whether units on cancelled invoices count.",
+     "formula": "change",
+     "parts": [
+      {
+       "name": "a",
+       "term": "units sold",
+       "table": "sales",
+       "function": "sum",
+       "column": "units",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "invoice_date",
+         "op": "=",
+         "values": [
+          "FY2027-Q2"
+         ],
+         "role": "slice"
+        }
+       ]
+      },
+      {
+       "name": "b",
+       "term": "units sold",
+       "table": "sales",
+       "function": "sum",
+       "column": "units",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "invoice_date",
+         "op": "=",
+         "values": [
+          "FY2027-Q1"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n15",
+   "status": "calculate",
+   "reason": "Units sold in Q1 FY27, leaving out cancelled invoices because those units were not sold.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "units sold",
+     "table": "sales",
+     "function": "sum",
+     "column": "units",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": [
+    {
+     "why": "The report excludes cancelled invoices only for net sales and does not say whether units on cancelled invoices count.",
+     "formula": "value",
+     "parts": [
+      {
+       "name": "a",
+       "term": "units sold",
+       "table": "sales",
+       "function": "sum",
+       "column": "units",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "invoice_date",
+         "op": "=",
+         "values": [
+          "FY2027-Q1"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "status": "condition",
+   "reason": "This is the invoice size limit that the share in n17 uses.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n17",
+   "status": "calculate",
+   "reason": "Net sales from invoices above the n16 limit as a share of all net sales in Q2 FY27.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "net_amount",
+       "op": ">",
+       "values": [
+        {
+         "ref": "n16"
+        }
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n18",
+   "status": "calculate",
+   "reason": "Net amount of paid invoices in Q2 FY27 divided by the number of paid invoices.",
+   "formula": "ratio",
+   "parts": [
+    {
+     "name": "a",
+     "term": "paid invoice amount",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Paid"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    },
+    {
+     "name": "b",
+     "term": "paid invoices",
+     "table": "sales",
+     "function": "count_distinct",
+     "column": "invoice_no",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Paid"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n19",
+   "status": "calculate",
+   "reason": "Number of cancelled invoices in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "cancelled invoices",
+     "table": "sales",
+     "function": "count_distinct",
+     "column": "invoice_no",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n20",
+   "status": "calculate",
+   "reason": "Number of all invoices in Q2 FY27, cancelled ones included, because the cancelled ones are counted out of this total.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "invoices",
+     "table": "sales",
+     "function": "count_distinct",
+     "column": "invoice_no",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n21",
+   "status": "calculate",
+   "reason": "Net amount of the cancelled invoices in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "worth of cancelled invoices",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n22",
+   "status": "calculate",
+   "reason": "Sales in August 2026, read as net sales, the only sales measure the report defines.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "2026-08"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": [
+    {
+     "why": "The sentence says sales and not net sales, so it could mean everything invoiced in August, cancelled invoices included.",
+     "formula": "value",
+     "parts": [
+      {
+       "name": "a",
+       "term": "sales",
+       "table": "sales",
+       "function": "sum",
+       "column": "net_amount",
+       "combine": "none",
+       "other_column": null,
+       "filters": [
+        {
+         "column": "invoice_date",
+         "op": "=",
+         "values": [
+          "2026-08"
+         ],
+         "role": "slice"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n23",
+   "status": "not_in_data",
+   "reason": "No table holds customer satisfaction.",
+   "formula": null,
+   "parts": [],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n24",
+   "status": "calculate",
+   "reason": "Net sales of the North region in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "North"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n25",
+   "status": "calculate",
+   "reason": "Net sales of the North region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "North"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n26",
+   "status": "calculate",
+   "reason": "Net sales of the South region in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "South"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n27",
+   "status": "calculate",
+   "reason": "Net sales of the South region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "South"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n28",
+   "status": "calculate",
+   "reason": "Net sales of the West region in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "West"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n29",
+   "status": "calculate",
+   "reason": "Net sales of the West region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "West"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n30",
+   "status": "calculate",
+   "reason": "Net sales of the East region in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "East"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n31",
+   "status": "calculate",
+   "reason": "Net sales of the East region in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "region",
+       "op": "=",
+       "values": [
+        "East"
+       ],
+       "role": "slice"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n32",
+   "status": "calculate",
+   "reason": "Net sales of all regions together in Q1 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q1"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  },
+  {
+   "id": "n33",
+   "status": "calculate",
+   "reason": "Net sales of all regions together in Q2 FY27.",
+   "formula": "value",
+   "parts": [
+    {
+     "name": "a",
+     "term": "net sales",
+     "table": "sales",
+     "function": "sum",
+     "column": "net_amount",
+     "combine": "none",
+     "other_column": null,
+     "filters": [
+      {
+       "column": "status",
+       "op": "!=",
+       "values": [
+        "Cancelled"
+       ],
+       "role": "definition"
+      },
+      {
+       "column": "invoice_date",
+       "op": "=",
+       "values": [
+        "FY2027-Q2"
+       ],
+       "role": "slice"
+      }
+     ]
+    }
+   ],
+   "direction": "none",
+   "direction_word": "",
+   "other_readings": []
+  }
+ ],
+ "second": [
+  {
+   "id": "n1",
+   "key": "a18db48be329d36c",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n2",
+   "key": "aa5118096e2971ed",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n3",
+   "key": "3f25cab4df99dc35",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n4",
+   "key": "31fe70f1ea3ea51b",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n5",
+   "key": "a4194f5084253659",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n6",
+   "key": "0bed642f2823ad21",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n7",
+   "key": "0efe2e2caa2b713a",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n8",
+   "key": "7d93404019487e03",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n9",
+   "key": "3ab8343b0f2b09d5",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n10",
+   "key": "cde60ffc5b839538",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n11",
+   "key": "da36c3d59ad49940",
+   "answer": "unsure",
+   "reason": "The sentence says margin improved by a percent, which can mean a relative change, but the calculation gives the difference in percentage points."
+  },
+  {
+   "id": "n12",
+   "key": "18c4db44342eb456",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n13",
+   "key": "4bfbc21f5ada55e7",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n14",
+   "key": "684d2ab91c07b865",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n15",
+   "key": "d3e2db56952f0301",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n17",
+   "key": "2af057cbe8a9059d",
+   "answer": "unsure",
+   "reason": "The threshold is applied to net_amount on each row, and it is not stated whether one row is a whole invoice or only one line of it."
+  },
+  {
+   "id": "n18",
+   "key": "5d5dc6f48c2bd9b2",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n19",
+   "key": "888264af33e8f08e",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n20",
+   "key": "f6179341051c191d",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n21",
+   "key": "c736c7cd1ddcc5c3",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n22",
+   "key": "5be78b96c8e1e2cb",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n24",
+   "key": "3f68b7fe166ae188",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n25",
+   "key": "8221915d4d07932a",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n26",
+   "key": "4ee0a5a061583e10",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n27",
+   "key": "26588d48385ed54b",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n28",
+   "key": "032ccbc47b972f71",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n29",
+   "key": "7db5243c05eab9f7",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n30",
+   "key": "cf1014edd06ff20d",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n31",
+   "key": "de69666ae770457b",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n32",
+   "key": "91a0a2bc6ae9b534",
+   "answer": "same",
+   "reason": ""
+  },
+  {
+   "id": "n33",
+   "key": "708adc0255f3d95e",
+   "answer": "same",
+   "reason": ""
+  }
+ ],
+ "changed": [],
+ "usage": null
+}

@@ -166,18 +166,20 @@ def test_another_reading_that_fits_means_check_the_meaning() -> None:
     assert one("Sales were ₹39 lakh.", given).verdict == "wrong"
 
 
-@pytest.mark.parametrize("opinion", ["different", "unsure"])
+@pytest.mark.parametrize("opinion", ["different", "unsure", "missing"])
 def test_the_second_read_only_takes_correct_away(opinion: Any) -> None:
     given = [recipe("n1", "value", SALES)]
     assert (
-        check("Sales were ₹33 lakh.", DATA, given, second={"n1": "same"})["n1"].verdict == "correct"
+        check("Sales were ₹33 lakh.", DATA, given, second={"n1": ("same", "")})["n1"].verdict
+        == "correct"
     )
     assert (
-        check("Sales were ₹33 lakh.", DATA, given, second={"n1": opinion})["n1"].verdict == "check"
+        check("Sales were ₹33 lakh.", DATA, given, second={"n1": (opinion, "")})["n1"].verdict
+        == "check"
     )
     for answer in ("same", opinion):
         assert (
-            check("Sales were ₹39 lakh.", DATA, given, second={"n1": answer})["n1"].verdict
+            check("Sales were ₹39 lakh.", DATA, given, second={"n1": (answer, "")})["n1"].verdict
             == "wrong"
         )
 

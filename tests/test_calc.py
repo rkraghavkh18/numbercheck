@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
 from decimal import Decimal
 from typing import Any
 
@@ -10,13 +9,12 @@ import duckdb
 import pytest
 
 from numbercheck.calc import Calculator, CannotCheck, Result
-from numbercheck.engine import Check, open_check
 from numbercheck.recipe import Recipe
-from numbercheck.setup_file import Setup, read_setup
+from numbercheck.setup_file import Setup
 from numbercheck.store import QueryFailed, Store
 
 from .golden import part, recipe
-from .helpers import INR
+from .helpers import INR, opened
 
 D = Decimal
 
@@ -24,34 +22,25 @@ D = Decimal
 class Bench:
     """Calculations over small tables."""
 
-    def __init__(self) -> None:
-        self.open: list[Check] = []
-
     def calculator(
         self, data: str | dict[str, str], setup: str = INR, report: str = "x"
     ) -> Calculator:
-        tables = {"sales": data} if isinstance(data, str) else data
-        check = open_check(
-            ("r.md", report.encode()),
-            [(f"{n}.csv", c.encode()) for n, c in tables.items()],
-            read_setup(setup.encode()),
-        )
-        self.open.append(check)
-        return check.calculator
+        return opened(report, data, setup).calculator
 
     def __call__(
-        self, data: str | dict[str, str], formula: str, *parts: dict[str, Any], setup: str = INR,
+        self,
+        data: str | dict[str, str],
+        formula: str,
+        *parts: dict[str, Any],
+        setup: str = INR,
         report: str = "x",
-    ) -> Result:  # fmt: skip
+    ) -> Result:
         return self.calculator(data, setup, report).compute(recipe("n1", formula, *parts))
 
 
 @pytest.fixture
-def run() -> Iterator[Bench]:
-    bench = Bench()
-    yield bench
-    for check in bench.open:
-        check.close()
+def run() -> Bench:
+    return Bench()
 
 
 def on(column: str, op: str, *values: Any) -> dict[str, Any]:

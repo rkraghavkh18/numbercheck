@@ -41,7 +41,7 @@ from .store import Store
 from .worker import read_data, read_report
 
 Verdict = Literal["correct", "wrong", "check", "unchecked", "limit", "not_a_figure"]
-SecondRead = Literal["same", "different", "unsure"]
+SecondRead = Literal["same", "different", "unsure", "missing"]
 LABELS: dict[Verdict, str] = {
     "correct": "Correct",
     "wrong": "Wrong",
@@ -86,6 +86,7 @@ class FigureResult(BaseModel):
     reading_key: str = ""
     other_readings: list[OtherReading] = []
     no_answer: bool = False
+    changed_after_result: bool = False
 
 
 class Summary(BaseModel):
@@ -96,6 +97,7 @@ class Summary(BaseModel):
     unchecked: int = 0
     limit: int = 0
     not_a_figure: int = 0
+    changed_after_result: int = 0
 
     def sentence(self) -> str:
         names = {
@@ -107,6 +109,8 @@ class Summary(BaseModel):
             "not_a_figure": "not a figure",
         }
         parts = [f"{getattr(self, k)} {name}" for k, name in names.items() if getattr(self, k)]
+        if self.changed_after_result:
+            parts.append(f"{self.changed_after_result} changed after the result was shown")
         return f"{self.total} number{'s' if self.total != 1 else ''}: " + ", ".join(
             parts or ["none"]
         )
@@ -304,7 +308,7 @@ _SIGNED = ("change", "difference", "ratio_change")
 
 class _Evaluator:
     def __init__(
-        self, check: Check, recipes: list[Recipe], second: dict[str, SecondRead] | None
+        self, check: Check, recipes: list[Recipe], second: dict[str, tuple[SecondRead, str]] | None
     ) -> None:
         self.check = check
         self.calc = check.calculator
@@ -516,13 +520,19 @@ class _Evaluator:
         out.other_readings = others
 
         level, reason, cause = main.outcome
-        opinion = self.second.get(f.id)
-        if level == "pass" and not doubts and opinion in ("different", "unsure"):
-            doubts.append(
-                "A second read found that the calculation may not be what the sentence says."
-                if opinion == "different"
-                else "A second read was not sure that the calculation is what the sentence says."
-            )
+        opinion, why = self.second.get(f.id, ("same", ""))
+        if opinion != "same":
+            told = {
+                "different": "A second read says the calculation is not what the sentence says",
+                "unsure": "A second read was not sure that the calculation is what the sentence says",
+                "missing": "The second read did not answer",
+            }[opinion]
+            told += f": {why}" if why else "."
+            if level == "pass" and not doubts:
+                doubts.append(told)
+                out.no_answer = opinion == "missing"
+            else:
+                out.notes.append(told)
         out.reasons = [r for r in (reason, *doubts) if r]
         shown_right = with_unit(f, out.corrected)
         if level == "pass" and not doubts:
@@ -542,13 +552,23 @@ class _Evaluator:
                 shown_right = (
                     f"{'up' if main.x > 0 else 'down'} {corrected(f, abs(main.x), style, True)}"
                 )
-            if f.scale != 1 and abs(main.x) >= 1000 and out.recalculated:
-                shown_right = f"{shown_right}, or {out.recalculated}"
-            out.headline = f"Wrong: the data gives {shown_right}."
             if not cause and not f.range_with:
                 reading = Reading(why="", formula=main.result.formula, parts=recipe.parts)
                 cause = likely_cause(self.calc, f, main.p, main.x, reading, main.result)
             out.cause = cause
+            for scale, label in SCALE_LABELS.items():
+                if f.scale != 1 and cause.endswith(f" written for {label}"):
+                    # the printed digits with the word they should have had
+                    renamed = f.model_copy(
+                        update={
+                            "scale": scale,
+                            "text": f.text.replace(f.scale_word, label),
+                            "scale_word": label,
+                        }
+                    )
+                    right = corrected(renamed, main.x * f.scale / scale, style, stated)
+                    shown_right += f", which is {with_unit(renamed, right)}"
+            out.headline = f"Wrong: the data gives {shown_right}."
         return out
 
     def _unchecked(self, out: FigureResult, reason: str, no_answer: bool = False) -> FigureResult:
@@ -629,7 +649,7 @@ def _in_a_circle(recipes: dict[str, Recipe]) -> set[str]:
 
 
 def evaluate(
-    check: Check, recipes: list[Recipe], second: dict[str, SecondRead] | None = None
+    check: Check, recipes: list[Recipe], second: dict[str, tuple[SecondRead, str]] | None = None
 ) -> list[FigureResult]:
     with localcontext() as context:
         context.prec = PRECISION
@@ -638,4 +658,7 @@ def evaluate(
 
 def summarise(results: list[FigureResult]) -> Summary:
     counts = Counter(r.verdict for r in results)
-    return Summary.model_validate({"total": len(results), **counts})
+    changed = sum(r.changed_after_result for r in results)
+    return Summary.model_validate(
+        {"total": len(results), "changed_after_result": changed, **counts}
+    )

@@ -1,0 +1,7 @@
+# The facts about Meridian Home's reports that NumberCheck must know and never guesses.
+company: Meridian Home
+fiscal_year_starts: April # so Q2 FY27 is July to September 2026
+number_style: indian # 1,23,45,678
+amounts:
+  currency: INR
+  scale: units # the data holds rupees, not thousands or lakhs
