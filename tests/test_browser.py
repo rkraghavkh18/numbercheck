@@ -136,7 +136,8 @@ def test_from_files_to_a_reviewed_report(start: Any) -> None:
     # nothing has a figure in it, and the markers stand where the figures were
     text = page.get_by_role("region", name="Report text, part 1").inner_text()
     assert "₹[[n1]] crore" in text and "4.57" not in text
-    expect(page.get_by_text("About $")).to_be_visible()
+    expect(page.locator("strong", has_text="About $")).to_be_visible()
+    expect(page.get_by_role("checkbox", name="Compare every calculation")).not_to_be_checked()
     page.get_by_role("button", name="Send to Claude").click()
     s.review()
     expect(page.locator("#summary")).to_contain_text("24 correct, 7 wrong")

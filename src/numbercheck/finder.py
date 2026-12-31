@@ -839,7 +839,9 @@ class _Scan:
                 i += 1
 
     def ranges(self) -> None:
-        for (a_start, a_end, low), (b_start, _, high) in pairwise(self.local):
+        # from the end, so that in "18, 19 and 20%" the unit gets to the first number too
+        for i in range(len(self.local) - 2, -1, -1):
+            (a_start, a_end, low), (b_start, b_end, high) = self.local[i], self.local[i + 1]
             gap = self.text[a_end:b_start]
             before = self.text[:a_start]
             word = gap.strip().lower()
@@ -847,6 +849,8 @@ class _Scan:
                 continue
             if low.value is None or high.value is None or low.value < 0 or high.value < 0:
                 continue
+            if low.currency and high.unit:
+                continue  # "£52,041, 12% better": an amount of money can't be a percentage too
             dash = re.fullmatch(rf"\s?{_DASH}\s?", gap) is not None
             between = word == "and" and re.search(r"\bbetween\s+$", before, re.IGNORECASE)
             same_unit = (
@@ -869,6 +873,8 @@ class _Scan:
                     self.share(low, high)
                     low.range_end, high.range_end = "low", "high"
                     continue
+            if word == "," and not self.goes_on(i + 1, b_end):
+                continue  # two numbers with a comma between them are no list
             if bare and lends and same_unit and word in ("to", "and", "or", ","):
                 ratio = high.value / low.value if low.value else Decimal(0)
                 if Decimal("0.02") < ratio < 50:
@@ -877,6 +883,13 @@ class _Scan:
                         low.doubts.append(
                             "Its unit was taken from the next number in the sentence."
                         )
+
+    def goes_on(self, last: int, end: int) -> bool:
+        """Whether a list has another number after this one: "18, 19 and 20%"."""
+        if last + 1 >= len(self.local):
+            return False
+        gap = self.text[end : self.local[last + 1][0]].strip().lower()
+        return gap in (",", "and", "or", ", and", ", or")
 
     def share(self, low: Figure, high: Figure) -> None:
         if low.scale == 1 and not low.scale_word:

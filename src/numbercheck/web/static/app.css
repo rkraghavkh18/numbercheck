@@ -59,6 +59,7 @@ main:focus, h2:focus { outline: none; }
 .skip:focus { left: .5rem; }
 .hint { color: var(--soft); font-size: .875rem; font-weight: 400; }
 .lead { font-size: 1.125rem; }
+.wide { flex: 1 0 100%; }
 .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .between { justify-content: space-between; }
 

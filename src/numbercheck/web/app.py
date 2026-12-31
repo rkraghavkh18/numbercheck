@@ -303,7 +303,8 @@ def create_app(
             notices=prepared.notices,
             by_setup={x.strip().casefold() for x in check.setup.withhold},
             questions=check.questions(),
-            guess=estimate(asked, True),
+            guess=estimate(asked, False),
+            both=estimate(asked, True),
             model=model_name(),
             signed_in=credentials_found(),
             recorded=recorded,
@@ -357,8 +358,11 @@ def create_app(
 
     @app.post("/checks/{id}/send")
     def send(
-        request: Request, id: str, max_cost: Annotated[str, Form()]
-    ) -> Response:  # fmt: skip
+        request: Request,
+        id: str,
+        max_cost: Annotated[str, Form()],
+        second: Annotated[bool, Form()] = False,
+    ) -> Response:
         job = web.store.get(id)
         _not_answered(job)
         try:
@@ -374,7 +378,7 @@ def create_app(
             prepared = web.store.open(job)
             claude = web.reader(limit, progress=task.progress, cancel=task.cancel)
             try:
-                answers = run.ask(prepared, claude)
+                answers = run.ask(prepared, claude, second=second)
                 if task.cancel.is_set():
                     raise Cancelled("The check was stopped.")
             except (NumberCheckError, OSError) as exc:
@@ -390,7 +394,7 @@ def create_app(
 
         with web.store.edit(id) as now:
             now.problem = "The last try was interrupted before it was finished."
-        web.tasks.start(id, "ask", work)
+        web.tasks.start(id, "ask", work, second)
         return go(request, f"/checks/{id}")
 
     @app.post("/checks/{id}/recorded")

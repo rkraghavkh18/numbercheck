@@ -42,7 +42,7 @@ def ask(
 ) -> run.CheckResult:
     prepared = run.Prepared(opened(text, DATA, INR))
     reader = Reader(Decimal(limit), client=fake.client(), **options)
-    return run.finish(prepared, run.ask(prepared, reader, second))
+    return run.finish(prepared, run.ask(prepared, reader, second=second))
 
 
 def verdicts(result: run.CheckResult) -> list[str]:
@@ -316,7 +316,7 @@ def test_without_a_key_nothing_is_tried(monkeypatch: pytest.MonkeyPatch, tmp_pat
     assert not credentials_found()
     prepared = run.Prepared(opened(TEXT, DATA, INR))
     with pytest.raises(CannotAsk, match="No Claude sign-in or API key"):
-        run.ask(prepared, Reader(Decimal(1)))
+        run.ask(prepared, Reader(Decimal(1)), second=True)
 
 
 def test_a_stream_that_breaks_off_counts_at_its_highest_price() -> None:
@@ -368,7 +368,7 @@ def test_progress_counts_real_numbers() -> None:
 def test_answers_can_be_replayed_and_only_where_they_belong() -> None:
     prepared = run.Prepared(opened(TEXT, DATA, INR))
     fake = FakeClaude(answering(GIVEN))
-    answers = run.ask(prepared, Reader(Decimal(5), client=fake.client()))
+    answers = run.ask(prepared, Reader(Decimal(5), client=fake.client()), second=True)
     again = run.read_answers(answers.model_dump_json().encode())
     assert again == answers
     assert run.finish(prepared, again).summary.correct == 2
@@ -380,7 +380,7 @@ def test_answers_can_be_replayed_and_only_where_they_belong() -> None:
 def test_an_opinion_only_counts_for_the_exact_question_it_answered() -> None:
     prepared = run.Prepared(opened(TEXT, DATA, INR))
     fake = FakeClaude(answering(GIVEN))
-    answers = run.ask(prepared, Reader(Decimal(5), client=fake.client()))
+    answers = run.ask(prepared, Reader(Decimal(5), client=fake.client()), second=True)
     assert answers.second is not None
     answers.second[0].key = "0" * 16
     result = run.finish(prepared, answers)
@@ -396,7 +396,7 @@ def test_the_whole_golden_example_through_the_real_client() -> None:
         read_setup((FOLDER / "setup.yaml").read_bytes()),
     )
     answers = run.ask(
-        prepared, Reader(Decimal(5), client=FakeClaude(answering(recipes())).client())
+        prepared, Reader(Decimal(5), client=FakeClaude(answering(recipes())).client()), second=True
     )
     result = run.finish(prepared, answers)
     assert (result.summary.correct, result.summary.wrong) == (24, 7)

@@ -126,7 +126,7 @@ class Visitor:
         )
         address = got.headers["hx-redirect"]
         self.settle(address)
-        assert self.post(f"{address}/send", max_cost="1.00").status == 204
+        assert self.post(f"{address}/send", max_cost="1.00", second="true").status == 204
         self.settle(address)
         assert 'id="review"' in self.get(address).text
         return address

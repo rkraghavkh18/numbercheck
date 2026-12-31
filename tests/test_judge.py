@@ -133,6 +133,8 @@ def test_swapped_digits(printed: str, right: str, expected: bool) -> None:
         ("margin improved, returns declined", ["up", "down"]),
         ("group sales", []),
         ("an uplift of 5%", ["up"]),
+        ("the North gave up 5%", ["down"]),
+        ("shops are giving up ground", ["down"]),
     ],
 )
 def test_direction_words(text: str, expected: list[str]) -> None:
@@ -149,6 +151,8 @@ def test_direction_words(text: str, expected: list[str]) -> None:
         ("North rose 3%, while South fell 4%.", "4%", "up", True),
         ("Sales fell in the south, a change of 4%.", "4%", "none", True),
         ("The change was 4%.", "4%", "none", False),
+        ("North gave up 4% against May.", "4%", "down", False),
+        ("North gave up 4% against May.", "4%", "up", True),
     ],
 )
 def test_the_sentence_checks_claudes_direction(

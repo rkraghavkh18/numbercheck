@@ -95,7 +95,7 @@ def ask(folder: Path, system: str, reader: Timed) -> dict[str, Any]:
     else:
         prepared = open_report(folder)
         try:
-            out = {"answers": run.ask(prepared, reader).model_dump(mode="json")}
+            out = {"answers": run.ask(prepared, reader, second=True).model_dump(mode="json")}
         finally:
             prepared.close()
         out["first_read"] = {"seconds": reader.first[0], "dollars": str(reader.first[1])}

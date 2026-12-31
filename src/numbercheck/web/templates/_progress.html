@@ -1,4 +1,4 @@
-{% set steps = ["Reading the files"] if task.kind == "open" else ["Reading sentences", "Second read"] %}
+{% set steps = ["Reading the files"] if task.kind == "open" else ["Reading sentences", "Second read"] if task.second else ["Reading sentences"] %}
 {% set at = steps.index(task.step) if task.step in steps else 0 %}
 {% set names = {"Reading the files": "Reading the files and finding the numbers", "Reading sentences": "Reading sentences", "Second read": "Second read: does each calculation fit its sentence?"} %}
 <div id="progress" hx-get="/checks/{{ job.id }}/progress" hx-trigger="every 700ms" hx-swap="outerHTML" data-say="{{ task.step }}{% if task.total %}: {{ task.done }} of {{ task.total }}{% endif %}">

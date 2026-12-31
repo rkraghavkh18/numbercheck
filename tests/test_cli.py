@@ -51,9 +51,12 @@ def test_everything_correct_is_exit_code_0(
     fake = claude(FakeClaude(answering(GIVEN)))
     out = folder / "out.json"
     assert main([*files(folder), "--yes", "--json", str(out)]) == OK
-    assert len(fake.bodies) == 2
+    assert len(fake.bodies) == 1  # the second read is off unless it is asked for
     printed = capsys.readouterr()
     assert "2 numbers: 2 correct" in printed.out
+    assert main([*files(folder), "--yes", "--second-read"]) == OK
+    assert len(fake.bodies) == 3
+    capsys.readouterr()
     assert "Estimated cost: about $" in printed.err
     saved = json.loads(out.read_text())
     assert saved["summary"]["correct"] == 2

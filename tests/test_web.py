@@ -6,6 +6,7 @@ import re
 import time
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -14,7 +15,7 @@ from numbercheck.jobs import Job, JobStore, submit
 from numbercheck.setup_file import read_setup
 from numbercheck.web.server import App
 
-from .fake_claude import answering
+from .fake_claude import answering, is_second
 from .golden import recipes
 from .long_report import long_report
 from .web_tools import GOLDEN, Visitor, body_of, ids, running
@@ -223,6 +224,29 @@ def test_sending_while_the_files_are_still_read_is_not_lost(
         assert 'id="progress"' in me.get(address).text
         assert me.post(f"{address}/send", max_cost="1").status == 204
         me.settle(address)
+        assert "24 correct, 7 wrong" in me.get(address).text
+
+
+@pytest.mark.parametrize("second", [False, True])
+def test_the_second_read_is_only_made_when_asked_for(second: bool, tmp_path: Path) -> None:
+    reads: list[bool] = []
+    good = answering(recipes())
+
+    def reply(body: dict[str, Any]) -> Any:
+        reads.append(is_second(body))
+        return good(body)
+
+    with pytest.MonkeyPatch.context() as patch, running(tmp_path, patch, reply) as app:
+        me = Visitor(app).enter()
+        got = me.upload(("report.md", GOLDEN["report.md"]), ("sales.csv", GOLDEN["sales.csv"]),
+                        setup=GOLDEN["setup.yaml"])  # fmt: skip
+        address = got.headers["hx-redirect"]
+        me.settle(address)
+        page = me.get(address).text
+        assert 'name="second"' in page and "checked" not in page.split('name="second"')[1][:40]
+        assert me.post(f"{address}/send", max_cost="1", **({"second": "true"} if second else {})).status == 204  # fmt: skip
+        me.settle(address)
+        assert reads == [False, True][: 1 + second]
         assert "24 correct, 7 wrong" in me.get(address).text
 
 

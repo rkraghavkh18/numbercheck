@@ -113,6 +113,24 @@ def test_from_and_to_share_a_unit_without_being_a_range() -> None:
 
 
 @pytest.mark.parametrize(
+    ("text", "units"),
+    [
+        # a comma alone doesn't make a list
+        ("North ended June at £52,041, 1,078.7% better than May.", ["", "percent"]),
+        ("North ended June at £45, 12% better than May.", ["", "percent"]),
+        ("We sold 45, 12% more than in May.", ["", "percent"]),
+        ("We paid $20 and 5% interest.", ["", "percent"]),
+        # a list shares its unit
+        ("The shares were 18, 19 and 20%.", ["percent", "percent", "percent"]),
+        ("The shares were 19 and 20%.", ["percent", "percent"]),
+        ("They grew by 5 and 6%.", ["percent", "percent"]),
+    ],
+)
+def test_a_unit_is_shared_in_a_list_only(text: str, units: list[str]) -> None:
+    assert [f.unit for f in find(text).figures] == units
+
+
+@pytest.mark.parametrize(
     ("text", "unit"),
     [
         ("25 bps", "bps"), ("25 basis points", "bps"), ("1.5 pp", "points"),

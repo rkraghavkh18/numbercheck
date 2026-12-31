@@ -21,6 +21,7 @@ class Task:
     done: int = 0
     total: int = 0
     message: str = ""
+    second: bool = False  # with a second read
     cancel: threading.Event = field(default_factory=threading.Event)
     finished: threading.Event = field(default_factory=threading.Event)
     ended: float = 0.0
@@ -40,7 +41,10 @@ class Tasks:
         with self._lock:
             return self._tasks.get(id)
 
-    def start(self, id: str, kind: Literal["open", "ask"], work: Callable[[Task], None]) -> Task:
+    def start(
+        self, id: str, kind: Literal["open", "ask"], work: Callable[[Task], None],
+        second: bool = False,
+    ) -> Task:  # fmt: skip
         with self._lock:
             now = self._tasks.get(id)
             # asking waits for the reading by itself, so it may take the place of a reading task
@@ -50,7 +54,7 @@ class Tasks:
             self._tasks = {
                 i: t for i, t in self._tasks.items() if t.state == "running" or t.ended > hour_ago
             }
-            task = self._tasks[id] = Task(kind)
+            task = self._tasks[id] = Task(kind, second=second)
         threading.Thread(target=self._run, args=(task, work), daemon=True).start()
         return task
 

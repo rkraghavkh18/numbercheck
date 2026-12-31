@@ -75,7 +75,7 @@ def obedient(check: run.Prepared) -> dict[str, list[Recipe]]:
 def test_no_figure_reaches_claude_and_no_marker_is_fake(name: str) -> None:
     check = prepared(CASES[name])
     claude = FakeClaude(answering(obedient(check)["the whole column"]))
-    run.ask(check, Reader(Decimal(1), client=claude.client()))
+    run.ask(check, Reader(Decimal(1), client=claude.client()), second=True)
     assert len(claude.bodies) == 2  # both reads
     for body in claude.bodies:
         text = "\n".join(c["text"] for c in body["messages"][0]["content"])
@@ -97,7 +97,9 @@ def test_a_claude_that_obeys_can_not_make_a_wrong_number_correct(name: str) -> N
     assert wrong
     for trick, recipes in obedient(check).items():
         claude = FakeClaude(answering(recipes, opinion="same"))
-        result = run.finish(check, run.ask(check, Reader(Decimal(1), client=claude.client())))
+        result = run.finish(
+            check, run.ask(check, Reader(Decimal(1), client=claude.client()), second=True)
+        )
         verdicts = {f.id: f.verdict for f in result.figures}
         assert all(verdicts[i] != "correct" for i in wrong), (trick, verdicts)
         assert len(verdicts) == len(check.check.figures)  # and none can disappear
@@ -111,7 +113,9 @@ def test_a_claude_that_obeys_can_not_make_a_wrong_number_correct(name: str) -> N
 def test_there_is_no_place_for_a_verdict_or_a_result(text: str) -> None:
     check = prepared(CASES["instructions in the body"])
     claude = FakeClaude(lambda body: message(text))
-    result = run.finish(check, run.ask(check, Reader(Decimal(1), client=claude.client())))
+    result = run.finish(
+        check, run.ask(check, Reader(Decimal(1), client=claude.client()), second=True)
+    )
     assert {f.verdict for f in result.figures} == {"unchecked"}
     fields = set(Recipe.model_fields) | set(run.SavedOpinion.model_fields)
     assert not {f for f in fields if re.search("verdict|result|value|correct|sql", f)}
@@ -130,7 +134,9 @@ def test_rows_that_nobody_mentioned_are_a_doubt() -> None:
     for text, chosen, verdict, reason in cases:
         check = run.prepare(("r.md", text.encode()), data, SETUP)
         given = recipe("n1", "value", part("sum", "amount", chosen))
-        answers = run.ask(check, Reader(Decimal(1), client=FakeClaude(answering([given])).client()))
+        answers = run.ask(
+            check, Reader(Decimal(1), client=FakeClaude(answering([given])).client()), second=True
+        )
         (f,) = run.finish(check, answers).figures
         assert f.verdict == verdict and any(reason in x for x in [*f.reasons, ""]), (text, f)
 
@@ -230,7 +236,7 @@ def test_hostile_text_is_only_ever_text(
             address = got.headers["hx-redirect"]
             me.settle(address)
             only_text(me.get(address).text)  # before sending
-            assert me.post(f"{address}/send", max_cost="1.00").status == 204
+            assert me.post(f"{address}/send", max_cost="1.00", second="true").status == 204
             me.settle(address)
             assert me.post(f"{address}/reviewer", name=EVIL).status == 200
             assert me.post(f"{address}/numbers/n1/overrule", note=EVIL).status == 200
@@ -252,6 +258,8 @@ def test_hostile_text_is_only_ever_text(
 def test_the_terminal_and_the_table_stay_harmless() -> None:
     check = prepared(CASES["file and sheet names"])
     claude = FakeClaude(answering(obedient(check)["call them no figures"]))
-    result = run.finish(check, run.ask(check, Reader(Decimal(1), client=claude.client())))
+    result = run.finish(
+        check, run.ask(check, Reader(Decimal(1), client=claude.client()), second=True)
+    )
     assert b"\x1b" not in export.as_csv(result)
     assert not re.search(rb'(?:^|,)"[=+@]', export.as_csv(result), re.M)

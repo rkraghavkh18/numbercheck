@@ -206,8 +206,8 @@ def saved(request: SecondRequest, opinions: list[Opinion]) -> list[SavedOpinion]
     ]
 
 
-def ask(prepared: Prepared, reader: Reader, second: bool = True) -> Answers:
-    """Both reads. Nothing is sent before this is called."""
+def ask(prepared: Prepared, reader: Reader, *, second: bool) -> Answers:
+    """One read, and a second one if it is wanted. Nothing is sent before this is called."""
     request = prepared.request
     recipes = reader.read(request)
     opinions = None

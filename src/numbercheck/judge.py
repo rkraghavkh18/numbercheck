@@ -34,7 +34,7 @@ _UP = (
     r"accelerat(?:ed?|es|ing)|bigger|larger|greater"
 )
 _DOWN = (
-    r"fell|fallen|falls?|falling|down|downward|dropp(?:ed|ing)|drops?|declin(?:ed?|es|ing)|"
+    r"g(?:ave|ives?|iven|iving)\s+up|fell|fallen|falls?|falling|down|downward|dropp(?:ed|ing)|drops?|declin(?:ed?|es|ing)|"
     r"decreas(?:ed?|es|ing)|reduc(?:ed?|es|ing|tion)|shr(?:ank|unk|inks?|inking)|slip(?:ped|s|ping)?|"
     r"slid|slides?|sliding|lost|los(?:es?|ing)|contract(?:ed|s|ing|ion)|weaken(?:ed|s|ing)?|"
     r"worsen(?:ed|s|ing)?|worse|deteriorat(?:ed?|es|ing)|narrow(?:ed|s|ing)?|cut|cuts|eased|easing|"

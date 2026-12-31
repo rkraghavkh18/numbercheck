@@ -64,8 +64,8 @@ def _parser() -> argparse.ArgumentParser:
         help="don't send this column's values (COLUMN or TABLE.COLUMN); can be repeated",
     )  # fmt: skip
     check.add_argument(
-        "--second-read", action=argparse.BooleanOptionalAction, default=True,
-        help="let Claude compare each calculation with its sentence once more",
+        "--second-read", action=argparse.BooleanOptionalAction, default=False,
+        help="let Claude compare each calculation with its sentence once more (off by default)",
     )  # fmt: skip
     facts = check.add_argument_group("facts that are never guessed (or put them in setup.yaml)")
     facts.add_argument("--fiscal-year-starts", metavar="MONTH")
@@ -280,7 +280,7 @@ def _ask(prepared: Prepared, limit: Decimal, second: bool) -> run.Answers:
 
     cancel = threading.Event()
     try:
-        return run.ask(prepared, Reader(limit, progress=progress, cancel=cancel), second)
+        return run.ask(prepared, Reader(limit, progress=progress, cancel=cancel), second=second)
     except KeyboardInterrupt:
         cancel.set()
         raise Cancelled("Stopped. Your files were not changed.") from None

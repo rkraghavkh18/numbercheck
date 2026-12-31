@@ -29,7 +29,8 @@ Only what the page "Before anything is sent" shows, word for word. The command l
 | The values of a text column with 30 or fewer different ones, for example region names | Values of any column you hold back |
 | The meanings agreed in your setup file | The files themselves, the report's file name, the results, notes and the reviewer's name |
 
-In the second read Claude also gets the calculation in words, still without results.
+The second read is off unless you switch it on. In it, Claude also gets each calculation in words, still
+without results, and once more the values of the text columns that the calculations use.
 
 **How long Anthropic keeps it.** Claude Opus 5.6 may only be used where Anthropic keeps requests for 30
 days. An account with zero data retention can't use it unless Anthropic has agreed to that. Your own
