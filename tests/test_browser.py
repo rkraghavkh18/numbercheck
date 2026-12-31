@@ -578,6 +578,11 @@ def test_nothing_is_cut_off_at_any_width(start: Any, width: int) -> None:
     page.get_by_role("button", name="Check the numbers").click()
     s.review()
     fits("review")
+    below = page.locator(".paper .n").evaluate_all(
+        """all => all.filter(n => n.querySelector(".i").getBoundingClientRect().top
+             > n.querySelector(".p").getBoundingClientRect().bottom - 6).map(n => n.id)"""
+    )
+    assert below == [], (width, below)  # each mark stands next to its number
     page.locator("#m-n11").click()
     expect(page.locator("#detail-title")).to_be_focused()
     expect(page.locator("#detail-title")).to_be_in_viewport()

@@ -1,8 +1,7 @@
 /* The exported report, on top of app.css. It has no scripts, so everything is open. */
 .export main { max-width: 60rem; margin-inline: auto; }
 .export main > h2 { margin-top: 2.25rem; }
-.export .n { display: inline-block; max-width: 100%; text-decoration: none; }
-.export .num .n { max-width: none; white-space: nowrap; }
+.export .n { display: inline-block; text-decoration: none; }
 .export .paper > *, .export .list li { content-visibility: visible; }
 .entry { border-top: 1px solid var(--line); padding: .9rem 0 .2rem; break-inside: avoid; }
 .entry h3 { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }

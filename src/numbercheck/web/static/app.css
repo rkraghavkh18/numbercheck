@@ -167,6 +167,7 @@ progress { display: block; width: 100%; height: .6rem; margin-top: .5rem; accent
 .n.v-unchecked .p { text-decoration-style: dotted; text-decoration-thickness: 2.5px; }
 .n.v-limit .p, .n.v-not_a_figure .p { text-decoration-style: double; }
 .n .fix { font: 600 .8em/1 var(--sans); color: var(--wrong); margin-left: .35em; white-space: nowrap; }
+.num .n { white-space: nowrap; }
 .num .n .fix { display: block; margin: .5rem 1.05em .2rem 0; }
 .n:hover { background: var(--tint); }
 .n[aria-current=true] { background: var(--tint); box-shadow: inset 0 0 0 1.5px var(--accent); }
@@ -251,6 +252,6 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
   .sheet main { padding-bottom: 76vh; }
 }
 @media (max-width: 61.99rem) and (max-height: 32rem) { #panel { max-height: 100vh; inset: 0; } }
-@media (max-width: 30rem) { .paper { margin-inline: -.35rem; } .paper .num { padding-left: .7rem; } .paper th, .paper td { padding-right: .7rem; } .paper .num { padding-right: 0; } }
+@media (max-width: 30rem) { .exports li { display: block; } .exports span { display: block; margin: .3rem 0 .4rem; } .paper { margin-inline: -.35rem; } .paper .num { padding-left: .7rem; } .paper th, .paper td { padding-right: .7rem; } .paper .num { padding-right: 0; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (forced-colors: active) { .n .p { text-decoration-color: CanvasText; } .n[aria-current=true] { outline: 3px solid Highlight; } }

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import re
+import time
 import zipfile
 from pathlib import Path
 
@@ -336,9 +338,34 @@ def test_xml_entities_are_refused() -> None:
         read_report("r.docx", out.getvalue())
 
 
-def test_a_parser_that_hangs_is_stopped() -> None:
-    with pytest.raises(FileRefused, match="took longer"):
-        read_report("r.md", b"12 units", seconds=0.001)
+def instead_of_the_reader(folder: Path, monkeypatch: pytest.MonkeyPatch, *lines: str) -> None:
+    """Another program in the place of Python, which is told the same as the real one."""
+    program = folder / "program"
+    program.write_text("\n".join(["#!/bin/sh", *lines, ""]))
+    program.chmod(0o700)
+    monkeypatch.setattr("numbercheck.worker.sys.executable", str(program))
+
+
+def test_a_parser_that_hangs_is_stopped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    instead_of_the_reader(tmp_path, monkeypatch, f"echo $$ > '{tmp_path}/id'", "exec sleep 60")
+    began = time.monotonic()
+    with pytest.raises(FileRefused, match="took longer than 1 seconds"):
+        read_report("r.md", b"12 units", seconds=1)
+    assert time.monotonic() - began < 20
+    with pytest.raises(ProcessLookupError):  # it is gone, not left behind
+        os.kill(int((tmp_path / "id").read_text()), 0)
+
+
+def test_the_process_that_reads_files_gets_no_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-not-a-real-key")
+    monkeypatch.setenv("SOME_OTHER_SECRET", "hush")
+    instead_of_the_reader(tmp_path, monkeypatch, f"env > '{tmp_path}/env'", "exit 1")
+    with pytest.raises(FileRefused, match="could not be read"):
+        read_report("r.md", b"12 units")
+    given = (tmp_path / "env").read_text()
+    assert "PATH=" in given and "sk-ant" not in given and "hush" not in given
 
 
 def test_huge_cells_and_open_quotes_are_refused() -> None:
