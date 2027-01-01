@@ -7,6 +7,8 @@ import json
 import re
 import threading
 from collections.abc import Iterator
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -672,3 +674,38 @@ def test_a_thousand_numbers_stay_smooth(start: Any, tmp_path: Path) -> None:
         }"""
     )
     assert slowest < 200, slowest
+
+
+@pytest.mark.parametrize("theme", ["light", "dark"])
+@pytest.mark.parametrize("size", SIZES)
+def test_the_website_works_and_is_accessible(chrome: Browser, size: str, theme: Any) -> None:
+    class Quiet(SimpleHTTPRequestHandler):
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    folder = Path(__file__).parent.parent / "site"
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(folder))) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        width, height = SIZES[size]
+        context = chrome.new_context(
+            viewport={"width": width, "height": height}, color_scheme=theme, reduced_motion="reduce"
+        )
+        page, trouble = context.new_page(), list[str]()
+        page.on("pageerror", lambda e: trouble.append(str(e)))
+        page.on("console", lambda m: trouble.append(m.text) if m.type == "error" else None)
+        try:
+            page.goto(f"http://127.0.0.1:{server.server_port}/")
+            expect(page.locator("#why-n8")).to_be_visible()
+            page.get_by_role("button", name="87%").click()
+            expect(page.locator(".why:visible")).to_have_count(1)
+            expect(page.locator("#why-n23")).to_contain_text("No table holds customer satisfaction")
+            assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
+            page.evaluate(AXE)
+            found = page.evaluate(
+                "(tags) => axe.run(document, {runOnly: {type: 'tag', values: tags}})", RULES
+            )
+            assert not [(v["id"], [n["target"] for n in v["nodes"]]) for v in found["violations"]]
+        finally:
+            context.close()
+            server.shutdown()
+        assert not trouble

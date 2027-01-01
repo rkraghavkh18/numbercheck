@@ -9,6 +9,12 @@ certified or compliant with any standard. On 1 January 2027 seven Claude agents 
 found 84 problems, some of them twice. Each came with a failing test, and all of those pass now (`tests/test_attack_*.py`). Where a
 problem could not be solved, the result is now a doubt, and [LIMITATIONS.md](LIMITATIONS.md) says so. That is not the same as a review by people from outside.
 
+## Report a problem
+
+Found a way to fool it, or to get at someone's data? Please report it privately: on GitHub, open
+[Security, then "Report a vulnerability"](https://github.com/rkraghavkh18/numbercheck/security/advisories/new). Please don't attach real
+reports or data.
+
 ## In short
 
 - Claude gets the sentences, never the reported figures and never a row of data.

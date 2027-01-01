@@ -1,5 +1,5 @@
 """Attack review: numbers that are missed, or read with a wrong value, sign, unit or limit.
-Every test here fails on ba00f13 and should pass once the problem is fixed."""
+Every test here failed on the version before the review and should pass once the problem is fixed."""
 
 from __future__ import annotations
 

@@ -16,8 +16,8 @@ Wrong and 1 as Check. [Why, and why that is no second test](#the-program-today).
 
 ## The final test
 
-16 reports with 470 numbers. Each has 112 to 222 rows of data. NumberCheck was frozen first, at commit
-`f7c6e4b`, and then read them once.
+16 reports with 470 numbers. Each has 112 to 222 rows of data. NumberCheck was frozen first ([tag
+`final-test`](https://github.com/rkraghavkh18/numbercheck/tree/final-test)), and then read them once.
 
 | | Claude's part | Mistakes marked Wrong | Missed (marked Correct) | Right numbers marked Wrong | Right numbers marked Correct | Cost per report | Time per report |
 |---|---|---|---|---|---|---|---|

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>NumberCheck: spell-check for the numbers in your report</title>
+<meta name="description" content="Give NumberCheck a report and the data behind it. It works out every number again and shows which ones are wrong, and why. The AI never sees your figures.">
+<link rel="canonical" href="https://rkraghavkh18.github.io/numbercheck/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NumberCheck: spell-check for the numbers in your report">
+<meta property="og:description" content="It works out every number again and shows which ones are wrong, and why. The AI never sees your figures.">
+<meta property="og:url" content="https://rkraghavkh18.github.io/numbercheck/">
+<meta property="og:image" content="https://rkraghavkh18.github.io/numbercheck/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NumberCheck: spell-check for the numbers in your report">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="icon.svg" alt="" width="24" height="24">NumberCheck</a>
+    <nav aria-label="Page">
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#privacy">Privacy</a>
+      <a class="opt" href="#results">Results</a>
+      <a href="#try">Try it</a>
+      <a href="https://github.com/rkraghavkh18/numbercheck">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <h1 id="title">Spell-check for the numbers in your report.</h1>
+      <p class="lead">Give it the report and the data behind it. It works out every number again and shows you which ones are wrong, and why.</p>
+      <p class="actions">
+        <a class="button main" href="#try">Try it</a>
+        <a class="button" href="example.html">See a full checked report</a>
+      </p>
+      <p class="hint">Free and open source. The AI never sees your figures.</p>
+    </div>
+
+    <div class="wrap demo" role="group" aria-labelledby="demo-title">
+      <div class="paper">
+        <h2 id="demo-title">Meridian Home: sales review, July to September 2026</h2>
+          <p>South was the largest region with <button type="button" class="n correct" data-why="n4" aria-pressed="false">₹1.64 crore<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button>, or <button type="button" class="n wrong" data-why="n5" aria-pressed="false">39.5%<span class="m" aria-hidden="true">✗</span><span class="vh"> Wrong</span></button> of net sales. North fell <button type="button" class="n correct" data-why="n6" aria-pressed="false">5.8%<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button> to <button type="button" class="n correct" data-why="n7" aria-pressed="false">₹1.40 crore<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button>. East contributed <button type="button" class="n wrong" data-why="n8" aria-pressed="true">₹73.8 lakh<span class="m" aria-hidden="true">✗</span><span class="vh"> Wrong</span></button>.</p>
+          <p>Chairs grew <button type="button" class="n correct" data-why="n9" aria-pressed="false">40.5%<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button> to <button type="button" class="n wrong" data-why="n10" aria-pressed="false">₹1.70 lakh<span class="m" aria-hidden="true">✗</span><span class="vh"> Wrong</span></button>. Gross margin improved by <button type="button" class="n wrong" data-why="n11" aria-pressed="false">1.5%<span class="m" aria-hidden="true">✗</span><span class="vh"> Wrong</span></button> to <button type="button" class="n correct" data-why="n12" aria-pressed="false">28.4%<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button>.</p>
+          <p>We sold <button type="button" class="n correct" data-why="n13" aria-pressed="false">985<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button> units, down <button type="button" class="n wrong" data-why="n14" aria-pressed="false">18.1%<span class="m" aria-hidden="true">✗</span><span class="vh"> Wrong</span></button> from <button type="button" class="n correct" data-why="n15" aria-pressed="false">834<span class="m" aria-hidden="true">✓</span><span class="vh"> Correct</span></button> in Q1. Invoices above <button type="button" class="n limit" data-why="n16" aria-pressed="false">₹50 lakh<span class="m" aria-hidden="true">↦</span><span class="vh"> Used as a limit</span></button> made up <button type="button" class="n check" data-why="n17" aria-pressed="false">52.8%<span class="m" aria-hidden="true">?</span><span class="vh"> Check the meaning</span></button> of net sales.</p>
+          <p>Customer satisfaction rose to <button type="button" class="n unchecked" data-why="n23" aria-pressed="false">87%<span class="m" aria-hidden="true">–</span><span class="vh"> Can&#x27;t be checked</span></button>.</p>
+        <p class="hint">A made-up report. Click a number to see why it got its mark. One crore is 100 lakh, or 10 million.</p>
+      </div>
+      <div class="panel" id="panel" aria-live="polite">
+        <div class="why" id="why-n4" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives ₹1,64,02,500.</p>
+          <p class="sum"><b>How it was worked out:</b> Sum of net_amount where status is not Cancelled, region is South, 1 Jul to 30 Sep 2026: ₹1,64,02,500 = ₹1.64 crore. 3 rows.</p>
+        </div>
+        <div class="why" id="why-n5" hidden>
+          <p class="head wrong"><span class="sign" aria-hidden="true">✗</span>Wrong: the data gives 35.9%.</p>
+          <p><b>Likely cause:</b> digits swapped.</p>
+          <p class="sum"><b>How it was worked out:</b> a ÷ b = 35.9290%, where a = Sum of net_amount where status is not Cancelled, region is South, 1 Jul to 30 Sep 2026: ₹1,64,02,500 (3 rows); b = Sum of net_amount where status is not Cancelled, 1 Jul to 30 Sep 2026: ₹4,56,52,500 (11 rows).</p>
+        </div>
+        <div class="why" id="why-n6" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives −5.7576%.</p>
+          <p class="sum"><b>How it was worked out:</b> (a − b) ÷ b = −5.7576%, where a = Sum of net_amount where status is not Cancelled, region is North, 1 Jul to 30 Sep 2026: ₹1,39,95,000 (3 rows); b = Sum of net_amount where status is not Cancelled, region is North, 1 Apr to 30 Jun 2026: ₹1,48,50,000 (3 rows).</p>
+        </div>
+        <div class="why" id="why-n7" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives ₹1,39,95,000.</p>
+          <p class="sum"><b>How it was worked out:</b> Sum of net_amount where status is not Cancelled, region is North, 1 Jul to 30 Sep 2026: ₹1,39,95,000 = ₹1.40 crore. 3 rows.</p>
+        </div>
+        <div class="why" id="why-n8">
+          <p class="head wrong"><span class="sign" aria-hidden="true">✗</span>Wrong: the data gives ₹63.0 lakh.</p>
+          <p><b>Likely cause:</b> it matches if rows where status is Cancelled are included.</p>
+          <p class="sum"><b>How it was worked out:</b> Sum of net_amount where status is not Cancelled, region is East, 1 Jul to 30 Sep 2026: ₹63,00,000 = ₹63.0 lakh. 3 rows.</p>
+        </div>
+        <div class="why" id="why-n9" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives 40.5204%.</p>
+          <p class="sum"><b>How it was worked out:</b> (a − b) ÷ b = 40.5204%, where a = Sum of net_amount where status is not Cancelled, product is Chairs, 1 Jul to 30 Sep 2026: ₹1,70,10,000 (4 rows); b = Sum of net_amount where status is not Cancelled, product is Chairs, 1 Apr to 30 Jun 2026: ₹1,21,05,000 (3 rows).</p>
+        </div>
+        <div class="why" id="why-n10" hidden>
+          <p class="head wrong"><span class="sign" aria-hidden="true">✗</span>Wrong: the data gives ₹170.10 lakh, which is ₹1.70 crore.</p>
+          <p><b>Likely cause:</b> lakh written for crore.</p>
+          <p class="sum"><b>How it was worked out:</b> Sum of net_amount where status is not Cancelled, product is Chairs, 1 Jul to 30 Sep 2026: ₹1,70,10,000 = ₹170.10 lakh. 4 rows.</p>
+        </div>
+        <div class="why" id="why-n11" hidden>
+          <p class="head wrong"><span class="sign" aria-hidden="true">✗</span>Wrong: the data gives 1.5 percentage points.</p>
+          <p><b>Likely cause:</b> percent written for percentage points.</p>
+          <p>The change between two percentages is in percentage points, not in percent.</p>
+          <p class="sum"><b>How it was worked out:</b> a ÷ b − c ÷ d = 1.4977 percentage points, where a = Sum of (net_amount minus cost_amount) where status is not Cancelled, 1 Jul to 30 Sep 2026: ₹1,29,51,675 (11 rows); b = Sum of net_amount where status is not Cancelled, 1 Jul to 30 Sep 2026: ₹4,56,52,500 (11 rows); c = Sum of (net_amount minus cost_amount) where status is not Cancelled, 1 Apr to 30 Jun 2026: ₹1,04,23,800 (9 rows); d = Sum of net_amount where status is not Cancelled, 1 Apr to 30 Jun 2026: ₹3,87,90,000 (9 rows).</p>
+        </div>
+        <div class="why" id="why-n12" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives 28.3701%.</p>
+          <p class="sum"><b>How it was worked out:</b> a ÷ b = 28.3701%, where a = Sum of (net_amount minus cost_amount) where status is not Cancelled, 1 Jul to 30 Sep 2026: ₹1,29,51,675 (11 rows); b = Sum of net_amount where status is not Cancelled, 1 Jul to 30 Sep 2026: ₹4,56,52,500 (11 rows).</p>
+        </div>
+        <div class="why" id="why-n13" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives 985.</p>
+          <p class="sum"><b>How it was worked out:</b> Sum of units where status is not Cancelled, 1 Jul to 30 Sep 2026: 985. 11 rows.</p>
+        </div>
+        <div class="why" id="why-n14" hidden>
+          <p class="head wrong"><span class="sign" aria-hidden="true">✗</span>Wrong: the data gives up 18.1%.</p>
+          <p><b>Likely cause:</b> wrong direction.</p>
+          <p>The direction is the other way round.</p>
+          <p class="sum"><b>How it was worked out:</b> (a − b) ÷ b = 18.1055%, where a = Sum of units where status is not Cancelled, 1 Jul to 30 Sep 2026: 985 (11 rows); b = Sum of units where status is not Cancelled, 1 Apr to 30 Jun 2026: 834 (9 rows).</p>
+        </div>
+        <div class="why" id="why-n15" hidden>
+          <p class="head correct"><span class="sign" aria-hidden="true">✓</span>Correct: the data gives 834.</p>
+          <p class="sum"><b>How it was worked out:</b> Sum of units where status is not Cancelled, 1 Apr to 30 Jun 2026: 834. 9 rows.</p>
+        </div>
+        <div class="why" id="why-n16" hidden>
+          <p class="head limit"><span class="sign" aria-hidden="true">↦</span>Used as a limit by another figure.</p>
+        </div>
+        <div class="why" id="why-n17" hidden>
+          <p class="head check"><span class="sign" aria-hidden="true">?</span>Check the meaning: the figure matches, with a reservation.</p>
+          <p>A second read was not sure that the calculation is what the sentence says: The threshold is applied to net_amount on each row, and it is not stated whether one row is a whole invoice or only one line of it.</p>
+          <p class="sum"><b>How it was worked out:</b> a ÷ b = 52.8339%, where a = Sum of net_amount where status is not Cancelled, net_amount above ₹50 lakh, 1 Jul to 30 Sep 2026: ₹2,41,20,000 (4 rows); b = Sum of net_amount where status is not Cancelled, 1 Jul to 30 Sep 2026: ₹4,56,52,500 (11 rows).</p>
+        </div>
+        <div class="why" id="why-n23" hidden>
+          <p class="head unchecked"><span class="sign" aria-hidden="true">–</span>Can&#x27;t be checked: No table holds customer satisfaction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Cover the figures</h3>
+          <p>Every figure in the report is hidden before anything goes to the AI.</p>
+          <p class="sample">East contributed ₹<mark>[[n8]]</mark> lakh.</p>
+        </li>
+        <li>
+          <h3>Read the sentence</h3>
+          <p>The AI says what the sentence is about. It doesn't calculate and doesn't judge.</p>
+          <p class="sample">Net sales in the East, July to September, without cancelled orders.</p>
+        </li>
+        <li>
+          <h3>Do the maths</h3>
+          <p>Ordinary code works it out from your data and compares. The rules are always the same.</p>
+          <p class="sample">Data: ₹63.0 lakh. Report: ₹73.8 lakh. <b>Wrong.</b></p>
+        </li>
+      </ol>
+      <p class="aside"><b>Why hide the figures?</b> If the AI could see ₹73.8 lakh, it might look for a way to make it fit. Here there is one: count the cancelled order too. Because it can't see the figure, it can't talk itself into it.</p>
+    </div>
+  </section>
+
+  <section id="privacy" class="alt" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">What leaves your computer</h2>
+      <p class="intro">You see the exact text first. Nothing is sent until you say yes.</p>
+      <div class="two">
+        <div>
+          <h3>Goes to the AI (Claude, by Anthropic)</h3>
+          <ul>
+            <li>The sentences, with the figures hidden</li>
+            <li>Names of people, if they are in the sentences</li>
+            <li>Table and column names, and the first and last date</li>
+            <li>Short lists of values, such as regions. You can hold back any of them.</li>
+          </ul>
+          <p class="hint">Anthropic keeps requests for 30 days.</p>
+        </div>
+        <div>
+          <h3>Stays with you</h3>
+          <ul>
+            <li>The figures in the report</li>
+            <li>Every row of your data</li>
+            <li>The files themselves</li>
+            <li>The results and your notes</li>
+          </ul>
+          <p class="hint">Saved checks are deleted after 30 days.</p>
+        </div>
+      </div>
+      <p class="aside"><b>Tested by attacking it.</b> Seven AI agents tried to fool it and reported 84 problems. Each one now has a test that passes. People from outside haven't reviewed it yet. <a href="https://github.com/rkraghavkh18/numbercheck/blob/main/docs/SECURITY.md">Every security claim and its test</a></p>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <h2 id="results-title">Does it work? Yes. So does something cheaper.</h2>
+      <p class="intro">16 made-up reports with 80 mistakes planted on purpose, read in three ways:</p>
+      <div class="scroll" role="region" aria-label="Results" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">System</th><th scope="col">Mistakes found</th><th scope="col">Right numbers confirmed</th><th scope="col">Cost per report</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NumberCheck</th><td>80 of 80</td><td>342 of 344</td><td>$0.18</td></tr>
+            <tr><th scope="row">The same AI with the files</th><td>80 of 80</td><td>344 of 344</td><td>$0.14</td></tr>
+            <tr><th scope="row">The same AI with Python</th><td>80 of 80</td><td>344 of 344</td><td>about $0.07</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">None of them called a right number wrong. Costs are estimates. The rules became stricter after this test: with the same answers, today's version marks 79 of the 80 as wrong and 1 as unclear. <a href="https://github.com/rkraghavkh18/numbercheck/blob/main/docs/RESULTS.md">All results and how they were measured</a></p>
+      <div class="two">
+        <div>
+          <h3>Use an AI assistant with Python if</h3>
+          <ul>
+            <li>you may share your files with it, and</li>
+            <li>you only want to know which numbers are wrong.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Use NumberCheck if</h3>
+          <ul>
+            <li>the figures and rows have to stay with you,</li>
+            <li>the rules must be the same every month, or</li>
+            <li>a colleague has to repeat the check without AI.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits" class="alt" aria-labelledby="limits-title">
+    <div class="wrap">
+      <h2 id="limits-title">What it can't do</h2>
+      <ul class="plain">
+        <li><b>It trusts your data.</b> "Correct" means that the number matches the data, not that the data is right.</li>
+        <li><b>It only checks numbers.</b> Claims without one, such as "the largest region", are left alone.</li>
+        <li><b>It can't read pictures, charts or scans.</b> It tells you what it skipped.</li>
+        <li><b>It's new.</b> It hasn't been used on real reports yet, and not with the paid Claude API.</li>
+      </ul>
+      <p><a href="https://github.com/rkraghavkh18/numbercheck/blob/main/docs/LIMITATIONS.md">The full list</a></p>
+    </div>
+  </section>
+
+  <section id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <h2 id="try-title">Try it in two minutes</h2>
+      <p class="intro">You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. The example needs no key, sends nothing and costs nothing.</p>
+      <div class="command">
+        <pre id="commands" tabindex="0" aria-label="Commands">git clone https://github.com/rkraghavkh18/numbercheck.git
+cd numbercheck
+uv sync
+uv run numbercheck serve</pre>
+        <button type="button" class="button" id="copy" hidden>Copy</button>
+      </div>
+      <p>It opens in your browser. Press "Try the example".</p>
+      <p>For your own report you need a Claude API account. Word, PDF, Markdown and text files work, with data in Excel or CSV. <a href="https://github.com/rkraghavkh18/numbercheck#check-your-own-report">How to check your own report</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made by <a href="https://rkraghavkh18.github.io/portfolio/">Raghav Khandelwal</a>, with Python, DuckDB and FastAPI. <a href="https://rkraghavkh18.github.io/portfolio/blog/number-checker-that-cannot-see-the-numbers/">The story behind it</a></p>
+    <p class="hint">MIT licence. All companies and figures here are made up. This page sets no cookies and tracks nobody.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -4,6 +4,8 @@ Spell-check for the numbers in a report. Give it a report and the data behind it
 again, and marks it **Correct**, **Wrong**, **Check the meaning** or **Can't be checked**, with the right figure and
 how it was calculated.
 
+**[Click through an example on the website](https://rkraghavkh18.github.io/numbercheck/)**
+
 ![A sales review with every number marked. The panel on the right shows that the data gives ₹63.0 lakh instead of ₹73.8 lakh, because a cancelled order was included.](docs/screenshots/review.png)
 
 Claude reads the sentences and says which calculation each one means. **It doesn't see the figures or any row of your
@@ -121,6 +123,8 @@ NumberCheck is small, runs on your own computer, and is for a finished report th
 - [A three-minute demo](docs/DEMO.md)
 - [Notes from the field](docs/FDE_NOTES.md): the customer's problem, unclear requirements, roll-out
 - [How it is measured](evals/README.md)
+
+The website is in [site](site); tests compare it with what the program says.
 
 To work on it: `./check.sh` runs the linter, the types and all tests. The browser tests need Google Chrome.
 

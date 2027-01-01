@@ -14,7 +14,7 @@ uv run python -m evals.score final        # or dev-1, dev-2, larger, largest
 ```
 
 It works out NumberCheck's verdicts again from the saved answers, **with the program as it is now**. The published
-result of `final` was measured at commit `f7c6e4b`, before two mistakes that it showed were fixed. So the count for
+result of `final` was measured at the tag `final-test`, before two mistakes that it showed were fixed. So the count for
 `final` can differ from `results/final/score.json`, which is not overwritten.
 
 ## The other steps
@@ -39,6 +39,8 @@ tested against a stand-in: all published results come from Claude Code agents.
 - **The true answers don't come from NumberCheck.** `truth.py` adds up the rows in plain Python. A test
   checks that no file that makes the reports imports NumberCheck.
 - **Code counts, not a model.** `score.py` compares each verdict with `truth.json`.
+- **The commit ids in `results/*/run.json`** are from before private notes were taken out of this repository's history, so they
+  don't exist here. The code of the final test is the tag `final-test`.
 - **Every answer is kept** in `results/`, so anyone can count again without paying.
 - **An agent that broke the rules doesn't count.** The logs are read: if it used a tool that it was told not to
   use, its answer is thrown away and a fresh agent is asked.
