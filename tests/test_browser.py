@@ -72,8 +72,8 @@ class Screen:
         self.page.get_by_role("button", name="Check the numbers").click()
         self.review()
 
-    def review(self) -> None:
-        self.page.wait_for_selector("#review", timeout=20_000)
+    def review(self, seconds: int = 20) -> None:
+        self.page.wait_for_selector("#review", timeout=seconds * 1000)
         self.page.wait_for_load_state()  # the script listens from here on
 
     def accessible(self, name: str) -> None:
@@ -655,7 +655,7 @@ def test_a_thousand_numbers_stay_smooth(start: Any, tmp_path: Path) -> None:
     s.files(tmp_path / "long.md", tmp_path / "sales.csv", setup=tmp_path / "setup.yaml")
     page.get_by_label("Stop before").fill("50")
     page.get_by_role("button", name="Send to Claude").click()
-    s.review()
+    s.review(seconds=180)  # working out 1000 numbers takes a while on a small computer
     assert page.locator(".paper .n").count() == 1000
     # how long one key press takes, with everything it moves, measured in the page itself
     slowest = page.evaluate(

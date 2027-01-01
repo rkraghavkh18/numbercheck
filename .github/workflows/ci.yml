@@ -24,12 +24,35 @@ jobs:
       - run: uv run --frozen ruff check .
       - run: uv run --frozen ruff format --check .
       - run: uv run --frozen mypy
-      # With the browser and accessibility tests, in the Chrome that the runner brings along.
-      - run: uv run --frozen pytest -n auto --dist worksteal
       - name: The demo gives the known result, and needs no key
         run: |
           uv run --frozen numbercheck demo > demo.txt || test $? -eq 1  # 1: the report has mistakes
           grep -q '23 correct, 7 wrong' demo.txt
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Side by side. "rest" is everything that the other two leave out, so a new file is never missed.
+        include:
+          - part: browser  # with the accessibility tests, in the Chrome that the runner brings along
+            files: tests/test_browser.py
+          - part: attacks
+            files: tests/test_attack_*.py
+          - part: rest
+            files: tests --ignore=tests/test_browser.py --ignore-glob=*/test_attack_*.py
+    name: tests (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - run: uv sync --frozen
+      - run: uv run --frozen pytest -n auto --dist worksteal --durations=5 ${{ matrix.files }}
 
   packages:
     runs-on: ubuntu-latest

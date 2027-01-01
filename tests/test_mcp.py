@@ -11,6 +11,8 @@ import sys
 import urllib.error
 import urllib.request
 import webbrowser
+from collections.abc import Coroutine
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +39,12 @@ def own_home(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
     return tmp_path
 
 
+def alone[T](work: Coroutine[Any, Any, T]) -> T:
+    """Run it in a thread of its own: a browser test in the same process keeps an event loop running."""
+    with ThreadPoolExecutor(1) as pool:
+        return pool.submit(asyncio.run, work).result()
+
+
 def call(*steps: tuple[str, dict[str, Any]]) -> list[Any]:
     """Call tools one after another. "$id" becomes the id of the check. An error is its text."""
 
@@ -55,7 +63,7 @@ def call(*steps: tuple[str, dict[str, Any]]) -> list[Any]:
                 check_id = result.structured_content.get("check_id", check_id)
         return out
 
-    return asyncio.run(run())
+    return alone(run())
 
 
 def files(
@@ -82,7 +90,7 @@ def test_only_a_person_can_confirm_overrule_or_delete() -> None:
         async with Client(server) as client:
             return sorted(t.name for t in (await client.list_tools()).tools)
 
-    assert asyncio.run(names()) == [
+    assert alone(names()) == [
         "get_hidden_report", "get_results", "get_review_page", "start_check", "submit_recipes",
     ]  # fmt: skip
 
@@ -97,7 +105,7 @@ def test_the_command_speaks_the_protocol() -> None:
         async with Client(command) as client:
             return len((await client.list_tools()).tools)
 
-    assert asyncio.run(run()) == 5
+    assert alone(run()) == 5
 
 
 def test_the_golden_example_from_start_to_end() -> None:
