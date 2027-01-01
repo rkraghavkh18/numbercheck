@@ -11,10 +11,11 @@ data.** Code does the arithmetic and decides.
 
 ## Try it in two minutes
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/); it also gets the right Python. In the folder
-with this code:
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/); it also gets the right Python. Then:
 
 ```sh
+git clone https://github.com/rkraghavkh18/numbercheck.git
+cd numbercheck
 uv sync
 uv run numbercheck demo      # checks the example report in the terminal
 uv run numbercheck serve     # the same in your browser: press "Try the example"
